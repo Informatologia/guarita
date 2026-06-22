@@ -1,0 +1,31 @@
+{
+ "mes": "2025-04",
+ "fonte": "IEFP, Estatísticas Mensais (PDF), abril 2025",
+ "total_nacional": 313623,
+ "total_continente": 302748,
+ "primeiro_emprego": 29714,
+ "novo_emprego": 283909,
+ "duracao": {
+  "menos_1ano": 194212,
+  "mais_1ano": 119411,
+  "pct_longa": 38.1
+ },
+ "idade": {
+  "<25": 33635,
+  "25-34": 66162,
+  "35-54": 126770,
+  "55+": 87056
+ },
+ "idade_pct": {
+  "<25": 10.7,
+  "25-34": 21.1,
+  "35-54": 40.4,
+  "55+": 27.8
+ },
+ "sexo_continente": {
+  "H": 134057,
+  "M": 168691,
+  "pct_M": 55.7
+ },
+ "pct_primeiro": 9.5
+}

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Democracia PT — Transparência municipal: contratação pública</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1a1d21;--mut:#68707a;--line:#e3e6ea;
+--acc:#1f6f54;--fav:#2e8b57;--con:#c0392b;--abs:#b8860b;--aus:#9aa3ad}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;font-size:14px}
+header{background:#10241c;color:#fff;padding:26px 22px}
+header h1{margin:0 0 4px;font-size:22px}
+header p{margin:0;color:#bcd3c9;font-size:13px}
+header a{color:#9fd6bd}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 22px 60px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:13px;color:var(--ink)}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section{display:none}section.on{display:block}
+h2{font-size:15px;margin:26px 0 10px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.sub{color:var(--mut);font-size:12.5px;margin:-4px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.kpi .v{font-size:21px;font-weight:700}.kpi .l{font-size:12px;color:var(--mut);margin-top:2px}
+.kpi.w .v{color:var(--abs)}.kpi.r .v{color:var(--con)}.kpi.g .v{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.03em;background:#f0f2f4}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:hover td{background:#f7f9f8}
+.barbg{height:6px;background:#eef0f2;border-radius:4px;overflow:hidden;margin-top:3px}
+.barbg>span{display:block;height:100%;background:var(--acc)}
+.rowbar{display:grid;grid-template-columns:230px 1fr 92px;gap:10px;align-items:center;margin:5px 0;font-size:12.5px}
+.rowbar .t{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowbar .bar{height:16px;background:#eef0f2;border-radius:4px;overflow:hidden}
+.rowbar .bar>span{display:block;height:100%;background:var(--acc)}
+.tag{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:20px;border:1px solid var(--abs);color:var(--abs)}
+.note{font-size:12px;color:var(--mut);background:#fbf7ef;border:1px solid #e9dcc2;border-radius:8px;padding:9px 12px;margin:10px 0}
+.foot{color:var(--mut);font-size:11.5px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+code{background:#eef0f2;padding:1px 5px;border-radius:4px}
+
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.nav a{color:#bcd3c9;text-decoration:none;font-size:13px;padding:4px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.15)}.nav a:hover{background:rgba(255,255,255,.10)}.nav a.on{background:#9fd6bd;color:#10241c;font-weight:600;border-color:#9fd6bd}
+</style></head><body>
+<header>
+<h1>Transparência municipal — Contratação pública</h1>
+<p>Democracia PT · Camada 2 · Contratos de 2026 (ano em curso) · Fonte:
+<a href="https://dados.gov.pt/pt/datasets/contratos-publicos-portal-base-impic-contratos-de-2012-a-2026/" target="_blank">Portal BASE / IMPIC</a> (OCDS) +
+<a href="https://dados.gov.pt/pt/organizations/agencia-para-o-desenvolvimento-e-coesao-ip/" target="_blank">Portugal 2030 / AD&amp;C</a></p>
+<nav class="nav"><a href="index.html">Parlamento</a><a href="evolucao.html">Evolução</a><a href="contratos.html" class="on">Contratação</a><a href="emprego.html">Trabalho</a><a href="iefp.html">Desemprego</a></nav>
+</header>
+<div class="wrap">
+<div class="tabs" id="tabs"></div>
+
+<section id="s-geral" class="on">
+  <div class="kpis" id="kpis"></div>
+  <h2>Valor por tipo de procedimento</h2>
+  <div class="card" id="proc"></div>
+  <h2>Entidades com mais ajuste direto (valor)</h2>
+  <div class="card"><table id="tEnt"></table></div>
+</section>
+
+<section id="s-risco">
+  <h2>🚩 Contratos a 95–100% de um limiar legal</h2>
+  <div class="sub">Ajuste direto: 20.000€ (bens/serviços) / 30.000€ (obras) · Consulta prévia: 75.000€ / 150.000€ (CCP, DL 111-B/2017). Proximidade do teto pode indicar valor ajustado para evitar procedimento mais exigente.</div>
+  <div class="card"><table id="tLimiar"></table></div>
+  <h2>🚩 Possível fracionamento da despesa</h2>
+  <div class="sub">Mesmo par entidade–fornecedor com ≥5 ajustes diretos na mesma divisão CPV. Em saúde (CPV 33) parte é explicável por exclusividade de medicamentos.</div>
+  <div class="card"><table id="tFrac"></table></div>
+</section>
+
+<section id="s-cruz">
+  <h2>Cruzamento: contratos públicos × fundos Portugal 2030</h2>
+  <div class="sub">Entidades que são simultaneamente fornecedoras do Estado e beneficiárias de fundos europeus, ligadas pelo NIF.</div>
+  <div class="kpis" id="kpisCruz"></div>
+  <div class="card" style="margin-top:14px"><table id="tCruz"></table></div>
+</section>
+
+<section id="s-concelho">
+  <h2>Despesa contratada por concelho</h2>
+  <div class="sub">Local de execução do contrato. Coluna €/habitante fica pronta a preencher com a população residente do INE (Censos 2021) — junção documentada, ainda não ligada.</div>
+  <div class="card"><table id="tConc"></table></div>
+</section>
+
+<div class="foot" id="foot"></div>
+</div>
+<script>
+const D=__DATA__;
+const eur=v=>(v>=1e9?(v/1e9).toFixed(2)+' mM€':v>=1e6?(v/1e6).toFixed(1)+' M€':v>=1e3?(v/1e3).toFixed(0)+' k€':(v||0).toFixed(0)+' €');
+const eurF=v=>(v||0).toLocaleString('pt-PT',{maximumFractionDigits:0})+' €';
+const num=v=>(v||0).toLocaleString('pt-PT');
+const TABS=[['s-geral','Visão geral'],['s-risco','Sinais de risco'],['s-cruz','Cruzamento PT2030'],['s-concelho','Por concelho']];
+document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<button data-s="${t[0]}" class="${i==0?'on':''}">${t[1]}</button>`).join('');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+ document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');document.getElementById(b.dataset.s).classList.add('on');
+});
+const k=D.kpi;
+document.getElementById('kpis').innerHTML=[
+ ['',num(k.n_contratos),'Contratos'],
+ ['',eur(k.valor_total),'Valor contratual total'],
+ ['',num(k.n_entidades),'Entidades adjudicantes'],
+ ['',num(k.n_fornecedores),'Fornecedores'],
+ ['w',eur(k.valor_ajuste_direto)+' ('+k.pct_valor_ad+'%)','Valor por ajuste direto'],
+ ['r',num(k.n_flag_limiar),'Contratos junto ao limiar'],
+ ['r',num(k.n_flag_fracionamento),'Pares c/ sinal de fracionamento'],
+].map(x=>`<div class="kpi ${x[0]}"><div class="v">${x[1]}</div><div class="l">${x[2]}</div></div>`).join('');
+
+const pmax=Math.max(...D.por_procedimento.map(p=>p.valor));
+document.getElementById('proc').innerHTML=D.por_procedimento.slice(0,9).map(p=>
+ `<div class="rowbar"><div class="t" title="${p.tipo}">${p.tipo}</div>
+  <div class="bar"><span style="width:${100*p.valor/pmax}%"></span></div>
+  <div class="n" style="text-align:right">${eur(p.valor)}</div></div>`).join('');
+
+function tbl(id,cols,rows,fn){document.getElementById(id).innerHTML=
+ '<tr>'+cols.map(c=>`<th class="${c[1]||''}">${c[0]}</th>`).join('')+'</tr>'+rows.map(fn).join('');}
+
+const emax=Math.max(...D.top_entidades_ad.map(e=>e.valor_ajuste_direto));
+tbl('tEnt',[['Entidade'],['Ajuste direto','n'],['% valor','n'],['Total','n']],D.top_entidades_ad,
+ e=>`<tr><td>${e.nome}</td><td class="n">${eur(e.valor_ajuste_direto)}<div class="barbg"><span style="width:${100*e.valor_ajuste_direto/emax}%"></span></div></td>
+ <td class="n">${e.pct_valor_ad}%</td><td class="n">${eur(e.valor_total)}</td></tr>`);
+
+tbl('tLimiar',[['Entidade'],['Fornecedor'],['Proc.'],['Valor','n'],['% lim.','n'],['Objeto']],D.flag_limiar_top,
+ r=>`<tr><td>${r.adjudicante}</td><td>${r.adjudicatario}</td>
+ <td><span class="tag">${r.tipo_procedimento.replace('Ajuste Direto Regime Geral','Ajuste direto')}</span></td>
+ <td class="n">${eurF(r.valor)}</td><td class="n">${r.pct_limiar}%</td><td style="color:var(--mut)">${r.objeto}</td></tr>`);
+
+tbl('tFrac',[['Entidade'],['Fornecedor'],['CPV'],['Nº AD','n'],['Valor AD','n']],D.flag_fracionamento_top,
+ r=>`<tr><td>${r.adjudicante}</td><td>${r.fornecedor}</td><td>${r.cpv_divisao}</td>
+ <td class="n">${r.n_contratos_ad}</td><td class="n">${eurF(r.valor_total_ad)}</td></tr>`);
+
+const cz=D.cruz;
+document.getElementById('kpisCruz').innerHTML=[
+ ['g',num(cz.n_tambem_pt2030),'Fornecedores também PT2030'],
+ ['',cz.pct+'%','dos fornecedores c/ NIF válido'],
+ ['',eur(cz.valor_contratos),'Valor em contratos (essas entidades)'],
+ ['g',eur(cz.fundo_pt2030_pago),'Fundo PT2030 pago (essas entidades)'],
+].map(x=>`<div class="kpi ${x[0]}"><div class="v">${x[1]}</div><div class="l">${x[2]}</div></div>`).join('');
+tbl('tCruz',[['Entidade'],['NIF'],['Contratos','n'],['Nº contr.','n'],['Fundo PT2030 pago','n'],['Ops','n']],D.cruz_top,
+ r=>`<tr><td>${r.nome}</td><td>${r.nif}</td><td class="n">${eur(r.valor_contratos)}</td>
+ <td class="n">${num(r.n_contratos)}</td><td class="n">${eur(r.fundo_pt2030_pago)}</td><td class="n">${r.n_operacoes_pt2030}</td></tr>`);
+
+tbl('tConc',[['Concelho'],['Distrito'],['Contratos','n'],['Valor','n'],['€/hab.','n']],D.concelho_top,
+ r=>`<tr><td>${r.concelho}</td><td style="color:var(--mut)">${r.distrito||''}</td>
+ <td class="n">${num(r.n_contratos)}</td><td class="n">${eur(r.valor_total)}</td><td class="n">—</td></tr>`);
+
+document.getElementById('foot').innerHTML=
+ 'Gerado em __BUILD_DATE__ · contratos deduplicados (valor reconciliado '+eurF(k.valor_total)+'). '+
+ 'Indicadores são <b>sinais para investigação</b>, não prova de irregularidade. '+
+ 'Fornecedores com NIF não divulgado (<code>-</code>) excluídos do cruzamento por NIF. '+
+ 'Fontes: Portal BASE/IMPIC e Portugal 2030/AD&C via dados.gov.pt (domínio público). '+
+ 'PT2030: '+num(D.pt2030.n_operacoes)+' operações, '+num(D.pt2030.n_beneficiarios)+' beneficiários, '+eur(D.pt2030.fundo_aprovado_total)+' de fundo aprovado.';
+</script></body></html>

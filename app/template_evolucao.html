@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Democracia PT — Evolução do alinhamento (VIII–XVII Legislaturas)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1a1d21;--mut:#68707a;--line:#e3e6ea;--acc:#1f6f54}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#10241c;color:#fff;padding:26px 22px}
+header h1{margin:0 0 4px;font-size:22px;font-weight:650}
+header p{margin:0;color:#bcd3c9;font-size:13px}
+header a{color:#9fd6bd}
+main{max-width:1180px;margin:0 auto;padding:18px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0}
+h2{margin:0 0 4px;font-size:17px}
+.sub{color:var(--mut);font-size:12.5px;margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:6px 8px;text-align:center;border:1px solid var(--line)}
+th{background:#f0f2f4}
+td.diag{background:#f0f2f4}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:13px}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:10px 0}
+.card{background:#fafbfc;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .n{font-size:20px;font-weight:700}
+.card .l{font-size:12px;color:var(--mut)}
+.sel{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.sel select,.sel button{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;background:#fff;cursor:pointer}
+.sel button.add{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:16px;padding:3px 10px;font-size:12.5px;margin:2px}
+.pill b{cursor:pointer;color:var(--mut)}
+svg text{font:11px -apple-system,"Segoe UI",sans-serif;fill:#555}
+.note{font-size:12px;color:var(--mut)}
+footer{padding:24px;text-align:center;font-size:12px;color:var(--mut)}
+a.back{color:var(--acc)}
+
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.nav a{color:#bcd3c9;text-decoration:none;font-size:13px;padding:4px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.15)}.nav a:hover{background:rgba(255,255,255,.10)}.nav a.on{background:#9fd6bd;color:#10241c;font-weight:600;border-color:#9fd6bd}
+</style>
+</head>
+<body>
+<header>
+  <h1>Evolução do alinhamento partidário</h1>
+  <p>VIII–XVII Legislaturas (1999–presente) · Fonte: <a href="https://www.parlamento.pt/Cidadania/paginas/dadosabertos.aspx" target="_blank" rel="noopener">Dados Abertos da Assembleia da República</a> · <a class="back" href="index.html" style="color:#9fd6bd">← dashboard da XVII Legislatura</a></p>
+<nav class="nav"><a href="index.html">Parlamento</a><a href="evolucao.html" class="on">Evolução</a><a href="contratos.html">Contratação</a><a href="emprego.html">Trabalho</a><a href="iefp.html">Desemprego</a></nav>
+</header>
+<main>
+  <section>
+    <h2>Como evoluiu o alinhamento entre dois partidos</h2>
+    <p class="sub">% de votações em que os dois partidos votaram no mesmo sentido, por legislatura. Adiciona os pares que quiseres comparar. As linhas só aparecem nas legislaturas em que ambos tinham representação.</p>
+    <div class="sel">
+      <select id="pa"></select><span>×</span><select id="pb"></select>
+      <button class="add" id="add">Adicionar par</button>
+      <span id="pills"></span>
+    </div>
+    <div id="chart"></div>
+    <p class="note">Eixo horizontal: legislaturas e governo correspondente. Passa o rato sobre os pontos para ver os valores e o n.º de votações.</p>
+  </section>
+
+  <section>
+    <h2>Matriz de alinhamento por legislatura</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="cards" id="legcards"></div>
+    <div style="overflow:auto"><table id="matrix"></table></div>
+  </section>
+
+  <section>
+    <h2>Nota metodológica</h2>
+    <p class="note">Cada votação em plenário é atribuída à legislatura correspondente à sua data (iniciativas que transitam de legislatura são votadas já na seguinte). O alinhamento conta acordo total de sentido (a favor / contra / abstenção); votações unânimes sem detalhe por partido na fonte não entram. Siglas normalizadas: CDS→CDS-PP, Os Verdes→PEV. Dados processados por <code>etl/aggregate.py</code> a partir dos ficheiros oficiais de Iniciativas das legislaturas VIII a XVII.</p>
+  </section>
+</main>
+<footer>Protótipo Democracia PT · dados: Assembleia da República · gerado em __BUILD_DATE__</footer>
+<script>
+const EVO = __EVO__;
+const CORES={"PSD":"#f08a24","PS":"#e0218a","CH":"#202a5e","IL":"#0aa5c2","L":"#7ac143","PCP":"#a01010","CDS-PP":"#1c6ec7","BE":"#d11e1e","PAN":"#0d7a5f","JPP":"#3aa17e","PEV":"#3e7c1f","Ninsc":"#888"};
+const ORDEM=["PSD","CH","PS","IL","L","PCP","CDS-PP","BE","PAN","JPP","PEV","Ninsc"];
+const cor=s=>CORES[s]||"#888";
+const LCOR=["#1f6f54","#c0392b","#1c6ec7","#b8860b","#7d3c98","#16a085","#d35400","#2c3e50"];
+const todos=[...new Set(EVO.flatMap(l=>l.partidos))].sort((a,b)=>ORDEM.indexOf(a)-ORDEM.indexOf(b));
+
+function par(l,a,b){
+  const k=[a,b].sort().join("|");
+  return l.pares[k]||null;
+}
+
+// ---------- selecção de pares ----------
+const pa=document.getElementById("pa"),pb=document.getElementById("pb");
+todos.forEach(s=>{pa.add(new Option(s));pb.add(new Option(s));});
+pa.value="PS";pb.value="PSD";
+let pares=[["PS","PSD"],["PSD","CDS-PP"],["PS","PCP"],["PSD","CH"]];
+function pills(){
+  document.getElementById("pills").innerHTML=pares.map((p,i)=>
+   `<span class="pill" style="border-color:${LCOR[i%LCOR.length]};color:${LCOR[i%LCOR.length]}">${p[0]}–${p[1]} <b onclick="rm(${i})">✕</b></span>`).join("");
+}
+window.rm=i=>{pares.splice(i,1);pills();chart();};
+document.getElementById("add").onclick=()=>{
+  if(pa.value===pb.value)return;
+  const np=[pa.value,pb.value].sort();
+  if(!pares.some(p=>p[0]===np[0]&&p[1]===np[1])){pares.push(np);pills();chart();}
+};
+
+// ---------- gráfico SVG ----------
+function chart(){
+  const W=1100,H=380,m={l:46,r:16,t:14,b:64};
+  const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const x=i=>m.l+iw*(i+0.5)/EVO.length, y=v=>m.t+ih*(1-v/100);
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">`;
+  for(let g=0;g<=100;g+=25)
+    s+=`<line x1="${m.l}" y1="${y(g)}" x2="${W-m.r}" y2="${y(g)}" stroke="#e8eaed"/><text x="${m.l-8}" y="${y(g)+4}" text-anchor="end">${g}%</text>`;
+  EVO.forEach((l,i)=>{
+    s+=`<text x="${x(i)}" y="${H-m.b+18}" text-anchor="middle" font-weight="600">${l.nome}</text>`;
+    s+=`<text x="${x(i)}" y="${H-m.b+32}" text-anchor="middle" fill="#999">${l.periodo}</text>`;
+    const gov=l.governo.split(" (")[0];
+    s+=`<text x="${x(i)}" y="${H-m.b+46}" text-anchor="middle" fill="${gov.startsWith("PS")&&!gov.startsWith("PSD")?"#e0218a":"#f08a24"}">${gov.length>14?gov.slice(0,13)+"…":gov}</text>`;
+  });
+  pares.forEach((p,pi)=>{
+    const c=LCOR[pi%LCOR.length];
+    let pts=[];
+    EVO.forEach((l,i)=>{
+      const d=par(l,p[0],p[1]);
+      if(d&&d[1]>=20)pts.push([x(i),y(100*d[0]/d[1]),d]);
+      else pts.push(null);
+    });
+    let path="",pen=false;
+    pts.forEach(pt=>{if(pt){path+=(pen?"L":"M")+pt[0]+","+pt[1];pen=true;}else pen=false;});
+    s+=`<path d="${path}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+    pts.forEach((pt,i)=>{if(pt)s+=`<circle cx="${pt[0]}" cy="${pt[1]}" r="4" fill="${c}"><title>${p[0]}–${p[1]} · ${EVO[i].nome} Leg.: ${Math.round(100*pt[2][0]/pt[2][1])}% (${pt[2][0]}/${pt[2][1]} votações)</title></circle>`;});
+    const last=[...pts].reverse().find(x=>x);
+    if(last)s+=`<text x="${Math.min(last[0]+8,W-40)}" y="${last[1]+4}" fill="${c}" font-weight="700">${p[0]}–${p[1]}</text>`;
+  });
+  s+="</svg>";
+  document.getElementById("chart").innerHTML=s;
+}
+
+// ---------- matriz por legislatura ----------
+let cur=EVO.length-1;
+function tabs(){
+  document.getElementById("tabs").innerHTML=EVO.map((l,i)=>
+   `<button class="${i===cur?'on':''}" onclick="setLeg(${i})">${l.nome}</button>`).join("");
+}
+window.setLeg=i=>{cur=i;tabs();matrix();};
+function matrix(){
+  const l=EVO[cur];
+  document.getElementById("legcards").innerHTML=[
+    [l.periodo,"período"],[l.governo,"governo"],
+    [l.n_iniciativas,"iniciativas"],[l.n_votacoes_detalhe,"votações com detalhe por partido"],
+    [l.n_inis_aprovadas,"iniciativas com aprovação"]
+  ].map(([n,t])=>`<div class="card"><div class="n" style="font-size:${String(n).length>14?14:20}px">${n}</div><div class="l">${t}</div></div>`).join("");
+  const sigs=ORDEM.filter(s=>l.partidos.includes(s));
+  let h="<tr><th></th>"+sigs.map(s=>`<th style="color:${cor(s)}">${s}</th>`).join("")+"</tr>";
+  sigs.forEach(a=>{
+    h+=`<tr><th style="color:${cor(a)}">${a}</th>`+sigs.map(b=>{
+      if(a===b)return'<td class="diag">—</td>';
+      const d=par(l,a,b);
+      if(!d||!d[1])return'<td>·</td>';
+      const pct=Math.round(100*d[0]/d[1]);
+      return`<td style="background:hsl(${pct*1.2},55%,88%)" title="${d[0]}/${d[1]} votações">${pct}%</td>`;
+    }).join("")+"</tr>";
+  });
+  document.getElementById("matrix").innerHTML=h;
+}
+pills();chart();tabs();matrix();
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Democracia PT — Desemprego registado (IEFP)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1a1d21;--mut:#68707a;--line:#e3e6ea;
+--acc:#1f6f54;--emp:#2e8b57;--des:#c0392b;--ina:#b8860b;--aus:#9aa3ad}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;font-size:14px}
+header{background:#10241c;color:#fff;padding:26px 22px}
+header h1{margin:0 0 4px;font-size:22px}header p{margin:0;color:#bcd3c9;font-size:13px}
+header a{color:#9fd6bd}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 22px 60px}
+.banner{background:#fbf7ef;border:1px solid #e9dcc2;border-radius:8px;padding:9px 12px;margin:16px 0;font-size:12.5px;color:#7a5b00}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:13px;color:var(--ink)}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section{display:none}section.on{display:block}
+h2{font-size:15px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.sub{color:var(--mut);font-size:12.5px;margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.kpi .v{font-size:20px;font-weight:700}.kpi .l{font-size:12px;color:var(--mut);margin-top:2px}
+.kpi.r .v{color:var(--des)}.kpi.a .v{color:var(--ina)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:8px}
+.rowbar{display:grid;grid-template-columns:120px 1fr 120px;gap:10px;align-items:center;margin:7px 0;font-size:12.5px}
+.rowbar .t{color:var(--ink)}
+.rowbar .bar{height:20px;background:#eef0f2;border-radius:4px;overflow:hidden;position:relative}
+.rowbar .bar .full{height:100%;background:#cfe0d8}
+.rowbar .bar .lon{height:100%;background:var(--des);position:absolute;top:0;left:0;opacity:.85}
+.rowbar .vv{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;background:#f0f2f4}
+tr:hover td{background:#f7f9f8}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0}
+.leg span{display:inline-flex;align-items:center;gap:5px}.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+.foot{color:var(--mut);font-size:11.5px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+svg{width:100%;height:auto;display:block}
+
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.nav a{color:#bcd3c9;text-decoration:none;font-size:13px;padding:4px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.15)}.nav a:hover{background:rgba(255,255,255,.10)}.nav a.on{background:#9fd6bd;color:#10241c;font-weight:600;border-color:#9fd6bd}
+</style></head><body>
+<header>
+<h1>Desemprego registado — quem são, o que estudaram, há quanto tempo</h1>
+<p>Democracia PT · Transparência socioeconómica · IEFP, microdados por concelho · Fonte:
+<a href="https://dados.gov.pt/pt/organizations/instituto-do-emprego-e-formacao-profissional-iefp/" target="_blank">IEFP via dados.gov.pt</a></p>
+<nav class="nav"><a href="index.html">Parlamento</a><a href="evolucao.html">Evolução</a><a href="contratos.html">Contratação</a><a href="emprego.html">Trabalho</a><a href="iefp.html" class="on">Desemprego</a></nav>
+</header>
+<div class="wrap">
+<div class="banner" id="banner"></div>
+<div class="tabs" id="tabs"></div>
+
+<section id="s-geral" class="on">
+  <div class="kpis" id="kpis"></div>
+  <h2>Evolução anual do desemprego registado (2004–2025)</h2>
+  <div class="sub">Média anual (PORDATA). Linha verde: total (milhares); linha tracejada vermelha: % de longa duração. 2025 provisório (ano incompleto).</div>
+  <div class="card"><svg id="svgTrend" viewBox="0 0 720 260"></svg></div>
+</section>
+
+<section id="s-atual">
+  <h2>Retrato atual — abril de 2025</h2>
+  <div class="sub">Estatísticas Mensais do IEFP (PDF). A escolaridade deixou de constar das edições mensais — só existe nos microdados de 2014-2015 (separador "Escolaridade").</div>
+  <div class="kpis" id="kpisAtual"></div>
+  <h2>O que mudou desde 2015 (continente)</h2>
+  <div class="sub">Comparação entre out/2015 (microdados) e abr/2025 (estatísticas mensais). Atenção à sazonalidade (meses diferentes); as variações estruturais são robustas.</div>
+  <div class="card"><table id="tComp"></table></div>
+  <div class="note">O desemprego registado caiu cerca de 40%, mas o universo restante <b>envelheceu</b> (mais 55+), <b>feminizou-se</b> e tem <b>menos peso de jovens</b>. A longa duração desceu, mas continua a ser quase 4 em cada 10.</div>
+</section>
+
+<section id="s-esc">
+  <h2>Escolaridade e desemprego de longa duração</h2>
+  <div class="sub" style="color:#7a5b00">Dados de out/2015 — dimensão não publicada nas edições mensais atuais.</div>
+  <div class="sub">Barra = total por nível de escolaridade; segmento vermelho = quota inscrita há 12+ meses. Quanto menor a escolaridade, maior o peso da longa duração.</div>
+  <div class="leg"><span><i class="sw" style="background:#cfe0d8"></i>Total</span><span><i class="sw" style="background:var(--des)"></i>Longa duração (≥12m)</span></div>
+  <div class="card" id="escBars"></div>
+</section>
+
+<section id="s-idade">
+  <h2>Idade e situação</h2>
+  <div class="sub">Distribuição por grupo etário e peso de quem procura o 1.º emprego (nunca trabalhou) dentro de cada grupo.</div>
+  <div class="card"><table id="tIdade"></table></div>
+  <div class="sub" style="margin-top:14px">Quem está inscrito: já trabalhou antes vs procura o 1.º emprego; e repartição por sexo.</div>
+  <div class="card" id="catSexo"></div>
+</section>
+
+<section id="s-terr">
+  <h2>Por distrito</h2>
+  <div class="sub" style="color:#7a5b00">Microdados out/2015 (continente). Análise por distrito — mais estável e legível do que por concelho, onde dados antigos têm pouca relevância de pequena área.</div>
+  <div class="card"><table id="tDist"></table></div>
+  <h2>Síntese regional</h2>
+  <div class="sub">As 5 delegações regionais do IEFP.</div>
+  <div class="card"><table id="tReg"></table></div>
+</section>
+
+<div class="foot" id="foot"></div>
+</div>
+<script>
+const D={"mes": "2015-10", "total": 508850, "escolaridade": [{"cat": "< 1º Ciclo EB", "n": 29307, "pct": 5.8}, {"cat": "1º Ciclo EB", "n": 103835, "pct": 20.4}, {"cat": "2º Ciclo EB", "n": 78217, "pct": 15.4}, {"cat": "3º Ciclo EB", "n": 99315, "pct": 19.5}, {"cat": "Secundário", "n": 125614, "pct": 24.7}, {"cat": "Superior", "n": 72562, "pct": 14.3}], "idade": [{"cat": "< 25 Anos", "n": 66119, "pct": 13.0}, {"cat": "25 - 34 Anos", "n": 98545, "pct": 19.4}, {"cat": "35 - 54 Anos", "n": 228397, "pct": 44.9}, {"cat": "55 Anos e +", "n": 115789, "pct": 22.8}], "sexo": [{"cat": "F", "n": 270331, "pct": 53.1}, {"cat": "M", "n": 238519, "pct": 46.9}], "duracao": [{"cat": "< 12 Meses", "n": 262010, "pct": 51.5}, {"cat": ">= 12 Meses", "n": 246840, "pct": 48.5}], "categoria": [{"cat": "DESEMPREGADO-NOVO EMPREGO", "n": 449728, "pct": 88.4}, {"cat": "DESEMPREGADO-1º EMPREGO", "n": 59122, "pct": 11.6}], "longa_por_escolaridade": [{"cat": "< 1º Ciclo EB", "n": 29307, "longa": 19780, "pct_longa": 67.5}, {"cat": "1º Ciclo EB", "n": 103835, "longa": 66243, "pct_longa": 63.8}, {"cat": "2º Ciclo EB", "n": 78217, "longa": 39298, "pct_longa": 50.2}, {"cat": "3º Ciclo EB", "n": 99315, "longa": 44567, "pct_longa": 44.9}, {"cat": "Secundário", "n": 125614, "longa": 49726, "pct_longa": 39.6}, {"cat": "Superior", "n": 72562, "longa": 27226, "pct_longa": 37.5}], "longa_por_idade": [{"cat": "< 25 Anos", "n": 66119, "longa": 14224, "pct_longa": 21.5}, {"cat": "25 - 34 Anos", "n": 98545, "longa": 33786, "pct_longa": 34.3}, {"cat": "35 - 54 Anos", "n": 228397, "longa": 118343, "pct_longa": 51.8}, {"cat": "55 Anos e +", "n": 115789, "longa": 80487, "pct_longa": 69.5}], "primeiro_por_idade": [{"cat": "< 25 Anos", "n": 66119, "primeiro": 39834, "pct_primeiro": 60.2}, {"cat": "25 - 34 Anos", "n": 98545, "primeiro": 13910, "pct_primeiro": 14.1}, {"cat": "35 - 54 Anos", "n": 228397, "primeiro": 4366, "pct_primeiro": 1.9}, {"cat": "55 Anos e +", "n": 115789, "primeiro": 1012, "pct_primeiro": 0.9}], "regiao": [{"cat": "Norte", "n": 230249, "pct": 45.2, "pct_longa": 53.1}, {"cat": "Lisboa VT", "n": 160795, "pct": 31.6, "pct_longa": 43.9}, {"cat": "Centro", "n": 72986, "pct": 14.3, "pct_longa": 48.1}, {"cat": "Alentejo", "n": 25003, "pct": 4.9, "pct_longa": 45.6}, {"cat": "Algarve", "n": 19817, "pct": 3.9, "pct_longa": 37.4}], "trend": [{"mes": "2014-02", "total": 664713, "pct_longa": 47.3, "pct_superior": 13.3}, {"mes": "2014-06", "total": 580679, "pct_longa": 50.8, "pct_superior": 12.9}, {"mes": "2014-10", "total": 572012, "pct_longa": 50.4, "pct_superior": 14.3}, {"mes": "2014-12", "total": 564312, "pct_longa": 49.3, "pct_superior": 13.3}, {"mes": "2015-06", "total": 503481, "pct_longa": 51.1, "pct_superior": 13.5}, {"mes": "2015-10", "total": 508850, "pct_longa": 48.5, "pct_superior": 14.3}], "atual": {"mes": "2025-04", "total_nacional": 313623, "total_continente": 302748, "pct_longa": 38.2, "pct_primeiro": 9.5, "pct_M": 55.7, "idade_pct": {"<25": 10.7, "25-34": 21.1, "35-54": 40.4, "55+": 27.9}}, "comparacao": [{"ind": "Total (continente)", "v2015": 508850, "v2025": 302748}, {"ind": "% longa duração", "v2015": 48.5, "v2025": 38.2}, {"ind": "% 55 anos e +", "v2015": 22.8, "v2025": 27.9}, {"ind": "% < 25 anos", "v2015": 13.0, "v2025": 10.7}, {"ind": "% mulheres", "v2015": 53.1, "v2025": 55.7}, {"ind": "% procura 1.º emprego", "v2015": 11.6, "v2025": 9.5}], "serie_anual": [{"ano": 2004, "total_milhares": 461.0, "pct_longa": 41.9, "pct_primeiro": 7.0, "pct_superior": 8.1, "pct_baixa": 76.2}, {"ano": 2005, "total_milhares": 477.2, "pct_longa": 42.1, "pct_primeiro": 6.7, "pct_superior": 8.1, "pct_baixa": 76.4}, {"ano": 2006, "total_milhares": 459.5, "pct_longa": 41.7, "pct_primeiro": 7.3, "pct_superior": 9.4, "pct_baixa": 75.0}, {"ano": 2007, "total_milhares": 410.2, "pct_longa": 40.9, "pct_primeiro": 8.6, "pct_superior": 10.1, "pct_baixa": 73.3}, {"ano": 2008, "total_milhares": 394.5, "pct_longa": 39.1, "pct_primeiro": 8.8, "pct_superior": 9.8, "pct_baixa": 73.0}, {"ano": 2009, "total_milhares": 495.5, "pct_longa": 32.8, "pct_primeiro": 7.5, "pct_superior": 8.8, "pct_baixa": 73.2}, {"ano": 2010, "total_milhares": 555.8, "pct_longa": 39.1, "pct_primeiro": 7.5, "pct_superior": 8.9, "pct_baixa": 71.8}, {"ano": 2011, "total_milhares": 551.9, "pct_longa": 41.6, "pct_primeiro": 7.7, "pct_superior": 9.9, "pct_baixa": 69.2}, {"ano": 2012, "total_milhares": 667.2, "pct_longa": 38.3, "pct_primeiro": 7.9, "pct_superior": 11.7, "pct_baixa": 65.6}, {"ano": 2013, "total_milhares": 707.8, "pct_longa": 45.0, "pct_primeiro": 9.0, "pct_superior": 13.4, "pct_baixa": 63.1}, {"ano": 2014, "total_milhares": 639.2, "pct_longa": 49.3, "pct_primeiro": 10.6, "pct_superior": 13.6, "pct_baixa": 62.9}, {"ano": 2015, "total_milhares": 560.8, "pct_longa": 49.3, "pct_primeiro": 10.9, "pct_superior": 13.8, "pct_baixa": 62.1}, {"ano": 2016, "total_milhares": 523.2, "pct_longa": 48.0, "pct_primeiro": 11.0, "pct_superior": 14.1, "pct_baixa": 61.0}, {"ano": 2017, "total_milhares": 434.5, "pct_longa": 49.2, "pct_primeiro": 11.3, "pct_superior": 14.2, "pct_baixa": 60.4}, {"ano": 2018, "total_milhares": 357.3, "pct_longa": 47.1, "pct_primeiro": 10.4, "pct_superior": 14.3, "pct_baixa": 59.7}, {"ano": 2019, "total_milhares": 314.3, "pct_longa": 43.2, "pct_primeiro": 9.7, "pct_superior": 14.4, "pct_baixa": 58.4}, {"ano": 2020, "total_milhares": 384.9, "pct_longa": 36.1, "pct_primeiro": 7.9, "pct_superior": 13.7, "pct_baixa": 55.3}, {"ano": 2021, "total_milhares": 386.2, "pct_longa": 45.1, "pct_primeiro": 8.7, "pct_superior": 13.9, "pct_baixa": 55.1}, {"ano": 2022, "total_milhares": 305.0, "pct_longa": 46.4, "pct_primeiro": 9.7, "pct_superior": 13.8, "pct_baixa": 55.6}, {"ano": 2023, "total_milhares": 301.3, "pct_longa": 38.6, "pct_primeiro": 9.7, "pct_superior": 12.9, "pct_baixa": 53.9}, {"ano": 2024, "total_milhares": 318.7, "pct_longa": 36.9, "pct_primeiro": 9.7, "pct_superior": 12.6, "pct_baixa": 51.4}, {"ano": 2025, "total_milhares": 309.9, "pct_longa": 38.1, "pct_primeiro": 9.6, "pct_superior": 12.5, "pct_baixa": 50.2}], "serie_anual_nota": "Fonte: PORDATA (média anual). Total e tipo/duração = Portugal; escolaridade = Continente. 2025 provisório (ano incompleto).", "distrito": [{"distrito": "Porto", "n": 130458, "pct": 25.6, "pct_longa": 55.5, "pct_superior": 12.8, "pct_baixa": 65.4, "pct_jovens": 13.0, "pct_55": 23.4}, {"distrito": "Lisboa", "n": 98461, "pct": 19.3, "pct_longa": 45.1, "pct_superior": 16.2, "pct_baixa": 55.2, "pct_jovens": 10.5, "pct_55": 22.5}, {"distrito": "Braga", "n": 46481, "pct": 9.1, "pct_longa": 47.7, "pct_superior": 15.7, "pct_baixa": 61.5, "pct_jovens": 15.7, "pct_55": 23.9}, {"distrito": "Setúbal", "n": 40641, "pct": 8.0, "pct_longa": 43.2, "pct_superior": 11.5, "pct_baixa": 60.6, "pct_jovens": 10.9, "pct_55": 21.7}, {"distrito": "Aveiro", "n": 32803, "pct": 6.4, "pct_longa": 50.4, "pct_superior": 15.9, "pct_baixa": 61.9, "pct_jovens": 14.6, "pct_55": 23.7}, {"distrito": "Viseu", "n": 20283, "pct": 4.0, "pct_longa": 51.0, "pct_superior": 13.3, "pct_baixa": 64.3, "pct_jovens": 15.5, "pct_55": 22.9}, {"distrito": "Faro", "n": 19817, "pct": 3.9, "pct_longa": 37.4, "pct_superior": 11.0, "pct_baixa": 63.4, "pct_jovens": 11.4, "pct_55": 23.0}, {"distrito": "Coimbra", "n": 18869, "pct": 3.7, "pct_longa": 47.7, "pct_superior": 21.2, "pct_baixa": 53.3, "pct_jovens": 13.0, "pct_55": 22.2}, {"distrito": "Santarém", "n": 17498, "pct": 3.4, "pct_longa": 39.4, "pct_superior": 13.0, "pct_baixa": 60.1, "pct_jovens": 13.7, "pct_55": 20.7}, {"distrito": "Leiria", "n": 17186, "pct": 3.4, "pct_longa": 42.8, "pct_superior": 15.8, "pct_baixa": 57.1, "pct_jovens": 14.4, "pct_55": 22.4}, {"distrito": "Vila Real", "n": 12361, "pct": 2.4, "pct_longa": 51.9, "pct_superior": 14.5, "pct_baixa": 63.4, "pct_jovens": 14.1, "pct_55": 22.6}, {"distrito": "Viana do Castelo", "n": 9729, "pct": 1.9, "pct_longa": 47.5, "pct_superior": 15.0, "pct_baixa": 61.9, "pct_jovens": 14.3, "pct_55": 26.4}, {"distrito": "Castelo Branco", "n": 9071, "pct": 1.8, "pct_longa": 52.1, "pct_superior": 14.1, "pct_baixa": 60.5, "pct_jovens": 12.8, "pct_55": 24.6}, {"distrito": "Beja", "n": 8066, "pct": 1.6, "pct_longa": 49.7, "pct_superior": 9.9, "pct_baixa": 65.7, "pct_jovens": 14.5, "pct_55": 18.9}, {"distrito": "Évora", "n": 7962, "pct": 1.6, "pct_longa": 44.0, "pct_superior": 12.8, "pct_baixa": 59.1, "pct_jovens": 16.5, "pct_55": 16.8}, {"distrito": "Bragança", "n": 7043, "pct": 1.4, "pct_longa": 50.4, "pct_superior": 14.0, "pct_baixa": 62.4, "pct_jovens": 14.3, "pct_55": 22.0}, {"distrito": "Guarda", "n": 6172, "pct": 1.2, "pct_longa": 49.1, "pct_superior": 15.2, "pct_baixa": 61.8, "pct_jovens": 14.2, "pct_55": 22.7}, {"distrito": "Portalegre", "n": 5949, "pct": 1.2, "pct_longa": 47.3, "pct_superior": 9.9, "pct_baixa": 66.6, "pct_jovens": 14.3, "pct_55": 18.7}]};
+const num=v=>(v||0).toLocaleString('pt-PT');
+const TABS=[['s-geral','Visão geral'],['s-atual','Atual 2025'],['s-esc','Escolaridade'],['s-idade','Idade e situação'],['s-terr','Território']];
+document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<button data-s="${t[0]}" class="${i?'':'on'}">${t[1]}</button>`).join('');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+ document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');document.getElementById(b.dataset.s).classList.add('on');});
+
+const longa=D.duracao.find(x=>x.cat.includes('>=')) || D.duracao[1];
+const baixa=D.escolaridade.filter(x=>['< 1º Ciclo EB','1º Ciclo EB','2º Ciclo EB','3º Ciclo EB'].includes(x.cat)).reduce((a,x)=>a+x.pct,0);
+const sup=D.escolaridade.find(x=>x.cat==='Superior');
+document.getElementById('banner').innerHTML=
+ `Duas vintagens: <b>retrato atual abr/2025</b> (Estatísticas Mensais do IEFP, separador "Atual 2025") e <b>microdados ${D.mes}</b> `+
+ `(últimos com escolaridade e detalhe por concelho em dados abertos). A escolaridade deixou de constar das edições mensais.`;
+document.getElementById('kpis').innerHTML=[
+ ['',num(D.total),'Desempregados registados'],
+ ['r',longa.pct+'%','Longa duração (≥12 meses)'],
+ ['a',Math.round(baixa)+'%','Até ao 3.º ciclo (baixa escolaridade)'],
+ ['',sup.pct+'%','Com ensino superior'],
+].map(x=>`<div class="kpi ${x[0]}"><div class="v">${x[1]}</div><div class="l">${x[2]}</div></div>`).join('');
+
+// série anual (total milhares + % longa)
+(function(){
+ const T=D.serie_anual,W=720,H=260,pl=44,pr=46,pt=16,pb=26;
+ const xmin=T[0].ano,xmax=T[T.length-1].ano;
+ const ymax=Math.max(...T.map(t=>t.total_milhares))*1.08;
+ const X=a=>pl+(a-xmin)/(xmax-xmin)*(W-pl-pr), Y=v=>H-pb-v/ymax*(H-pt-pb);
+ const ymaxP=60, Yp=v=>H-pb-v/ymaxP*(H-pt-pb);
+ let g='';
+ for(let i=0;i<=4;i++){const v=ymax*i/4,y=Y(v);g+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#e3e6ea"/>`
+  +`<text x="${pl-6}" y="${y+3}" text-anchor="end" font-size="10" fill="#9aa3ad">${Math.round(v)}</text>`;}
+ T.forEach(t=>{if(t.ano%3==1||t.ano==xmax)g+=`<text x="${X(t.ano)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="#9aa3ad">${t.ano}</text>`;});
+ g+=`<text x="${pl-6}" y="11" text-anchor="end" font-size="9" fill="#9aa3ad">mil</text>`;
+ g+=`<polyline points="${T.map(t=>X(t.ano)+','+Y(t.total_milhares)).join(' ')}" fill="none" stroke="#1f6f54" stroke-width="2.5"/>`;
+ // marcar pico e último
+ [T[0],T.reduce((a,b)=>b.total_milhares>a.total_milhares?b:a),T[T.length-1]].forEach(t=>
+  g+=`<circle cx="${X(t.ano)}" cy="${Y(t.total_milhares)}" r="3" fill="#1f6f54"/><text x="${X(t.ano)}" y="${Y(t.total_milhares)-8}" text-anchor="middle" font-size="9.5" fill="#1f6f54">${Math.round(t.total_milhares)}</text>`);
+ g+=`<polyline points="${T.filter(t=>t.pct_longa!=null).map(t=>X(t.ano)+','+Yp(t.pct_longa)).join(' ')}" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+ g+=`<text x="${W-pr+4}" y="${Yp(T[T.length-1].pct_longa)+3}" font-size="10" fill="#c0392b">% longa</text>`;
+ document.getElementById('svgTrend').innerHTML=g;
+})();
+
+// retrato atual 2025 + comparação
+if(D.atual){const A=D.atual;
+ document.getElementById('kpisAtual').innerHTML=[
+  ['',num(A.total_nacional),'Desempregados ('+A.mes+', nacional)'],
+  ['r',A.pct_longa+'%','Longa duração (≥1 ano)'],
+  ['a',A.idade_pct['55+']+'%','55 anos e mais'],
+  ['',A.pct_M+'%','Mulheres (continente)'],
+ ].map(x=>`<div class="kpi ${x[0]}"><div class="v">${x[1]}</div><div class="l">${x[2]}</div></div>`).join('');
+ const arrow=(a,b)=>b<a?'▼':(b>a?'▲':'=');
+ document.getElementById('tComp').innerHTML='<tr><th>Indicador</th><th>2015</th><th>2025</th><th></th></tr>'+
+  D.comparacao.map(c=>{const big=c.v2015>1000;const v15=big?num(c.v2015):c.v2015+'%';const v25=big?num(c.v2025):c.v2025+'%';
+   return `<tr><td>${c.ind}</td><td>${v15}</td><td>${v25}</td><td>${arrow(c.v2015,c.v2025)}</td></tr>`;}).join('');
+}
+
+// escolaridade bars com overlay longa duração
+const maxE=Math.max(...D.escolaridade.map(x=>x.n));
+const lonByEsc={}; D.longa_por_escolaridade.forEach(x=>lonByEsc[x.cat]=x);
+document.getElementById('escBars').innerHTML=D.escolaridade.map(x=>{
+ const l=lonByEsc[x.cat]||{pct_longa:0,longa:0};
+ return `<div class="rowbar"><div class="t">${x.cat}</div>
+  <div class="bar"><div class="full" style="width:${100*x.n/maxE}%"></div>
+   <div class="lon" style="width:${100*(l.longa||0)/maxE}%"></div></div>
+  <div class="vv">${num(x.n)} · ${l.pct_longa}% longa</div></div>`;}).join('');
+
+// idade tabela
+const priById={}; D.primeiro_por_idade.forEach(x=>priById[x.cat]=x);
+const lonById={}; D.longa_por_idade.forEach(x=>lonById[x.cat]=x);
+document.getElementById('tIdade').innerHTML='<tr><th>Grupo etário</th><th>Inscritos</th><th>% do total</th><th>% 1.º emprego</th><th>% longa duração</th></tr>'+
+ D.idade.map(x=>`<tr><td>${x.cat}</td><td>${num(x.n)}</td><td>${x.pct}%</td><td>${(priById[x.cat]||{}).pct_primeiro}%</td><td>${(lonById[x.cat]||{}).pct_longa}%</td></tr>`).join('');
+
+// categoria + sexo
+document.getElementById('catSexo').innerHTML=
+ '<table><tr><th>Categoria / Sexo</th><th>Inscritos</th><th>%</th></tr>'+
+ D.categoria.map(x=>`<tr><td>${x.cat}</td><td>${num(x.n)}</td><td>${x.pct}%</td></tr>`).join('')+
+ D.sexo.map(x=>`<tr><td>Sexo ${x.cat==='F'?'feminino':'masculino'}</td><td>${num(x.n)}</td><td>${x.pct}%</td></tr>`).join('')+'</table>';
+
+// território
+document.getElementById('tReg').innerHTML='<tr><th>Região</th><th>Inscritos</th><th>% do total</th><th>% longa duração</th></tr>'+
+ D.regiao.map(x=>`<tr><td>${x.cat}</td><td>${num(x.n)}</td><td>${x.pct}%</td><td>${x.pct_longa}%</td></tr>`).join('');
+tbl('tDist',[['Distrito'],['Inscritos','n'],['% total','n'],['% longa','n'],['% superior','n'],['% ≤3.º ciclo','n'],['% 55+','n']],D.distrito,
+ r=>`<tr><td>${r.distrito}</td><td class="n">${num(r.n)}</td><td class="n">${r.pct}%</td>
+ <td class="n">${r.pct_longa}%</td><td class="n">${r.pct_superior}%</td><td class="n">${r.pct_baixa}%</td><td class="n">${r.pct_55}%</td></tr>`);
+
+document.getElementById('foot').innerHTML=
+ 'Gerado em 2026-06-22 · Fonte: IEFP, "Desempregados registados por concelho" via dados.gov.pt (domínio público). '+
+ 'Desemprego registado = pedidos de emprego no fim do mês, categorias 1.º emprego + novo emprego (continente). '+
+ 'Reconciliação por escolaridade = '+num(D.total)+'. Não confundir com desemprego do Inquérito ao Emprego (OIT) — ver docs/iefp.md.';
+</script></body></html>

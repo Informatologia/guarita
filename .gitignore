@@ -1,0 +1,14 @@
+# Dados em bruto (descarregáveis via etl/; ~700 MB)
+data/raw/
+
+# Base de dados analítica derivada (regenerável via etl/contratos/ e etl/emprego/)
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema
+.DS_Store

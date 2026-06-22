@@ -1,0 +1,52 @@
+[
+ {
+  "sigla": "PSD",
+  "nome": "Partido Social Democrata",
+  "lugares": 89
+ },
+ {
+  "sigla": "CH",
+  "nome": "Chega",
+  "lugares": 60
+ },
+ {
+  "sigla": "PS",
+  "nome": "Partido Socialista",
+  "lugares": 58
+ },
+ {
+  "sigla": "IL",
+  "nome": "Iniciativa Liberal",
+  "lugares": 9
+ },
+ {
+  "sigla": "L",
+  "nome": "Livre",
+  "lugares": 6
+ },
+ {
+  "sigla": "PCP",
+  "nome": "Partido Comunista Português",
+  "lugares": 3
+ },
+ {
+  "sigla": "CDS-PP",
+  "nome": "Centro Democrático Social - Partido Popular",
+  "lugares": 2
+ },
+ {
+  "sigla": "BE",
+  "nome": "Bloco De Esquerda",
+  "lugares": 1
+ },
+ {
+  "sigla": "PAN",
+  "nome": "Pessoas-Animais-Natureza",
+  "lugares": 1
+ },
+ {
+  "sigla": "JPP",
+  "nome": "Juntos Pelo Povo",
+  "lugares": 1
+ }
+]

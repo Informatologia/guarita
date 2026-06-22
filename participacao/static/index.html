@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Democracia PT — Participação</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1a1d21;--mut:#68707a;--line:#e3e6ea;--acc:#1f6f54;
+--fav:#2e8b57;--con:#c0392b;--abs:#b8860b;--ai:#5b3fa8}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#10241c;color:#fff;padding:18px 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:19px;font-weight:650}
+header .who{display:flex;gap:8px;align-items:center;font-size:13px;color:#bcd3c9}
+header select,header button{border-radius:8px;border:none;padding:6px 10px;font-size:13px;cursor:pointer}
+main{max-width:1020px;margin:0 auto;padding:18px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+nav button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 16px;cursor:pointer;font-size:13.5px}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:12px 0}
+h2{margin:0 0 10px;font-size:17px}
+h3{margin:14px 0 6px;font-size:14.5px}
+.mut{color:var(--mut);font-size:12.5px}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.item:hover{border-color:var(--acc)}
+.badge{display:inline-block;border-radius:4px;padding:1px 8px;font-size:11px;font-weight:600;margin-left:6px}
+.b-disc{background:#e8f0fe;color:#1a56b0}.b-vot{background:#fdf3df;color:#9a6b00}
+.b-enc{background:#eef0f2;color:#5a626b}.b-ok{background:#e3f4ea;color:#1d6b41}.b-no{background:#fbe7e4;color:#a33225}
+button.act{background:var(--acc);color:#fff;border:none;border-radius:8px;padding:8px 16px;cursor:pointer;font-size:13.5px}
+button.sec{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer;font-size:13px}
+button.ai{background:#f3effc;border:1px solid #d9cdf3;color:var(--ai);border-radius:8px;padding:7px 13px;cursor:pointer;font-size:13px}
+input,textarea,select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;background:#fff;width:100%}
+textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;align-items:center}
+.row>*{flex:1;min-width:130px}
+.row>button{flex:0 0 auto;min-width:0}
+.com{border-left:3px solid var(--line);padding:6px 10px;margin:8px 0}
+.com.a_favor{border-color:var(--fav)}.com.contra{border-color:var(--con)}
+.com .meta{font-size:11.5px;color:var(--mut)}
+.vbtn{flex:1;padding:11px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700;font-size:14px}
+.bar{display:flex;height:26px;border-radius:6px;overflow:hidden;background:#eef0f2;margin:8px 0}
+.bar>div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:700}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:14px;padding:3px 10px;font-size:12px;margin:3px 4px 3px 0;background:#fafbfc}
+.pill button{border:none;background:none;color:var(--con);cursor:pointer;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+td,th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:middle}
+td select{width:auto;padding:4px 6px;font-size:12px}
+code{font-size:11px;word-break:break-all}
+.ok{color:var(--fav);font-weight:700}.err{color:var(--con);font-weight:700}
+.back{color:var(--acc);cursor:pointer;font-size:13px;margin-bottom:8px;display:inline-block}
+.aibox{background:#f8f6fd;border:1px solid #d9cdf3;border-radius:8px;padding:12px;margin:8px 0;white-space:pre-wrap;font-size:13px}
+.aibox .tag{font-size:11px;font-weight:700;color:var(--ai)}
+.adenda{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+.tabs2{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:10px 0}
+.tabs2 button{border:none;background:none;padding:8px 14px;cursor:pointer;font-size:13.5px;border-bottom:2px solid transparent;margin-bottom:-2px}
+.tabs2 button.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+.estado-feito{text-decoration:line-through;color:var(--mut)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#10241c;color:#fff;border-radius:8px;padding:10px 18px;font-size:13.5px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.show{opacity:1}
+dialog{border:1px solid var(--line);border-radius:12px;padding:20px;max-width:420px;width:90%}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Democracia PT — Participação</h1>
+  <div class="who">a participar como <select id="who"></select>
+    <button onclick="document.getElementById('dlgConta').showModal()">+ conta</button></div>
+</header>
+<dialog id="dlgConta">
+  <h2 style="margin-top:0">Nova conta (demo)</h2>
+  <p class="mut">Em produção: registo com Chave Móvel Digital, 1 pessoa = 1 conta.</p>
+  <div class="row"><input id="nc_h" placeholder="handle (ex.: maria)"></div>
+  <div class="row"><input id="nc_n" placeholder="Nome completo"></div>
+  <div class="row"><button class="act" onclick="criarConta()">Criar e entrar</button>
+  <button class="sec" onclick="document.getElementById('dlgConta').close()">Cancelar</button></div>
+</dialog>
+<main>
+  <nav>
+    <button data-v="propostas" class="on">Propostas</button>
+    <button data-v="votacoes">Votações</button>
+    <button data-v="temas">Temas</button>
+    <button data-v="acoes">As minhas acções</button>
+    <button data-v="delegacoes">Delegações</button>
+    <button data-v="auditoria">Auditoria</button>
+  </nav>
+  <div id="view"></div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+let WHO = localStorage.getItem("who") || "nuno";
+let VIEW="propostas", DETAIL=null, TEMA=null, TAB="texto";
+const $ = s => document.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const toast = m => { const t=$("#toast"); t.textContent=m; t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"), 2800); };
+const dt = ts => new Date(ts*1000).toLocaleString("pt-PT",{dateStyle:"short",timeStyle:"short"});
+
+async function api(path, opts={}) {
+  const r = await fetch("/api"+path, {...opts,
+    headers: {"Content-Type":"application/json","X-User":WHO, ...(opts.headers||{})}});
+  if (!r.ok) { let d; try{d=await r.json()}catch(e){d={}}
+    throw new Error(typeof d.detail==="string"?d.detail:r.status); }
+  return r.json();
+}
+async function initWho(){
+  const users = await api("/users");
+  if(!users.some(u=>u.handle===WHO)) WHO=users[0].handle;
+  $("#who").innerHTML = users.map(u=>
+    `<option value="${u.handle}" ${u.handle===WHO?"selected":""}>${esc(u.nome)} (@${u.handle})</option>`).join("");
+  $("#who").onchange = e => { WHO=e.target.value; localStorage.setItem("who",WHO); render(); };
+}
+async function criarConta(){
+  try{ const u = await api("/users",{method:"POST",body:JSON.stringify({
+      handle:$("#nc_h").value.trim(), nome:$("#nc_n").value.trim()})});
+    WHO=u.handle; localStorage.setItem("who",WHO);
+    document.getElementById("dlgConta").close(); await initWho(); render();
+    toast("Bem-vindo/a, "+u.nome);
+  }catch(e){toast("Erro: "+e.message)}
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  VIEW=b.dataset.v; DETAIL=null; TEMA=null; TAB="texto";
+  document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  render();
+});
+const badge = e => ({discussao:'<span class="badge b-disc">em discussão</span>',
+  votacao:'<span class="badge b-vot">em votação</span>',
+  em_votacao:'<span class="badge b-vot">em votação</span>',
+  encerrada:'<span class="badge b-enc">encerrada</span>',
+  proposta:'<span class="badge b-disc">pendente</span>',
+  aceite:'<span class="badge b-ok">aceite</span>',
+  rejeitada:'<span class="badge b-no">rejeitada</span>'}[e]||"");
+const tipoCom = t => t==="a_favor"?"💚 a favor":t==="contra"?"❤️‍🔥 contra":"💬";
+function aiBox(id){ return `<div class="aibox" id="${id}" style="display:none"></div>`; }
+async function aiCall(boxId, payload){
+  const box = $("#"+boxId); box.style.display="block";
+  box.innerHTML = '<span class="tag">Assistente IA</span><br>a pensar…';
+  try{ const r = await api("/ai/assistir",{method:"POST",body:JSON.stringify(payload)});
+    box.innerHTML = `<span class="tag">Assistente IA · modo ${esc(r.modo)}${r.modelo?" ("+esc(r.modelo)+")":""}</span>\n${esc(r.resposta)}`;
+  }catch(e){ box.innerHTML = `<span class="tag">Assistente IA</span>\nErro: ${esc(e.message)}`; }
+}
+
+// ================= Propostas (lista + nova) =================
+async function vPropostas(){
+  if (DETAIL) return vProposta(DETAIL);
+  const [props, temas] = await Promise.all([api("/propostas"), api("/temas")]);
+  $("#view").innerHTML = `
+  <section><h2>Propostas</h2>
+    ${props.map(p=>`<div class="item" onclick="DETAIL=${p.id};TAB='texto';render()">
+      <b>${esc(p.titulo)}</b>${badge(p.estado)}
+      <div class="mut">${esc(p.tema)} · por ${esc(p.autor.nome)} · âmbito: ${esc(p.ambito)}</div>
+    </div>`).join("") || "<p class='mut'>Sem propostas.</p>"}
+  </section>
+  <section><h2>Nova proposta</h2>
+    <div class="row"><input id="np_t" placeholder="Título (mín. 8 caracteres)"></div>
+    <div class="row"><textarea id="np_r" placeholder="Resumo — qual o problema e o que propões (mín. 20 caracteres)"></textarea></div>
+    <div class="row"><textarea id="np_a" placeholder="Articulado (opcional — podes pedir ao assistente para gerar)"></textarea></div>
+    <div class="row">
+      <select id="np_tema">${temas.map(t=>`<option value="${t.id}">${esc(t.nome)}</option>`).join("")}</select>
+      <input id="np_amb" value="nacional" placeholder="âmbito">
+    </div>
+    <div class="row">
+      <button class="ai" onclick="aiCall('ai_np',{tipo:'clarificar',texto:$('#np_r').value})">🪄 Clarificar a ideia</button>
+      <button class="ai" onclick="aiCall('ai_np',{tipo:'definicao',texto:$('#np_r').value})">🪄 Definições de termos</button>
+      <button class="ai" onclick="aiGerarArticulado()">🪄 Gerar articulado</button>
+      <button class="act" onclick="novaProposta()">Criar e abrir discussão</button>
+    </div>
+    ${aiBox("ai_np")}
+    <p class="mut">O assistente IA fomenta e clarifica — nunca decide. Sem ANTHROPIC_API_KEY corre em modo offline (regras simples).</p>
+  </section>`;
+}
+async function aiGerarArticulado(){
+  await aiCall("ai_np",{tipo:"articulado",texto:$("#np_r").value});
+  const txt = $("#ai_np").textContent.replace(/^Assistente IA.*\n/,"");
+  if(!/Erro:/.test(txt)) $("#np_a").value = txt;
+}
+async function novaProposta(){
+  try{ const p = await api("/propostas",{method:"POST",body:JSON.stringify({
+    titulo:$("#np_t").value, resumo:$("#np_r").value, articulado:$("#np_a").value,
+    tema_id:+$("#np_tema").value, ambito:$("#np_amb").value||"nacional"})});
+    toast("Proposta criada — em discussão"); DETAIL=p.id; render();
+  }catch(e){toast("Erro: "+e.message)}
+}
+
+// ================= Página da proposta =================
+async function vProposta(id){
+  let p; try{ p = await api("/propostas/"+id);}catch(e){DETAIL=null;return render();}
+  const tabs = [["texto","Texto & votação"],["adendas",`Adendas (${p.adendas.length})`],
+                ["discussao",`Discussão (${p.comentarios.length})`],["acoes",`Acções (${p.acoes.length})`]];
+  $("#view").innerHTML = `
+  <span class="back" onclick="DETAIL=null;render()">← todas as propostas</span>
+  <section>
+    <h2>${esc(p.titulo)} ${badge(p.estado)}</h2>
+    <p class="mut">${esc(p.tema)} · por ${esc(p.autor.nome)} (@${esc(p.autor.handle)}) · âmbito: ${esc(p.ambito)}
+      ${p.ligacao_lei?` · <a href="${esc(p.ligacao_lei)}" target="_blank" rel="noopener">lei relacionada</a>`:""}</p>
+    <div class="tabs2">${tabs.map(([k,l])=>`<button class="${TAB===k?'on':''}" onclick="TAB='${k}';render()">${l}</button>`).join("")}</div>
+    <div id="tab"></div>
+  </section>`;
+  if (TAB==="texto") tabTexto(p);
+  else if (TAB==="adendas") tabAdendas(p);
+  else if (TAB==="discussao") tabDiscussao(p);
+  else tabAcoes(p);
+}
+
+async function tabTexto(p){
+  let resHtml="";
+  if (p.estado!=="discussao"){
+    const r = await api(`/propostas/${p.id}/resultado`);
+    const tot = Math.max(1,r.total_exercidos);
+    const seg=(n,c,l)=>n?`<div style="background:${c};width:${100*n/tot}%">${l} ${n}</div>`:"";
+    resHtml = `<h3>${p.estado==="encerrada"?"Resultado final":"Resultado parcial"} — <b>${r.resultado.replace("_"," ")}</b></h3>
+    <div class="bar">${seg(r.contagem.sim,"var(--fav)","Sim")}${seg(r.contagem.nao,"var(--con)","Não")}${seg(r.contagem.abstencao,"var(--abs)","Abst.")}</div>
+    <p class="mut">${r.total_exercidos} exercidos (${r.votos_directos} directos + ${r.via_delegacao} delegados) ·
+      não exercidos: ${r.nao_exercidos.sem_voto+r.nao_exercidos.ciclo+r.nao_exercidos.profundidade} ·
+      pesos: ${Object.entries(r.pesos_votantes).map(([h,w])=>`@${h}×${w}`).join(", ")||"—"}</p>`;
+  }
+  const votar = p.estado==="votacao" ? `<h3>O teu voto</h3>
+    <div class="row">
+      <button class="vbtn" style="border-color:var(--fav)" onclick="votar(${p.id},'sim')">Sim</button>
+      <button class="vbtn" style="border-color:var(--con)" onclick="votar(${p.id},'nao')">Não</button>
+      <button class="vbtn" style="border-color:var(--abs)" onclick="votar(${p.id},'abstencao')">Abstenção</button>
+    </div>
+    <p class="mut">Sem voto directo, vale a tua delegação (proposta → tema → global). Fecho: ${dt(p.votacao_fecho)}</p>
+    <div class="row"><input id="dlg_p" placeholder="delegar nesta proposta: handle">
+      <button class="sec" onclick="delegar('proposta:${p.id}',$('#dlg_p').value)">Delegar nesta proposta</button></div>`:"";
+  const acoes=[];
+  if (p.estado==="discussao") acoes.push(`<button class="act" onclick="mudaEstado(${p.id},'abrir_votacao')">Abrir votação (72 h) — autor</button>`);
+  if (p.estado==="votacao") acoes.push(`<button class="sec" onclick="mudaEstado(${p.id},'encerrar')">Encerrar — autor</button>`);
+  $("#tab").innerHTML = `
+    <p>${esc(p.resumo)}</p>
+    ${p.articulado?`<h3>Articulado</h3><pre style="white-space:pre-wrap;font-size:13px">${esc(p.articulado)}</pre>`:""}
+    ${resHtml}${votar}<div class="row">${acoes.join("")}</div>`;
+}
+async function votar(id,op){try{await api(`/propostas/${id}/voto`,{method:"POST",body:JSON.stringify({opcao:op})});toast("Voto registado: "+op);render();}catch(e){toast("Erro: "+e.message)}}
+async function mudaEstado(id,ac){try{await api(`/propostas/${id}/${ac}`,{method:"POST",body:ac==="abrir_votacao"?JSON.stringify({duracao_horas:72}):undefined});toast("OK");render();}catch(e){toast("Erro: "+e.message)}}
+
+// ---------- adendas ----------
+async function tabAdendas(p){
+  let html = p.adendas.map(a=>{
+    let extra="";
+    if (a.estado==="em_votacao")
+      extra = `<div class="row">
+        <button class="sec" onclick="votarAdenda(${a.id},'sim')">Sim</button>
+        <button class="sec" onclick="votarAdenda(${a.id},'nao')">Não</button>
+        <button class="sec" onclick="votarAdenda(${a.id},'abstencao')">Abstenção</button>
+        <button class="sec" onclick="resAdenda(${a.id})">ver resultado parcial</button>
+      </div><div id="res_ad_${a.id}"></div>
+      <p class="mut">${a.n_votos} votos directos · fecho: ${a.votacao_fecho?dt(a.votacao_fecho):"—"} · delegações resolvidas no contexto desta proposta</p>`;
+    if (a.estado==="proposta")
+      extra = `<div class="row">
+        <button class="sec" onclick="decidirAdenda(${a.id},'aceite')">Aceitar (autor)</button>
+        <button class="sec" onclick="decidirAdenda(${a.id},'rejeitada')">Rejeitar (autor)</button>
+        <button class="sec" onclick="abrirVotAdenda(${a.id})">Pôr à votação 24 h (autor)</button>
+      </div>`;
+    return `<div class="adenda"><b>${esc(a.titulo)}</b> ${badge(a.estado)}
+      <div class="mut">por ${esc(a.autor.nome)} · ${dt(a.criada)}</div>
+      <p style="margin:6px 0">${esc(a.texto)}</p>${extra}</div>`;
+  }).join("") || "<p class='mut'>Sem adendas. Propõe a primeira alteração ao texto.</p>";
+  if (p.estado!=="encerrada") html += `
+    <h3>Nova adenda</h3>
+    <div class="row"><input id="ad_t" placeholder="Título da alteração"></div>
+    <div class="row"><textarea id="ad_x" placeholder="Texto da alteração proposta (o que muda no articulado)"></textarea></div>
+    <div class="row">
+      <button class="ai" onclick="aiCall('ai_ad',{tipo:'definicao',texto:$('#ad_x').value})">🪄 Definições</button>
+      <button class="ai" onclick="aiCall('ai_ad',{tipo:'clarificar',texto:$('#ad_x').value})">🪄 Clarificar</button>
+      <button class="act" onclick="novaAdenda(${p.id})">Submeter adenda</button>
+    </div>${aiBox("ai_ad")}
+    <p class="mut">O autor da proposta pode aceitar/rejeitar directamente ou pôr a adenda à votação da comunidade. Adendas aceites são incorporadas no articulado, com rasto no livro-razão.</p>`;
+  $("#tab").innerHTML = html;
+}
+async function novaAdenda(pid){try{await api(`/propostas/${pid}/adendas`,{method:"POST",body:JSON.stringify({titulo:$("#ad_t").value,texto:$("#ad_x").value})});toast("Adenda submetida");render();}catch(e){toast("Erro: "+e.message)}}
+async function decidirAdenda(id,d){try{await api(`/adendas/${id}/decidir`,{method:"POST",body:JSON.stringify({decisao:d})});toast("Adenda "+d);render();}catch(e){toast("Erro: "+e.message)}}
+async function abrirVotAdenda(id){try{await api(`/adendas/${id}/abrir_votacao`,{method:"POST",body:JSON.stringify({duracao_horas:24})});toast("Adenda em votação");render();}catch(e){toast("Erro: "+e.message)}}
+async function votarAdenda(id,op){try{await api(`/adendas/${id}/voto`,{method:"POST",body:JSON.stringify({opcao:op})});toast("Voto na adenda: "+op);}catch(e){toast("Erro: "+e.message)}}
+async function resAdenda(id){
+  try{const r=await api(`/adendas/${id}/resultado`);
+    $("#res_ad_"+id).innerHTML=`<p class="mut">Sim ${r.contagem.sim} · Não ${r.contagem.nao} · Abst. ${r.contagem.abstencao} (${r.via_delegacao} por delegação) → <b>${r.resultado}</b></p>`;
+  }catch(e){toast("Erro: "+e.message)}
+}
+
+// ---------- discussão ----------
+function tabDiscussao(p){
+  $("#tab").innerHTML = `
+    <div class="row"><button class="ai" onclick="aiCall('ai_disc',{tipo:'resumo_debate',proposta_id:${p.id}})">🪄 Sintetizar o debate (a favor vs. contra)</button></div>
+    ${aiBox("ai_disc")}
+    ${p.comentarios.map(c=>`<div class="com ${c.tipo}">
+      <div class="meta">${tipoCom(c.tipo)} · ${esc(c.autor.nome)} · ${dt(c.criado)}</div>
+      ${esc(c.texto)}</div>`).join("") || "<p class='mut'>Ainda sem comentários.</p>"}
+    ${p.estado!=="encerrada"?`
+    <div class="row"><textarea id="cm_t" placeholder="Comenta ou apresenta um argumento…"></textarea></div>
+    <div class="row">
+      <select id="cm_tipo" style="flex:0 0 220px"><option value="neutro">comentário</option>
+        <option value="a_favor">argumento a favor</option><option value="contra">argumento contra</option></select>
+      <button class="act" onclick="comentar(${p.id})">Publicar</button>
+    </div>`:""}`;
+}
+async function comentar(id){try{await api(`/propostas/${id}/comentarios`,{method:"POST",body:JSON.stringify({texto:$("#cm_t").value,tipo:$("#cm_tipo").value})});render();}catch(e){toast("Erro: "+e.message)}}
+
+// ---------- action items ----------
+async function tabAcoes(p){
+  const users = await api("/users");
+  const selResp = (a)=>`<select onchange="patchAcao(${a.id},{responsavel:this.value})">
+    <option value="">— ninguém —</option>
+    ${users.map(u=>`<option value="${u.handle}" ${a.responsavel&&a.responsavel.handle===u.handle?"selected":""}>@${u.handle}</option>`).join("")}</select>`;
+  const selEst = (a)=>`<select onchange="patchAcao(${a.id},{estado:this.value})">
+    ${["aberto","em_curso","feito"].map(e=>`<option ${a.estado===e?"selected":""}>${e}</option>`).join("")}</select>`;
+  $("#tab").innerHTML = `
+    <p class="mut">Trabalho necessário para levar a proposta aos canais formais: recolher dados, pareceres, assinaturas, contactos.</p>
+    <table><tr><th>Acção</th><th>Responsável</th><th>Prazo</th><th>Estado</th></tr>
+    ${p.acoes.map(a=>`<tr class="${a.estado==='feito'?'estado-feito':''}">
+      <td><b>${esc(a.titulo)}</b>${a.descricao?`<div class="mut">${esc(a.descricao)}</div>`:""}</td>
+      <td>${selResp(a)}</td>
+      <td><input type="date" value="${a.prazo||""}" style="width:auto;padding:4px" onchange="patchAcao(${a.id},{prazo:this.value})"></td>
+      <td>${selEst(a)}</td></tr>`).join("")}
+    </table>
+    ${p.acoes.length===0?"<p class='mut'>Sem acções.</p>":""}
+    <h3>Nova acção</h3>
+    <div class="row"><input id="ac_t" placeholder="O que é preciso fazer?"></div>
+    <div class="row">
+      <select id="ac_r"><option value="">responsável (opcional)</option>
+        ${users.map(u=>`<option value="${u.handle}">@${u.handle}</option>`).join("")}</select>
+      <input id="ac_p" type="date">
+      <button class="act" onclick="novaAcao(${p.id})">Adicionar</button>
+    </div>`;
+}
+async function novaAcao(pid){
+  try{ const body={titulo:$("#ac_t").value};
+    if($("#ac_r").value) body.responsavel=$("#ac_r").value;
+    if($("#ac_p").value) body.prazo=$("#ac_p").value;
+    await api(`/propostas/${pid}/acoes`,{method:"POST",body:JSON.stringify(body)});
+    toast("Acção criada"); render();
+  }catch(e){toast("Erro: "+e.message)}
+}
+async function patchAcao(id,patch){
+  try{ await api(`/acoes/${id}`,{method:"PATCH",body:JSON.stringify(patch)}); toast("Actualizado"); }
+  catch(e){toast("Erro: "+e.message); render();}
+}
+
+// ================= Votações abertas =================
+async function vVotacoes(){
+  const v = await api("/votacoes");
+  $("#view").innerHTML = `
+  <section><h2>Votações abertas</h2>
+    <h3>Propostas</h3>
+    ${v.propostas.map(p=>`<div class="item" onclick="VIEW='propostas';DETAIL=${p.id};TAB='texto';render()">
+      <b>${esc(p.titulo)}</b><div class="mut">fecho: ${dt(p.votacao_fecho)} · por ${esc(p.autor.nome)}</div></div>`).join("")||"<p class='mut'>Nenhuma proposta em votação.</p>"}
+    <h3>Adendas</h3>
+    ${v.adendas.map(a=>`<div class="item" onclick="VIEW='propostas';DETAIL=${a.proposta_id};TAB='adendas';render()">
+      <b>${esc(a.titulo)}</b><div class="mut">na proposta «${esc(a.proposta_titulo)}» · fecho: ${a.votacao_fecho?dt(a.votacao_fecho):"—"}</div></div>`).join("")||"<p class='mut'>Nenhuma adenda em votação.</p>"}
+  </section>`;
+}
+
+// ================= Temas =================
+async function vTemas(){
+  if (TEMA) return vTema(TEMA);
+  const temas = await api("/temas");
+  $("#view").innerHTML = `<section><h2>Discussão por tema</h2>
+  <p class="mut">Debate a montante das propostas: que problemas devíamos atacar em cada área?</p>
+  ${temas.map(t=>`<div class="item" onclick="TEMA=${t.id};render()">
+    <b>${esc(t.nome)}</b><div class="mut">${t.propostas} propostas · ${t.comentarios} contribuições</div>
+  </div>`).join("")}</section>`;
+}
+async function vTema(id){
+  const t = await api("/temas/"+id);
+  $("#view").innerHTML = `
+  <span class="back" onclick="TEMA=null;render()">← todos os temas</span>
+  <section><h2>${esc(t.nome)}</h2>
+    ${t.propostas.length?`<h3>Propostas neste tema</h3>`+t.propostas.map(p=>
+      `<div class="item" onclick="TEMA=null;DETAIL=${p.id};VIEW='propostas';TAB='texto';render()"><b>${esc(p.titulo)}</b>${badge(p.estado)}</div>`).join(""):""}
+    <h3>Fórum (${t.comentarios.length})</h3>
+    ${t.comentarios.map(c=>`<div class="com">
+      <div class="meta">${esc(c.autor.nome)} · ${dt(c.criado)}</div>${esc(c.texto)}</div>`).join("")||"<p class='mut'>Sê o primeiro a contribuir.</p>"}
+    <div class="row"><textarea id="tm_t" placeholder="Que problema devíamos atacar neste tema?"></textarea></div>
+    <div class="row"><button class="act" onclick="comentarTema(${id})">Publicar</button></div>
+    <div class="row" style="margin-top:10px"><input id="dlg_t" placeholder="delegar neste tema: handle">
+      <button class="sec" onclick="delegar('tema:${id}',$('#dlg_t').value)">Delegar neste tema</button></div>
+  </section>`;
+}
+async function comentarTema(id){try{await api(`/temas/${id}/comentarios`,{method:"POST",body:JSON.stringify({texto:$("#tm_t").value})});render();}catch(e){toast("Erro: "+e.message)}}
+
+// ================= As minhas acções =================
+async function vAcoes(){
+  const acs = await api("/acoes");
+  $("#view").innerHTML = `<section><h2>As minhas acções pendentes</h2>
+  ${acs.length?`<table><tr><th>Acção</th><th>Proposta</th><th>Prazo</th><th>Estado</th></tr>
+    ${acs.map(a=>`<tr><td><b>${esc(a.titulo)}</b></td>
+      <td class="mut">${esc(a.proposta_titulo)}</td><td>${a.prazo||"—"}</td>
+      <td><select onchange="patchAcao(${a.id},{estado:this.value}).then(()=>render())">
+        ${["aberto","em_curso","feito"].map(e=>`<option ${a.estado===e?"selected":""}>${e}</option>`).join("")}</select></td></tr>`).join("")}
+    </table>`:"<p class='mut'>Nada atribuído a ti. 🎉</p>"}
+  </section>`;
+}
+
+// ================= Delegações =================
+async function vDelegacoes(){
+  const [d, users, temas] = await Promise.all([api("/delegacoes"), api("/users"), api("/temas")]);
+  const nomeEscopo = e => e==="global"?"🌍 global"
+    : e.startsWith("tema:") ? "🏷️ "+((temas.find(t=>t.id==e.slice(5))||{}).nome||e)
+    : "📄 proposta #"+e.slice(9);
+  $("#view").innerHTML = `
+  <section><h2>As minhas delegações</h2>
+    <p class="mut">Quem vota por ti quando não votas. Precedência: proposta → tema → global; transitiva; o teu voto directo vence sempre; revogável a qualquer momento.</p>
+    ${d.minhas.map(x=>`<span class="pill">${nomeEscopo(x.escopo)} → <b>@${esc(x.delegado.handle)}</b>
+      <button onclick="revogar(${x.id})">✕</button></span>`).join("") || "<p class='mut'>Não tens delegações activas.</p>"}
+    <h3>Nova delegação</h3>
+    <div class="row">
+      <select id="d_alvo">${users.filter(u=>u.handle!==WHO).map(u=>`<option value="${u.handle}">${esc(u.nome)} (@${u.handle})</option>`).join("")}</select>
+      <select id="d_escopo"><option value="global">🌍 em todos os temas</option>
+        ${temas.map(t=>`<option value="tema:${t.id}">🏷️ ${esc(t.nome)}</option>`).join("")}</select>
+      <button class="act" onclick="delegar($('#d_escopo').value,$('#d_alvo').value)">Delegar</button>
+    </div>
+  </section>
+  <section><h2>Confiança recebida</h2>
+    ${d.recebidas.length? d.recebidas.map(r=>`<span class="pill">${nomeEscopo(r.escopo)}: <b>${r.n}</b> ${r.n>1?"delegam":"delega"} em ti</span>`).join("") : "<p class='mut'>Ninguém delegou em ti (ainda).</p>"}
+  </section>`;
+}
+async function delegar(escopo, alvo){
+  if(!alvo) return toast("Indica o handle do delegado");
+  try{ await api("/delegacoes",{method:"POST",body:JSON.stringify({delegado:alvo.replace(/^@/,""),escopo})});
+    toast("Delegação registada"); render(); }catch(e){toast("Erro: "+e.message)}
+}
+async function revogar(id){try{await api("/delegacoes/"+id,{method:"DELETE"});toast("Revogada");render();}catch(e){toast("Erro: "+e.message)}}
+
+// ================= Auditoria =================
+async function vAuditoria(){
+  const [v, lg] = await Promise.all([api("/ledger/verify"), api("/ledger?limit=80")]);
+  $("#view").innerHTML = `
+  <section><h2>Livro-razão (hash-chain)</h2>
+    <p>Integridade: ${v.valido?`<span class="ok">✔ cadeia íntegra</span>`:`<span class="err">✘ adulteração no registo ${v.falha_no_seq}</span>`} · ${v.registos} registos</p>
+    <p class="mut">Cada evento referencia o hash do anterior. Em produção, a votação é substituída pelo protocolo Vocdoni (verificável ponta-a-ponta, voto secreto).</p>
+    <table><tr><th>#</th><th>quando</th><th>evento</th><th>conteúdo</th><th>hash</th></tr>
+    ${lg.map(r=>`<tr><td>${r.seq}</td><td>${dt(r.ts)}</td>
+      <td>${esc(r.tipo)}</td><td><code>${esc(r.payload)}</code></td><td><code>${r.hash.slice(0,14)}…</code></td></tr>`).join("")}
+    </table>
+  </section>`;
+}
+
+async function render(){
+  try{
+    if (VIEW==="propostas") await vPropostas();
+    else if (VIEW==="votacoes") await vVotacoes();
+    else if (VIEW==="temas") await vTemas();
+    else if (VIEW==="acoes") await vAcoes();
+    else if (VIEW==="delegacoes") await vDelegacoes();
+    else await vAuditoria();
+  }catch(e){ $("#view").innerHTML = `<section><p class="err">Erro: ${esc(e.message)}</p></section>`; }
+}
+initWho().then(render);
+</script>
+</body>
+</html>

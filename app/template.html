@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Democracia PT — Transparência Parlamentar (XVII Legislatura)</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1a1d21; --mut:#68707a; --line:#e3e6ea;
+  --acc:#1f6f54; --fav:#2e8b57; --con:#c0392b; --abs:#b8860b; --aus:#9aa3ad;
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#10241c;color:#fff;padding:26px 22px}
+header h1{margin:0 0 4px;font-size:22px;font-weight:650}
+header p{margin:0;color:#bcd3c9;font-size:13px}
+header a{color:#9fd6bd}
+main{max-width:1180px;margin:0 auto;padding:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card .n{font-size:26px;font-weight:700}
+.card .l{font-size:12px;color:var(--mut)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;margin:14px 0}
+h2{margin:0 0 4px;font-size:17px}
+.sub{color:var(--mut);font-size:12.5px;margin:0 0 12px}
+.seats{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:10px 0 6px}
+.seats div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:600;min-width:0;overflow:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;background:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}
+th,td{padding:6px 8px;text-align:center;border:1px solid var(--line)}
+th{background:#f0f2f4}
+td.diag{background:#f0f2f4}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:13px}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters select,.filters input{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;background:#fff}
+.filters input{flex:1;min-width:200px}
+.ini{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;background:#fff}
+.ini .t{font-weight:600;font-size:14px;cursor:pointer}
+.ini .m{font-size:12px;color:var(--mut);margin-top:2px}
+.badge{display:inline-block;border-radius:4px;padding:1px 7px;font-size:11px;font-weight:600;margin-left:6px}
+.b-ap{background:#e3f4ea;color:#1d6b41}.b-rj{background:#fbe7e4;color:#a33225}.b-ou{background:#eef0f2;color:#5a626b}
+.vot{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;display:none}
+.vot .ph{font-weight:600;margin:6px 0 3px}
+.chip{display:inline-block;border-radius:4px;color:#fff;padding:1px 8px;margin:1px 3px 1px 0;font-size:11.5px;font-weight:600}
+.row{display:flex;gap:6px;align-items:baseline;margin:2px 0}
+.row .k{width:80px;font-size:12px;color:var(--mut);flex:none}
+.bar{display:flex;height:18px;border-radius:4px;overflow:hidden;background:#eef0f2;margin:4px 0}
+.bar>div{height:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.pstats{width:100%;font-size:13px}
+.pstats td,.pstats th{text-align:left;border:none;border-bottom:1px solid var(--line);padding:7px 6px}
+.pstats td:not(:first-child),.pstats th:not(:first-child){text-align:right}
+.note{font-size:12px;color:var(--mut)}
+footer{padding:24px;text-align:center;font-size:12px;color:var(--mut)}
+.more{margin:12px auto;display:block;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 18px;cursor:pointer}
+.dep{font-size:11.5px;color:var(--mut);font-style:italic}
+
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.nav a{color:#bcd3c9;text-decoration:none;font-size:13px;padding:4px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.15)}.nav a:hover{background:rgba(255,255,255,.10)}.nav a.on{background:#9fd6bd;color:#10241c;font-weight:600;border-color:#9fd6bd}
+</style>
+</head>
+<body>
+<header>
+  <h1>Democracia PT — Transparência Parlamentar</h1>
+  <p>XVII Legislatura (desde 2025-06-03) · Fonte: <a href="https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx" target="_blank" rel="noopener">Dados Abertos da Assembleia da República</a> · Protótipo (camada 1 de 3)</p>
+<nav class="nav"><a href="index.html" class="on">Parlamento</a><a href="evolucao.html">Evolução</a><a href="contratos.html">Contratação</a><a href="emprego.html">Trabalho</a><a href="iefp.html">Desemprego</a></nav>
+</header>
+<main>
+  <div class="cards" id="kpis"></div>
+
+  <section>
+    <h2>Composição da Assembleia</h2>
+    <p class="sub">Deputados em efectividade de funções por grupo parlamentar (230 lugares).</p>
+    <div class="seats" id="seats"></div>
+    <div class="legend" id="seatsLegend"></div>
+  </section>
+
+  <section>
+    <h2>Alinhamento entre partidos</h2>
+    <p class="sub">% de votações em que os dois partidos votaram no mesmo sentido (a favor / contra / abstenção), nas votações com sentido expresso de ambos. Verde = alinhados, vermelho = opostos.</p>
+    <div style="overflow:auto"><table id="matrix"></table></div>
+  </section>
+
+  <div class="grid2">
+  <section>
+    <h2>Perfil dos partidos</h2>
+    <p class="sub">Iniciativas apresentadas (como autor) e sentido de voto agregado.</p>
+    <table class="pstats" id="pstats"></table>
+  </section>
+  <section>
+    <h2>Direcção da governação</h2>
+    <p class="sub">Resultados das votações por origem da iniciativa — o que passa e o que é travado.</p>
+    <div id="gov"></div>
+    <p class="note">Iniciativas do Governo são Propostas de Lei; as dos grupos parlamentares são Projetos de Lei/Resolução. A taxa de aprovação revela a geometria da maioria.</p>
+  </section>
+  </div>
+
+  <section>
+    <h2>Temas votados</h2>
+    <p class="sub">Classificação automática por palavras-chave no título (protótipo — na versão final será feita por IA com leitura do texto integral).</p>
+    <div id="temas"></div>
+  </section>
+
+  <section>
+    <h2>Iniciativas e votações</h2>
+    <p class="sub">Clica numa iniciativa para ver a direcção de voto de cada partido. Ligação para o texto integral no parlamento.pt.</p>
+    <div class="filters">
+      <input id="q" placeholder="Pesquisar no título…">
+      <select id="ftipo"><option value="">Tipo: todos</option></select>
+      <select id="ftema"><option value="">Tema: todos</option></select>
+      <select id="fautor"><option value="">Autor: todos</option></select>
+      <select id="fres"><option value="">Resultado: todos</option>
+        <option>Aprovado</option><option>Rejeitado</option></select>
+    </div>
+    <div id="lista"></div>
+    <button class="more" id="more">Mostrar mais</button>
+  </section>
+
+  <section>
+    <h2>Nota metodológica</h2>
+    <p class="note">Dados descarregados dos ficheiros JSON oficiais de Dados Abertos da Assembleia da República (Iniciativas e Informação Base, XVII Legislatura) e processados pelo script <code>etl/process.py</code> deste projecto. O campo «detalhe» de cada votação regista o sentido de voto por grupo parlamentar; votos individuais divergentes (indicados pela AR por deputado) são mostrados em itálico. Votações unânimes podem não ter detalhe por partido na fonte — nesses casos a AR regista apenas o resultado. Em Portugal o voto é maioritariamente expresso por grupo parlamentar; não existe votação electrónica nominal sistemática de cada deputado.</p>
+  </section>
+</main>
+<footer>Protótipo Democracia PT · dados: Assembleia da República (reutilização livre com menção da fonte) · gerado em __BUILD_DATE__</footer>
+<script>
+const DATA = __DATA__;
+const PARTIDOS = __PARTIDOS__;
+const CORES = {"PSD":"#f08a24","PS":"#e0218a","CH":"#202a5e","IL":"#0aa5c2","L":"#7ac143","PCP":"#a01010","CDS-PP":"#1c6ec7","BE":"#d11e1e","PAN":"#0d7a5f","JPP":"#3aa17e","Ninsc":"#888"};
+const ORDEM = ["PSD","CH","PS","IL","L","PCP","CDS-PP","BE","PAN","JPP"];
+const cor = s => CORES[s] || "#888";
+
+// ---------- KPIs ----------
+const comVot = DATA.filter(r=>r.votacoes.length);
+const aprovadas = DATA.filter(r=>r.votacoes.some(v=>(v.resultado||"").startsWith("Aprovado")));
+const rejeitadas = DATA.filter(r=>r.votacoes.length && r.votacoes.every(v=>!((v.resultado||"").startsWith("Aprovado"))) && r.votacoes.some(v=>(v.resultado||"").startsWith("Rejeitado")));
+const unanimes = comVot.filter(r=>r.votacoes.some(v=>v.unanime));
+document.getElementById("kpis").innerHTML = [
+  [DATA.length,"iniciativas entradas"],
+  [comVot.length,"com votação em plenário"],
+  [aprovadas.length,"com aprovação"],
+  [rejeitadas.length,"rejeitadas"],
+  [Math.round(100*unanimes.length/comVot.length)+"%","com votação unânime"]
+].map(([n,l])=>`<div class="card"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+
+// ---------- Composição ----------
+const tot = PARTIDOS.reduce((a,p)=>a+p.lugares,0);
+const pOrd = [...PARTIDOS].sort((a,b)=>ORDEM.indexOf(a.sigla)-ORDEM.indexOf(b.sigla));
+document.getElementById("seats").innerHTML = pOrd.map(p=>
+  `<div style="background:${cor(p.sigla)};flex:${p.lugares}" title="${p.nome}: ${p.lugares}">${p.lugares>5?p.sigla+" "+p.lugares:""}</div>`).join("");
+document.getElementById("seatsLegend").innerHTML = pOrd.map(p=>
+  `<span style="--c:${cor(p.sigla)}">${p.sigla} ${p.lugares}</span>`).join("");
+
+// ---------- Matriz de alinhamento ----------
+function sentidoMap(v){
+  const m={};
+  v.a_favor.forEach(p=>m[p]="F"); v.contra.forEach(p=>m[p]="C"); v.abstencao.forEach(p=>m[p]="A");
+  return m;
+}
+const sigs = ORDEM.filter(s=>PARTIDOS.some(p=>p.sigla===s));
+const ag={}, tt={};
+sigs.forEach(a=>{ag[a]={};tt[a]={};sigs.forEach(b=>{ag[a][b]=0;tt[a][b]=0;})});
+DATA.forEach(r=>r.votacoes.forEach(v=>{
+  const m=sentidoMap(v);
+  sigs.forEach(a=>sigs.forEach(b=>{
+    if(m[a]&&m[b]){tt[a][b]++; if(m[a]===m[b])ag[a][b]++;}
+  }));
+}));
+let mh="<tr><th></th>"+sigs.map(s=>`<th style="color:${cor(s)}">${s}</th>`).join("")+"</tr>";
+sigs.forEach(a=>{
+  mh+=`<tr><th style="color:${cor(a)}">${a}</th>`+sigs.map(b=>{
+    if(a===b)return`<td class="diag">—</td>`;
+    const pct=tt[a][b]?Math.round(100*ag[a][b]/tt[a][b]):0;
+    const hue=pct*1.2; // 0=vermelho,120=verde
+    return`<td style="background:hsl(${hue},55%,88%)" title="${ag[a][b]}/${tt[a][b]} votações">${pct}%</td>`;
+  }).join("")+"</tr>";
+});
+document.getElementById("matrix").innerHTML=mh;
+
+// ---------- Perfil dos partidos ----------
+const stats={};
+sigs.forEach(s=>stats[s]={apres:0,aprov:0,F:0,C:0,A:0});
+DATA.forEach(r=>{
+  r.autores.forEach(a=>{ if(stats[a]){stats[a].apres++;
+    if(r.votacoes.some(v=>(v.resultado||"").startsWith("Aprovado")))stats[a].aprov++;}});
+  r.votacoes.forEach(v=>{const m=sentidoMap(v);
+    sigs.forEach(s=>{if(m[s])stats[s][m[s]]++;});});
+});
+document.getElementById("pstats").innerHTML =
+ "<tr><th>Partido</th><th>Apresentou</th><th>Aprovadas</th><th>A favor</th><th>Contra</th><th>Abstenção</th></tr>"+
+ sigs.map(s=>{const t=stats[s];
+  return`<tr><td><b style="color:${cor(s)}">${s}</b></td><td>${t.apres}</td><td>${t.aprov} <span class="note">(${t.apres?Math.round(100*t.aprov/t.apres):0}%)</span></td><td>${t.F}</td><td>${t.C}</td><td>${t.A}</td></tr>`;}).join("");
+
+// ---------- Direcção da governação ----------
+const grupos={"Governo":r=>r.autores.includes("Governo"),
+  "Maioria (PSD/CDS-PP)":r=>r.tipo_autor==="GP"&&r.autores.some(a=>["PSD","CDS-PP"].includes(a)),
+  "Oposição (todos os restantes GP)":r=>r.tipo_autor==="GP"&&!r.autores.some(a=>["PSD","CDS-PP"].includes(a))};
+let gh="";
+Object.entries(grupos).forEach(([nome,fn])=>{
+  const rs=DATA.filter(fn), vot=rs.filter(r=>r.votacoes.length);
+  const ap=vot.filter(r=>r.votacoes.some(v=>(v.resultado||"").startsWith("Aprovado"))).length;
+  const rj=vot.filter(r=>!r.votacoes.some(v=>(v.resultado||"").startsWith("Aprovado"))).length;
+  const pct=vot.length?Math.round(100*ap/vot.length):0;
+  gh+=`<div style="margin:10px 0"><b>${nome}</b> — ${rs.length} iniciativas, ${vot.length} votadas, ${pct}% aprovadas
+  <div class="bar"><div style="background:var(--fav);width:${100*ap/Math.max(1,vot.length)}%" title="Aprovadas: ${ap}"></div><div style="background:var(--con);width:${100*rj/Math.max(1,vot.length)}%" title="Sem aprovação: ${rj}"></div></div></div>`;
+});
+document.getElementById("gov").innerHTML=gh;
+
+// ---------- Temas ----------
+const temas={};
+DATA.forEach(r=>{if(!r.votacoes.length)return; temas[r.tema]=temas[r.tema]||{n:0,ap:0};
+  temas[r.tema].n++; if(r.votacoes.some(v=>(v.resultado||"").startsWith("Aprovado")))temas[r.tema].ap++;});
+const tmax=Math.max(...Object.values(temas).map(t=>t.n));
+document.getElementById("temas").innerHTML=Object.entries(temas)
+ .sort((a,b)=>b[1].n-a[1].n).map(([t,o])=>
+ `<div class="row"><span class="k" style="width:210px">${t}</span>
+  <div class="bar" style="flex:1"><div style="background:var(--fav);width:${100*o.ap/tmax}%" title="aprovadas ${o.ap}"></div><div style="background:#cfd6dc;width:${100*(o.n-o.ap)/tmax}%" title="não aprovadas ${o.n-o.ap}"></div></div>
+  <span class="note" style="width:110px;flex:none">${o.ap}/${o.n} aprovadas</span></div>`).join("");
+
+// ---------- Lista ----------
+const selT=document.getElementById("ftipo"),selM=document.getElementById("ftema"),selA=document.getElementById("fautor");
+[...new Set(DATA.map(r=>r.tipo))].sort().forEach(t=>selT.add(new Option(t)));
+[...new Set(DATA.map(r=>r.tema))].sort().forEach(t=>selM.add(new Option(t)));
+[...sigs,"Governo","PAR","Cidadãos"].forEach(a=>selA.add(new Option(a)));
+let shown=30;
+function badge(r){
+  const ap=r.votacoes.some(v=>(v.resultado||"").startsWith("Aprovado"));
+  const rj=r.votacoes.some(v=>(v.resultado||"").startsWith("Rejeitado"));
+  if(ap)return'<span class="badge b-ap">Aprovado</span>';
+  if(rj)return'<span class="badge b-rj">Rejeitado</span>';
+  return r.votacoes.length?'<span class="badge b-ou">Votado</span>':'<span class="badge b-ou">Sem votação</span>';
+}
+function chips(l,c){return l.map(p=>`<span class="chip" style="background:${cor(p)||c}">${p}</span>`).join("")||"<span class='note'>—</span>";}
+function votHtml(r){
+  return r.votacoes.map(v=>{
+    const dep=(v.dep_a_favor.length||v.dep_contra.length||v.dep_abstencao.length)?
+      `<div class="dep">Votos individuais — a favor: ${v.dep_a_favor.join("; ")||"—"} · contra: ${v.dep_contra.join("; ")||"—"} · abstenção: ${v.dep_abstencao.join("; ")||"—"}</div>`:"";
+    const una=v.unanime?" · <b>unânime</b>":"";
+    if(!v.a_favor.length&&!v.contra.length&&!v.abstencao.length)
+      return`<div class="ph">${v.fase||"Votação"} · ${v.data||""} · ${v.resultado||""}${una}</div><div class="note">Sem detalhe por partido na fonte${v.unanime?" (votação unânime)":""}.</div>`;
+    return`<div class="ph">${v.fase||"Votação"} · ${v.data||""} · ${v.resultado||""}${una}</div>
+    <div class="row"><span class="k">A favor</span><div>${chips(v.a_favor)}</div></div>
+    <div class="row"><span class="k">Contra</span><div>${chips(v.contra)}</div></div>
+    <div class="row"><span class="k">Abstenção</span><div>${chips(v.abstencao)}</div></div>${dep}`;
+  }).join("");
+}
+function render(){
+  const q=document.getElementById("q").value.toLowerCase();
+  const ft=selT.value,fm=selM.value,fa=selA.value,fr=document.getElementById("fres").value;
+  const rs=DATA.filter(r=>
+    (!q||r.titulo.toLowerCase().includes(q))&&(!ft||r.tipo===ft)&&(!fm||r.tema===fm)&&
+    (!fa||r.autores.includes(fa))&&
+    (!fr||(fr==="Aprovado"?r.votacoes.some(v=>(v.resultado||"").startsWith("Aprovado")):r.votacoes.length&&!r.votacoes.some(v=>(v.resultado||"").startsWith("Aprovado"))&&r.votacoes.some(v=>(v.resultado||"").startsWith("Rejeitado")))));
+  document.getElementById("lista").innerHTML=rs.slice(0,shown).map((r,i)=>
+   `<div class="ini"><div class="t" onclick="this.parentNode.querySelector('.vot').style.display=this.parentNode.querySelector('.vot').style.display==='block'?'none':'block'">${r.titulo}${badge(r)}</div>
+    <div class="m">${r.tipo} ${r.nr||""} · ${r.tema} · Autor: ${r.autores.join(", ")||"?"} ${r.link?`· <a href="${r.link}" target="_blank" rel="noopener">texto integral</a>`:""}</div>
+    <div class="vot">${votHtml(r)||"<span class='note'>Sem votações registadas.</span>"}</div></div>`).join("")
+    +(rs.length?"":"<p class='note'>Sem resultados.</p>");
+  document.getElementById("more").style.display=rs.length>shown?"block":"none";
+}
+["q","ftipo","ftema","fautor","fres"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{shown=30;render();}));
+document.getElementById("more").onclick=()=>{shown+=50;render();};
+render();
+</script>
+</body>
+</html>
