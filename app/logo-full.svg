@@ -1,0 +1,43 @@
+<svg viewBox="0 0 260 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guarita">
+  <!-- Horizontal lockup: mark + wordmark, for dark background (#10241c) -->
+
+  <!-- ===== MARK ===== -->
+  <g>
+    <!-- sightline / light beams -->
+    <g stroke="#9fd6bd" stroke-width="2.4" stroke-linecap="round" opacity="0.9">
+      <line x1="32" y1="18" x2="32" y2="6"/>
+      <line x1="24.5" y1="19.5" x2="16" y2="9"/>
+      <line x1="39.5" y1="19.5" x2="48" y2="9"/>
+    </g>
+    <!-- battlement crown -->
+    <path d="M18 22 V16 H23 V19 H28.5 V16 H35.5 V19 H41 V16 H46 V22 Z" fill="#9fd6bd"/>
+    <!-- tower body -->
+    <path d="M20 22 H44 V54 H20 Z" fill="#1f6f54"/>
+    <!-- luminous opening -->
+    <path d="M32 28 a7 7 0 0 1 7 7 v9 h-14 v-9 a7 7 0 0 1 7 -7 Z" fill="#f6f7f9"/>
+    <circle cx="32" cy="36" r="3.4" fill="#b8860b"/>
+    <!-- base plinth -->
+    <rect x="16" y="54" width="32" height="4" rx="1.2" fill="#9fd6bd"/>
+  </g>
+
+  <!-- ===== WORDMARK "Guarita" (geometric paths, no fonts) ===== -->
+  <!-- baseline ~44, cap height ~24 (y 20..44), stroke-based letterforms -->
+  <g fill="none" stroke="#f6f7f9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- G -->
+    <path d="M84 27.5 a8.5 8.5 0 1 0 0 9 M84 36.5 H89.5 V37.5"/>
+    <!-- u -->
+    <path d="M100 30 V37 a4.5 4.5 0 0 0 9 0 V30 M109 30 V44"/>
+    <!-- a -->
+    <path d="M129 34.5 a4.5 4.5 0 1 0 0 5 M129 30 V44"/>
+    <!-- r -->
+    <path d="M142 30 V44 M142 34.5 a4.5 4.5 0 0 1 6 -4"/>
+    <!-- i -->
+    <path d="M158 30 V44"/>
+    <!-- t -->
+    <path d="M170 23 V40 a4 4 0 0 0 4 4 M165 30 H176"/>
+    <!-- a -->
+    <path d="M195 34.5 a4.5 4.5 0 1 0 0 5 M195 30 V44"/>
+  </g>
+  <!-- dot on the i -->
+  <circle cx="158" cy="23.5" r="1.9" fill="#9fd6bd"/>
+</svg>

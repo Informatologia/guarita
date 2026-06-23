@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Democracia PT — Transparência Parlamentar (XVII Legislatura)</title>
+<title>Guarita — Transparência Parlamentar (XVII Legislatura)</title>
 <style>
 :root{
   --bg:#f6f7f9; --card:#fff; --ink:#1a1d21; --mut:#68707a; --line:#e3e6ea;
@@ -60,11 +60,14 @@ footer{padding:24px;text-align:center;font-size:12px;color:var(--mut)}
 .dep{font-size:11.5px;color:var(--mut);font-style:italic}
 
 .nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.nav a{color:#bcd3c9;text-decoration:none;font-size:13px;padding:4px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.15)}.nav a:hover{background:rgba(255,255,255,.10)}.nav a.on{background:#9fd6bd;color:#10241c;font-weight:600;border-color:#9fd6bd}
+
+.brandbar{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-weight:700;font-size:15px;letter-spacing:.06em;color:#fff;text-transform:uppercase}
 </style>
-</head>
+<link rel="icon" type="image/svg+xml" href="favicon.svg"></head>
 <body>
 <header>
-  <h1>Democracia PT — Transparência Parlamentar</h1>
+<div class="brandbar"><svg width="26" height="26" viewBox="0 0 64 64" style="flex:none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guarita"> <defs> <clipPath id="towerClip"> <path d="M20 22 H44 V54 H20 Z"/> </clipPath> </defs> <g stroke="#9fd6bd" stroke-width="2.4" stroke-linecap="round" opacity="0.9"> <line x1="32" y1="18" x2="32" y2="6"/> <line x1="24.5" y1="19.5" x2="16" y2="9"/> <line x1="39.5" y1="19.5" x2="48" y2="9"/> </g> <path d="M18 22 V16 H23 V19 H28.5 V16 H35.5 V19 H41 V16 H46 V22 Z" fill="#9fd6bd"/> <path d="M20 22 H44 V54 H20 Z" fill="#1f6f54"/> <path d="M32 28 a7 7 0 0 1 7 7 v9 h-14 v-9 a7 7 0 0 1 7 -7 Z" fill="#f6f7f9"/> <circle cx="32" cy="36" r="3.4" fill="#b8860b"/> <rect x="16" y="54" width="32" height="4" rx="1.2" fill="#9fd6bd"/> </svg><span>Guarita</span></div>
+  <h1>Guarita — Transparência Parlamentar</h1>
   <p>XVII Legislatura (desde 2025-06-03) · Fonte: <a href="https://www.parlamento.pt/Cidadania/Paginas/DadosAbertos.aspx" target="_blank" rel="noopener">Dados Abertos da Assembleia da República</a> · Protótipo (camada 1 de 3)</p>
 <nav class="nav"><a href="index.html" class="on">Parlamento</a><a href="evolucao.html">Evolução</a><a href="contratos.html">Contratação</a><a href="emprego.html">Trabalho</a><a href="iefp.html">Desemprego</a></nav>
 </header>
@@ -124,7 +127,7 @@ footer{padding:24px;text-align:center;font-size:12px;color:var(--mut)}
     <p class="note">Dados descarregados dos ficheiros JSON oficiais de Dados Abertos da Assembleia da República (Iniciativas e Informação Base, XVII Legislatura) e processados pelo script <code>etl/process.py</code> deste projecto. O campo «detalhe» de cada votação regista o sentido de voto por grupo parlamentar; votos individuais divergentes (indicados pela AR por deputado) são mostrados em itálico. Votações unânimes podem não ter detalhe por partido na fonte — nesses casos a AR regista apenas o resultado. Em Portugal o voto é maioritariamente expresso por grupo parlamentar; não existe votação electrónica nominal sistemática de cada deputado.</p>
   </section>
 </main>
-<footer>Protótipo Democracia PT · dados: Assembleia da República (reutilização livre com menção da fonte) · gerado em __BUILD_DATE__</footer>
+<footer>Protótipo Guarita · dados: Assembleia da República (reutilização livre com menção da fonte) · gerado em __BUILD_DATE__</footer>
 <script>
 const DATA = __DATA__;
 const PARTIDOS = __PARTIDOS__;

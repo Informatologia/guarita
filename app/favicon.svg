@@ -1,0 +1,18 @@
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guarita">
+  <!-- Simplified watchtower mark, optimized for 32x32 favicon -->
+  <!-- Rounded dark tile keeps it visible on any background -->
+  <rect x="0" y="0" width="32" height="32" rx="7" fill="#10241c"/>
+
+  <!-- single observation beam -->
+  <line x1="16" y1="8.5" x2="16" y2="4.5" stroke="#9fd6bd" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- battlement crown -->
+  <path d="M8 11 V8 H11 V9.5 H14.5 V8 H17.5 V9.5 H21 V8 H24 V11 Z" fill="#9fd6bd"/>
+
+  <!-- tower body -->
+  <rect x="9" y="11" width="14" height="15" fill="#1f6f54"/>
+
+  <!-- luminous opening -->
+  <path d="M16 14 a4 4 0 0 1 4 4 v4 h-8 v-4 a4 4 0 0 1 4 -4 Z" fill="#f6f7f9"/>
+  <circle cx="16" cy="18.5" r="2" fill="#b8860b"/>
+</svg>

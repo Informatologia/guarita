@@ -1,4 +1,4 @@
-# Democracia PT
+# Guarita
 
 Plataforma cívica em três camadas: transparência parlamentar, transparência municipal e participação cidadã com apoio de IA. Ver [docs/concepcao.md](docs/concepcao.md).
 

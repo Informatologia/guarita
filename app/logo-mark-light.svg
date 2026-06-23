@@ -1,0 +1,23 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guarita">
+  <!-- Guarita: watchtower sentinel mark, for LIGHT background (#f6f7f9) -->
+
+  <!-- sightline / light beams -->
+  <g stroke="#1f6f54" stroke-width="2.4" stroke-linecap="round" opacity="0.85">
+    <line x1="32" y1="18" x2="32" y2="6"/>
+    <line x1="24.5" y1="19.5" x2="16" y2="9"/>
+    <line x1="39.5" y1="19.5" x2="48" y2="9"/>
+  </g>
+
+  <!-- battlement crown -->
+  <path d="M18 22 V16 H23 V19 H28.5 V16 H35.5 V19 H41 V16 H46 V22 Z" fill="#10241c"/>
+
+  <!-- tower body -->
+  <path d="M20 22 H44 V54 H20 Z" fill="#10241c"/>
+
+  <!-- luminous observation opening -->
+  <path d="M32 28 a7 7 0 0 1 7 7 v9 h-14 v-9 a7 7 0 0 1 7 -7 Z" fill="#9fd6bd"/>
+  <circle cx="32" cy="36" r="3.4" fill="#b8860b"/>
+
+  <!-- base plinth -->
+  <rect x="16" y="54" width="32" height="4" rx="1.2" fill="#1f6f54"/>
+</svg>
