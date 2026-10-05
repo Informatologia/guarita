@@ -91,8 +91,11 @@ def candidatos(site, paginas):
     return sorted(res, key=lambda x: -x[0])
 
 
-def extrair_texto(pdf, txt):
-    raw = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, check=True).stdout
+def extrair_texto(pdf, txt, layout=True):
+    """layout=True preserva a disposição (bom para listas numa coluna); layout=False segue a
+    ordem de leitura — necessário em programas paginados a duas colunas (ex.: IL)."""
+    args = ["pdftotext"] + (["-layout"] if layout else []) + [str(pdf), "-"]
+    raw = subprocess.run(args, capture_output=True, check=True).stdout
     paginas = raw.decode("utf-8", "replace").split("\f")
     if paginas and not paginas[-1].strip():
         paginas.pop()
@@ -121,7 +124,7 @@ def main():
             if not data.startswith(b"%PDF"):
                 print(f"    ! {local.relative_to(BASE)} não é PDF")
                 continue
-            n = extrair_texto(local, OUT / f"{chave}.txt")
+            n = extrair_texto(local, OUT / f"{chave}.txt", prog.get("texto_layout", True))
             prog.update({"sha256": hashlib.sha256(data).hexdigest(), "paginas": n,
                          "obtido_em": datetime.date.today().isoformat(), "obtido_manualmente": True})
             alterado = True
@@ -145,7 +148,7 @@ def main():
             continue
         pdf, txt = OUT / f"{chave}.pdf", OUT / f"{chave}.txt"
         pdf.write_bytes(data)
-        n = extrair_texto(pdf, txt)
+        n = extrair_texto(pdf, txt, prog.get("texto_layout", True))
         prog.update({"sha256": hashlib.sha256(data).hexdigest(), "paginas": n,
                      "obtido_em": datetime.date.today().isoformat()})
         alterado = True

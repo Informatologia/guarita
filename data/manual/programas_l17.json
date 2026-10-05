@@ -59,7 +59,8 @@
       "documento": "Programa Eleitoral IL — Legislativas 2025 (Acelerar Portugal)",
       "sha256": "eca02e5d2201d6f8c246a551233f6e7a0cd4087aaf374b43235b81c5b8ff5926",
       "paginas": 139,
-      "obtido_em": "2026-10-05"
+      "obtido_em": "2026-10-05",
+      "texto_layout": false
     },
     "L": {
       "nome": "Livre",

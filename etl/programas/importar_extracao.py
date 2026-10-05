@@ -23,6 +23,7 @@ import csv
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent.parent
@@ -33,7 +34,7 @@ NATUREZAS = {"capital", "corrente", "receita", "regulatoria", "indefinida"}
 
 def norm(s):
     """Para comparação: sem espaços, hífenes, marcadores de lista, aspas tipográficas; minúsculas."""
-    s = (s or "").replace("­", "")
+    s = unicodedata.normalize("NFC", s or "").replace("­", "")
     s = re.sub(r"[“”«»\"']", "", s)
     return re.sub(r"[\s\-‐‑–—•·▪●]+", "", s).lower()
 
@@ -45,7 +46,14 @@ def paginas_texto(prog):
     # citação que atravessa a mudança de página continue contígua
     # (também rodapés com texto curto, ex.: "Programa Eleitoral do PAN 212")
     sem_rodape = lambda t: re.sub(r"\n[ \t]*[^\n]{0,60}?\b\d{1,3}\s*$", "\n", t.rstrip())
-    return {int(partes[i]): norm(sem_rodape(partes[i + 1])) for i in range(1, len(partes) - 1, 2)}
+    # e o cabeçalho no topo da página seguinte (ex.: "O FUTURO É JÁ"), usado só na
+    # comparação de citações que continuam de uma página para a outra
+    sem_cabecalho = lambda t: re.sub(r"^\s*[^\n]{1,40}\n", "", t.lstrip("\n"), count=1)
+    pags = {}
+    for i in range(1, len(partes) - 1, 2):
+        t = sem_rodape(partes[i + 1])
+        pags[int(partes[i])] = (norm(t), norm(sem_cabecalho(t)))
+    return pags
 
 
 def validar(r, pags, temas):
@@ -62,8 +70,10 @@ def validar(r, pags, temas):
         erros.append("texto demasiado curto")
     elif not isinstance(p, int) or p not in pags:
         erros.append(f"página inválida: {p}")
-    elif t not in pags[p] and t not in pags[p] + pags.get(p + 1, ""):
-        alt = [q for q, txt in pags.items() if t in txt]
+    elif not (t in pags[p][0]
+              or t in pags[p][0] + pags.get(p + 1, ("", ""))[0]
+              or t in pags[p][0] + pags.get(p + 1, ("", ""))[1]):
+        alt = [q for q, (txt, _) in pags.items() if t in txt]
         erros.append("citação não encontrada na página" + (f" (encontrada na p. {alt[0]})" if alt else ""))
     return erros
 
@@ -112,7 +122,7 @@ def main():
         custo = r.get("custo_meur")
         novas.append({c: "" for c in campos} | {
             "id": f"{prog}-{i:03d}", "programa": prog, "tema": temas[r["tema"]],
-            "texto": " ".join(r["texto"].split()), "fonte_pagina": str(r["pagina"]),
+            "texto": unicodedata.normalize("NFC", " ".join(r["texto"].split())), "fonte_pagina": str(r["pagina"]),
             "tipo": r["tipo"], "mensuravel": "sim" if r.get("mensuravel") else "nao",
             "indicador": r.get("indicador") or "", "meta": r.get("meta") or "", "prazo": str(r.get("prazo") or ""),
             "custo_meur": "" if custo in (None, "") else str(custo), "natureza": r["natureza"],
