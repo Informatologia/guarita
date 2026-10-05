@@ -149,6 +149,8 @@ def calcular(cfg, promessas, iniciativas, partidos):
 
     resumo = []
     for chave, prog in cfg["programas"].items():
+        if not any(nomes_gp.get(s, {}).get("lugares", 0) > 0 for s in prog["siglas"]):
+            continue  # só partidos com assento parlamentar
         ps = [p for p in enriched if p["programa"] == chave]
         n = len(ps)
         estados = {e: sum(1 for p in ps if p["estado"] == e) for e in ESTADOS}

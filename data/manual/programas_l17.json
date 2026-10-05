@@ -1,17 +1,99 @@
 {
-  "_nota": "Configuração da avaliação de programas eleitorais para a XVII Legislatura. A unidade é o programa (uma coligação tem um só programa); 'siglas' são os grupos parlamentares cujos votos e iniciativas contam para esse programa. As promessas estão em promessas_l17.csv (coluna 'partido' = chave do programa). Ver docs/programas.md.",
+  "_nota": "Configuração da avaliação de programas eleitorais para a XVII Legislatura. Só partidos com assento parlamentar. A unidade é o programa (uma coligação tem um só programa); 'siglas' são os grupos parlamentares cujos votos e iniciativas contam. 'site' é o site oficial onde se procura o programa (domínios por confirmar no primeiro acesso); 'url' é o PDF oficial confirmado. sha256/paginas/obtido_em são preenchidos por etl/programas/fetch_programas.py. Promessas em promessas_l17.csv. Ver docs/programas.md.",
   "legislatura": "XVII",
   "eleicao": "2025-05-18",
   "autor_governo": "Governo",
   "programas": {
-    "AD":  {"nome": "AD — Aliança Democrática (PSD/CDS-PP)", "siglas": ["PSD", "CDS-PP"], "governo": true,  "url": null},
-    "CH":  {"nome": "Chega",                     "siglas": ["CH"],  "governo": false, "url": null},
-    "PS":  {"nome": "Partido Socialista",        "siglas": ["PS"],  "governo": false, "url": null},
-    "IL":  {"nome": "Iniciativa Liberal",        "siglas": ["IL"],  "governo": false, "url": null},
-    "L":   {"nome": "Livre",                     "siglas": ["L"],   "governo": false, "url": null},
-    "CDU": {"nome": "CDU (PCP/PEV)",             "siglas": ["PCP"], "governo": false, "url": null},
-    "BE":  {"nome": "Bloco de Esquerda",         "siglas": ["BE"],  "governo": false, "url": null},
-    "PAN": {"nome": "Pessoas-Animais-Natureza",  "siglas": ["PAN"], "governo": false, "url": null},
-    "JPP": {"nome": "Juntos Pelo Povo",          "siglas": ["JPP"], "governo": false, "url": null}
+    "AD": {
+      "nome": "AD — Aliança Democrática (PSD/CDS-PP)",
+      "siglas": [
+        "PSD",
+        "CDS-PP"
+      ],
+      "governo": true,
+      "site": "https://www.psd.pt/",
+      "paginas_procura": [],
+      "url": null
+    },
+    "CH": {
+      "nome": "Chega",
+      "siglas": [
+        "CH"
+      ],
+      "governo": false,
+      "site": "https://partidochega.pt/",
+      "paginas_procura": [],
+      "url": null
+    },
+    "PS": {
+      "nome": "Partido Socialista",
+      "siglas": [
+        "PS"
+      ],
+      "governo": false,
+      "site": "https://ps.pt/",
+      "paginas_procura": [],
+      "url": null
+    },
+    "IL": {
+      "nome": "Iniciativa Liberal",
+      "siglas": [
+        "IL"
+      ],
+      "governo": false,
+      "site": "https://iniciativaliberal.pt/",
+      "paginas_procura": [],
+      "url": null
+    },
+    "L": {
+      "nome": "Livre",
+      "siglas": [
+        "L"
+      ],
+      "governo": false,
+      "site": "https://partidolivre.pt/",
+      "paginas_procura": [],
+      "url": null
+    },
+    "CDU": {
+      "nome": "CDU (PCP/PEV)",
+      "siglas": [
+        "PCP"
+      ],
+      "governo": false,
+      "site": "https://www.cdu.pt/",
+      "paginas_procura": [],
+      "url": null
+    },
+    "BE": {
+      "nome": "Bloco de Esquerda",
+      "siglas": [
+        "BE"
+      ],
+      "governo": false,
+      "site": "https://www.bloco.org/",
+      "paginas_procura": [],
+      "url": null
+    },
+    "PAN": {
+      "nome": "Pessoas-Animais-Natureza",
+      "siglas": [
+        "PAN"
+      ],
+      "governo": false,
+      "site": "https://www.pan.com.pt/",
+      "paginas_procura": [],
+      "url": null
+    },
+    "JPP": {
+      "nome": "Juntos Pelo Povo",
+      "siglas": [
+        "JPP"
+      ],
+      "governo": false,
+      "site": "https://juntospelopovo.pt/",
+      "paginas_procura": [],
+      "url": null
+    }
   }
 }

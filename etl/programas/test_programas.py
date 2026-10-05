@@ -12,7 +12,8 @@ from compute_programas import calcular, votacao_decisiva  # noqa: E402
 
 CFG = {"legislatura": "T", "eleicao": "2025-01-01", "autor_governo": "Governo", "programas": {
     "AD": {"nome": "AD", "siglas": ["PSD", "CDS-PP"], "governo": True},
-    "XX": {"nome": "XX", "siglas": ["XX"], "governo": False}}}
+    "XX": {"nome": "XX", "siglas": ["XX"], "governo": False},
+    "ZZ": {"nome": "ZZ", "siglas": ["ZZ"], "governo": False}}}  # sem assento
 PARTIDOS = [{"sigla": "PSD", "lugares": 10}, {"sigla": "CDS-PP", "lugares": 2}, {"sigla": "XX", "lugares": 5}]
 
 
@@ -80,6 +81,9 @@ class T(unittest.TestCase):
     def test_votacao_decisiva(self):
         self.assertEqual(votacao_decisiva(INIS[0])["fase"], "Votação final global")
         self.assertEqual(votacao_decisiva(ini("9", "t", [], [], [], fase="Requerimento"))["fase"], "Votação na generalidade")
+
+    def test_so_partidos_com_assento(self):
+        self.assertNotIn("ZZ", self.R)
 
     def test_lugares_coligacao(self):
         self.assertEqual(self.R["AD"]["lugares"], 12)

@@ -53,13 +53,14 @@ As correspondências por palavras-chave são **apenas sugestões** para o reviso
 
 ## Fluxo de trabalho
 
-1. **Obter os programas** das Legislativas de 18/05/2025 (PDF nos sites dos partidos; Arquivo.pt para versões preservadas) e registar o URL em `programas_l17.json`.
+1. **Obter os programas** das Legislativas de 18/05/2025, **apenas dos sites oficiais dos partidos** e **apenas dos partidos com assento parlamentar** (o filtro usa os lugares em `data/processed/partidos_l17.json`; na XVII Legislatura são 9 programas: AD, CH, PS, IL, L, CDU, BE, PAN, JPP). `etl/programas/fetch_programas.py` procura no `site` de cada partido ligações para PDF com "programa"; confirma-se o documento certo, preenche-se `url` e volta a correr-se para descarregar e extrair o texto por página (`data/raw/programas/<PROG>.txt`). O hash SHA-256, o n.º de páginas e a data ficam registados na configuração — prova de qual versão do documento foi avaliada.
 2. **Extração assistida por IA** — por secção do programa, com o prompt abaixo. Saída diretamente em linhas do CSV.
 3. **Revisão humana** de cada promessa extraída (é mesmo verificável? a citação é literal?). Idealmente dois revisores de sensibilidades políticas diferentes.
 4. **Ligação a iniciativas**: correr o cálculo, rever as sugestões de cada promessa e confirmar as relevantes.
 5. **Avaliação de estado** com evidência; reavaliar trimestralmente e no fecho de cada Orçamento.
 
 ```bash
+python3 etl/programas/fetch_programas.py      # programas dos sites oficiais (requer rede e pdftotext)
 python3 etl/programas/compute_programas.py   # métricas -> data/processed/programas_l17.json
 python3 etl/build_programas.py               # gera app/programas.html
 python3 etl/programas/test_programas.py      # testes do motor
@@ -92,4 +93,4 @@ Não avalies se a promessa é boa ou má.
 
 ## Estado
 
-Motor de cálculo, página e testes prontos. O registo de promessas está vazio: os programas eleitorais ainda não foram recolhidos (o ambiente onde isto foi construído não tinha acesso de rede aos sites dos partidos). A página mostra o método e as colunas vazias até ao primeiro carregamento.
+Motor de cálculo, página, recolha e testes prontos. O registo de promessas está vazio: os programas ainda não foram descarregados, porque o ambiente onde isto foi construído não tinha acesso de rede aos sites dos partidos. Domínios a permitir: `psd.pt`, `partidochega.pt`, `ps.pt`, `iniciativaliberal.pt`, `partidolivre.pt`, `cdu.pt`, `bloco.org`, `pan.com.pt`, `juntospelopovo.pt` (os domínios estão por confirmar no primeiro acesso; corrigir `site` se algum mudou).
