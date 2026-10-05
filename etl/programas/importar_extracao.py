@@ -48,12 +48,43 @@ def paginas_texto(prog):
     sem_rodape = lambda t: re.sub(r"\n[ \t]*[^\n]{0,60}?\b\d{1,3}\s*$", "\n", t.rstrip())
     # e o cabeçalho no topo da página seguinte (ex.: "O FUTURO É JÁ"), usado só na
     # comparação de citações que continuam de uma página para a outra
-    sem_cabecalho = lambda t: re.sub(r"^\s*[^\n]{1,40}\n", "", t.lstrip("\n"), count=1)
+    # cabeçalho = primeira linha que se repete no topo de pelo menos 15% das páginas
+    textos = [partes[i + 1] for i in range(1, len(partes) - 1, 2)]
+    primeiras = [next((l.strip() for l in t.splitlines() if l.strip()), "") for t in textos]
+    freq = {l: primeiras.count(l) for l in set(primeiras) if l}
+    cabecalhos = {l for l, n in freq.items() if n >= max(3, 0.15 * len(textos))}
+
+    def sem_cabecalho(t):
+        linhas = t.lstrip("\n").split("\n")
+        if linhas and (linhas[0].strip() in cabecalhos or len(linhas[0].strip()) <= 40):
+            linhas = linhas[1:]
+        return "\n".join(linhas)
     pags = {}
     for i in range(1, len(partes) - 1, 2):
         t = sem_rodape(partes[i + 1])
-        pags[int(partes[i])] = (norm(t), norm(sem_cabecalho(t)))
+        sc = sem_cabecalho(t)
+        pags[int(partes[i])] = (norm(t), norm(sc), t, sc)
     return pags
+
+
+def completar_corte(r, pags):
+    """Se a citação acaba exatamente no fim da página, sem pontuação final, continua-a no
+    início da página seguinte até ao fim do item (";", ponto final, novo marcador ou linha
+    em branco). Só quando a página seguinte começa por minúscula ou algarismo, ou seja,
+    quando é mesmo a continuação da frase. Devolve True se completou."""
+    t, p = r["texto"].rstrip(), r["pagina"]
+    if not t or t[-1] in ".;:!?)" or p + 1 not in pags or not pags[p][0].endswith(norm(t)):
+        return False
+    cont = pags[p + 1][3].lstrip()
+    if not cont or not (cont[0].islower() or cont[0].isdigit()) or re.match(r"\d+(\.\d+)*\.?\s+[A-ZÁÉÍÓÚÂÊÔ]", cont):
+        return False  # numeração de secção ("9.2. Livro e leitura") não é continuação
+    m = re.search(r";|\.\s*(\n|$)|\n\s*[•●▪–]\s|\n\s*\n", cont)
+    trecho = cont[:m.start()] if m else ""
+    trecho = " ".join(re.sub(r"(\w)-\n\s*(\w)", r"\1\2", trecho).split())
+    if not trecho or len(trecho) > 400:
+        return False
+    r["texto"] = (t[:-1] if t.endswith("-") else t + " ") + trecho
+    return True
 
 
 def validar(r, pags, temas):
@@ -91,7 +122,7 @@ def main():
     if any(l["programa"] == prog and l.get("revisto_por") for l in linhas) and not forcar:
         raise SystemExit(f"{prog} já tem promessas revistas por humanos; usar --forcar para substituir")
 
-    aceites, rejeitadas, vistos = [], [], set()
+    aceites, rejeitadas, vistos, completadas = [], [], set(), []
     for f in ficheiros:
         for n, linha in enumerate(Path(f).read_text(encoding="utf-8").splitlines(), 1):
             if not linha.strip():
@@ -102,6 +133,11 @@ def main():
                 rejeitadas.append((f"{f}:{n}", [f"JSON inválido: {e}"], linha[:80]))
                 continue
             erros = validar(r, pags, temas)
+            if not erros and completar_corte(r, pags):
+                if validar(r, pags, temas):  # a continuação tem de continuar literal
+                    r["texto"] = linha and json.loads(linha)["texto"]
+                else:
+                    completadas.append(r["texto"][-90:])
             if erros:
                 rejeitadas.append((f"{f}:{n}", erros, (r.get("texto") or "")[:80]))
                 continue
@@ -112,7 +148,7 @@ def main():
             aceites.append(r)
 
     if "--verificar" in sys.argv:  # só valida, não escreve
-        print(f"{prog}: {len(aceites)} válidas · {len(rejeitadas)} rejeitadas")
+        print(f"{prog}: {len(aceites)} válidas · {len(rejeitadas)} rejeitadas · {len(completadas)} citações completadas na página seguinte")
         for onde, erros, txt in rejeitadas:
             print(f"  ✗ {onde}: {'; '.join(erros)} «{txt}»")
         return
@@ -134,7 +170,7 @@ def main():
         w.writeheader()
         w.writerows(linhas)
 
-    print(f"{prog}: {len(novas)} promessas importadas · {len(rejeitadas)} rejeitadas")
+    print(f"{prog}: {len(novas)} promessas importadas · {len(rejeitadas)} rejeitadas · {len(completadas)} citações completadas")
     for onde, erros, txt in rejeitadas:
         print(f"  ✗ {onde}: {'; '.join(erros)} «{txt}»")
 
