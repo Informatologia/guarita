@@ -22,6 +22,10 @@ Requer: pdftotext (poppler-utils). Sem dependências Python externas.
 Uso:
   python3 etl/programas/fetch_programas.py            # todos
   python3 etl/programas/fetch_programas.py PS IL      # só estes
+
+Sites que bloqueiam acesso automático: descarregar o PDF à mão do site oficial para
+data/raw/programas/<PROG>.pdf, deixar 'url' vazio, correr o script (extrai o texto e regista
+o hash) e depois preencher 'url' com o endereço de origem.
 """
 import datetime
 import hashlib
@@ -110,6 +114,19 @@ def main():
             continue
         print(f"{chave}: {prog['nome']}")
         url = prog.get("url")
+        local = OUT / f"{chave}.pdf"
+        if not url and local.exists():
+            # descarregado à mão do site oficial (sites que bloqueiam acesso automático)
+            data = local.read_bytes()
+            if not data.startswith(b"%PDF"):
+                print(f"    ! {local.relative_to(BASE)} não é PDF")
+                continue
+            n = extrair_texto(local, OUT / f"{chave}.txt")
+            prog.update({"sha256": hashlib.sha256(data).hexdigest(), "paginas": n,
+                         "obtido_em": datetime.date.today().isoformat(), "obtido_manualmente": True})
+            alterado = True
+            print(f"    OK (ficheiro local) {len(data)/1e6:.1f} MB · {n} páginas — preencher 'url' com o endereço oficial de origem")
+            continue
         if not url:
             cands = candidatos(prog["site"], prog.get("paginas_procura", []))
             if not cands:

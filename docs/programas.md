@@ -93,4 +93,20 @@ Não avalies se a promessa é boa ou má.
 
 ## Estado
 
-Motor de cálculo, página, recolha e testes prontos. O registo de promessas está vazio: os programas ainda não foram descarregados, porque o ambiente onde isto foi construído não tinha acesso de rede aos sites dos partidos. Domínios a permitir: `psd.pt`, `partidochega.pt`, `ps.pt`, `iniciativaliberal.pt`, `partidolivre.pt`, `cdu.pt`, `bloco.org`, `pan.com.pt`, `juntospelopovo.pt` (os domínios estão por confirmar no primeiro acesso; corrigir `site` se algum mudou).
+Recolha feita a 2026-10-05 nos sites oficiais. Os PDFs e o texto extraído ficam em `data/raw/programas/` (não versionado); o URL, a página de origem, o SHA-256, o n.º de páginas e a data ficam em `data/manual/programas_l17.json`.
+
+| Programa | Documento | Páginas | Estado |
+|---|---|---:|---|
+| AD | Programa Eleitoral AD (PSD/CDS) — psd.pt | 277 | ✅ |
+| PS | Programa Eleitoral 2025 "Um novo impulso para Portugal" — ps.pt | 236 | ✅ |
+| IL | "Acelerar Portugal" — iniciativaliberal.pt | 139 | ✅ |
+| L | Programa integral Legislativas 2025 — partidolivre.pt | 200 | ✅ |
+| CDU | Compromisso Eleitoral do PCP — cdu.pt | 106 | ✅ |
+| BE | Manifesto Eleitoral "Mudar de vida" — bloco.org | 16 | ✅ (documento curto: é o que o Bloco publicou) |
+| PAN | "Alternativa útil para o futuro" — pan.com.pt | 258 | ✅ |
+| CH | — | — | ⛔ partidochega.pt bloqueia acesso automático (desafio Cloudflare) |
+| JPP | — | — | ⛔ juntospelopovo.pt bloqueia acesso automático (Robot Challenge do alojamento) |
+
+Para o CH e o JPP: descarregar o PDF à mão do site oficial para `data/raw/programas/CH.pdf` / `JPP.pdf` e correr `python3 etl/programas/fetch_programas.py CH JPP` (extrai o texto e regista o hash); depois preencher `url` com o endereço de origem.
+
+Próximo passo: extração das promessas (prompt acima) para `data/manual/promessas_l17.csv`, com revisão humana.

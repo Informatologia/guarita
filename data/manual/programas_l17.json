@@ -13,7 +13,12 @@
       "governo": true,
       "site": "https://www.psd.pt/",
       "paginas_procura": [],
-      "url": null
+      "url": "https://www.psd.pt/sites/default/files/2025-10/Programa%20Eleitoral%20AD%20Legislativas%202025.pdf",
+      "pagina_origem": "https://www.psd.pt/pt/programas-do-partido-e-programas-eleitorais",
+      "documento": "Programa Eleitoral AD (PSD/CDS) — Legislativas 2025",
+      "sha256": "9c82ccf69044a24a37c23379d0b1b7a904ce0d9b19d9e70554d4a63c3505de9d",
+      "paginas": 277,
+      "obtido_em": "2026-10-05"
     },
     "CH": {
       "nome": "Chega",
@@ -23,7 +28,8 @@
       "governo": false,
       "site": "https://partidochega.pt/",
       "paginas_procura": [],
-      "url": null
+      "url": null,
+      "bloqueio": "site bloqueia acesso automático (desafio Cloudflare, 403) — descarregar manualmente"
     },
     "PS": {
       "nome": "Partido Socialista",
@@ -33,7 +39,12 @@
       "governo": false,
       "site": "https://ps.pt/",
       "paginas_procura": [],
-      "url": null
+      "url": "https://ps.pt/wp-content/uploads/2025/04/programa-eleitoral.pdf",
+      "pagina_origem": "https://ps.pt/programa-eleitoral-do-ps/",
+      "documento": "Programa Eleitoral do PS — Legislativas 2025",
+      "sha256": "af1d15040e996c4293b770c729d7cbb947261511680e8a516a94c8293f3205cc",
+      "paginas": 236,
+      "obtido_em": "2026-10-05"
     },
     "IL": {
       "nome": "Iniciativa Liberal",
@@ -43,7 +54,12 @@
       "governo": false,
       "site": "https://iniciativaliberal.pt/",
       "paginas_procura": [],
-      "url": null
+      "url": "https://iniciativaliberal.pt/wp-content/uploads/IL_Programa_ACelerarPortugal.pdf",
+      "pagina_origem": "https://iniciativaliberal.pt/ideias/programa-eleitoral-legislativas-2025/",
+      "documento": "Programa Eleitoral IL — Legislativas 2025 (Acelerar Portugal)",
+      "sha256": "eca02e5d2201d6f8c246a551233f6e7a0cd4087aaf374b43235b81c5b8ff5926",
+      "paginas": 139,
+      "obtido_em": "2026-10-05"
     },
     "L": {
       "nome": "Livre",
@@ -53,7 +69,12 @@
       "governo": false,
       "site": "https://partidolivre.pt/",
       "paginas_procura": [],
-      "url": null
+      "url": "https://partidolivre.pt/wp-content/uploads/2019/04/ProgramaV1.pdf",
+      "pagina_origem": "https://partidolivre.pt/legislativas2025/",
+      "documento": "Programa integral do LIVRE — Legislativas 2025",
+      "sha256": "ea0be2eb24c1c0b18ecc4d0cdef3ca725c528c8f1a544929e5bb256ab59ff984",
+      "paginas": 200,
+      "obtido_em": "2026-10-05"
     },
     "CDU": {
       "nome": "CDU (PCP/PEV)",
@@ -63,7 +84,12 @@
       "governo": false,
       "site": "https://www.cdu.pt/",
       "paginas_procura": [],
-      "url": null
+      "url": "https://www.cdu.pt/assets/docs/2025_compromisso_eleitoral_pcp_legislativas.pdf",
+      "pagina_origem": "https://www.cdu.pt/legislativas2025/compromisso-eleitoral-do-pcp",
+      "documento": "Compromisso Eleitoral do PCP — Legislativas 2025",
+      "sha256": "d0aa2afbf303422952639b7ccb4aca4e5c553bb9afb9e36387e7e9eb843a100c",
+      "paginas": 106,
+      "obtido_em": "2026-10-05"
     },
     "BE": {
       "nome": "Bloco de Esquerda",
@@ -73,7 +99,12 @@
       "governo": false,
       "site": "https://www.bloco.org/",
       "paginas_procura": [],
-      "url": null
+      "url": "https://www.bloco.org/sites/default/files/2025-04/manifesto_bloco_legislativas2025-1.pdf",
+      "pagina_origem": "https://bloco.org/not%C3%ADcias/elei%C3%A7%C3%B5es/item/3862-legislativas-2025-manifesto-eleitoral.html",
+      "documento": "Manifesto Eleitoral do Bloco — Legislativas 2025",
+      "sha256": "4d07fd7d1bb8a3674d21ab8fd96dc700395886f40e93712beba9ea5698c0afa6",
+      "paginas": 16,
+      "obtido_em": "2026-10-05"
     },
     "PAN": {
       "nome": "Pessoas-Animais-Natureza",
@@ -83,7 +114,12 @@
       "governo": false,
       "site": "https://www.pan.com.pt/",
       "paginas_procura": [],
-      "url": null
+      "url": "https://www.pan.com.pt/files/uploads/2025/05/Programa-Eleitoral-PAN_Legislativas25_Campanhas_2025_PAN-Nacional.pdf",
+      "pagina_origem": "https://www.pan.com.pt/eleicoes/eleicoes-legislativas-2025/programa-eleitoral-do-pan/",
+      "documento": "Programa Eleitoral do PAN — Legislativas 2025",
+      "sha256": "b9e53ce8b3bd42f604b8b2f1679da0060795e3b844ee164e16239c7f2ae9b912",
+      "paginas": 258,
+      "obtido_em": "2026-10-05"
     },
     "JPP": {
       "nome": "Juntos Pelo Povo",
@@ -93,7 +129,8 @@
       "governo": false,
       "site": "https://juntospelopovo.pt/",
       "paginas_procura": [],
-      "url": null
+      "url": null,
+      "bloqueio": "site bloqueia acesso automático (Robot Challenge Screen do alojamento) — descarregar manualmente"
     }
   }
 }
