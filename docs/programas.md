@@ -127,4 +127,19 @@ Recolha feita a 2026-10-05 nos sites oficiais. Os PDFs e o texto extraído ficam
 
 Para o CH e o JPP: descarregar o PDF à mão do site oficial para `data/raw/programas/CH.pdf` / `JPP.pdf` e correr `python3 etl/programas/fetch_programas.py CH JPP` (extrai o texto e regista o hash); depois preencher `url` com o endereço de origem.
 
-Próximo passo: extração das promessas (prompt acima) para `data/manual/promessas_l17.csv`, com revisão humana.
+### Promessas extraídas (2026-10-05)
+
+| Programa | Promessas | Mensuráveis | Notas |
+|---|---:|---:|---|
+| AD | 752 | 8% | Parte I ("resultados") excluída por ser balanço; 27 medidas de ensino superior reclassificadas de Educação para Ciência e Ensino Superior |
+| PS | 945 | 6% | |
+| IL | 487 | 5% | Texto extraído pela ordem de leitura (paginação a duas colunas); 4 citações incompletas (pp. 16, 25, 27, 31) |
+| L | 1185 | 5% | |
+| CDU | 485 | 13% | O Compromisso de 2025 integra e reafirma o programa de 2024 |
+| BE | 28 | 21% | O manifesto de 2025 remete para o programa de 2024 (programa2024.bloco.org) como "mandato para a próxima legislatura" — ainda não recolhido |
+| PAN | 1030 | 7% | |
+| CH, JPP | — | — | Por recolher (bloqueio de acesso automático) |
+
+Extração assistida por IA, uma promessa por citação literal validada contra o texto do PDF, na página indicada. **Ainda sem revisão humana**: o estado de execução, as ligações às iniciativas da AR e a coerência de voto estão por avaliar. As contagens dependem do estilo de cada programa (listas de medidas vs. texto corrido) e não devem ser lidas como "mais promessas = melhor programa".
+
+Próximo passo: revisão humana por amostragem, confirmação das ligações sugeridas às iniciativas da AR e avaliação do estado das promessas do programa de governo.
