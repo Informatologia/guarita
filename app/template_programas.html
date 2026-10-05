@@ -146,7 +146,7 @@ function render(){
   !L.length?'<div class="card empty">Nenhuma promessa com estes filtros.</div>':
   L.map(p=>`<div class="pl ${p.estado}"><span class="chip">${p.programa}</span><span class="chip">${ESTN[p.estado]||'Por avaliar'}</span>${p.tema?`<span class="chip">${p.tema}</span>`:''}${p.natureza?`<span class="chip">${p.natureza}</span>`:''}
    <div style="margin-top:6px">${esc(p.texto)}</div>
-   <div class="meta">${[p.indicador&&('Indicador: '+p.indicador),p.meta&&('Meta: '+p.meta),p.prazo&&('Prazo: '+p.prazo),p.custo_meur!=null&&('Custo declarado: '+p.custo_meur.toLocaleString('pt-PT')+' M€'),p.fonte_pagina&&('Programa, p. '+p.fonte_pagina)].filter(Boolean).join(' · ')}</div>
+   <div class="meta">${[p.indicador&&('Indicador: '+p.indicador),p.meta&&('Meta: '+p.meta),p.prazo&&('Prazo: '+p.prazo),p.custo_meur!=null&&('Custo declarado: '+p.custo_meur.toLocaleString('pt-PT')+' M€'),p.fonte_pagina&&((p.fonte_documento?'Documento '+p.fonte_documento:'Programa')+', p. '+p.fonte_pagina)].filter(Boolean).join(' · ')}</div>
    ${p.evidencia?`<div class="meta">Evidência: ${p.evidencia}</div>`:''}
    ${p.ligacoes.length?'<ul>'+p.ligacoes.map(l=>l.erro?`<li>${l.id}: ${l.erro}</li>`:
      `<li>${l.direcao==='avanca'?'Avança':'Contraria'}: <a href="${l.link}" target="_blank">${l.tipo} ${l.nr}</a> — ${l.titulo}${l.autoria_propria?' <b>(iniciativa própria)</b>':''}
@@ -171,7 +171,7 @@ function render(){
   document.getElementById('cmp').innerHTML=progs.map(k=>{
    const L=D.promessas.filter(p=>p.programa===k&&p.tema===t.tema);
    return `<div class="col"><h4><span>${k}</span><span class="na">${L.length}</span></h4>`+(L.length?L.map(p=>
-    `<div class="it" title="${esc(p.texto)}">${esc(p.texto.length>240?p.texto.slice(0,240)+'…':p.texto)}<div class="meta">${p.id} · p. ${p.fonte_pagina} · ${p.natureza}${p.mensuravel?' · mensurável':''}</div></div>`).join('')
+    `<div class="it" title="${esc(p.texto)}">${esc(p.texto.length>240?p.texto.slice(0,240)+'…':p.texto)}<div class="meta">${p.id} · ${p.fonte_documento?p.fonte_documento+', ':''}p. ${p.fonte_pagina} · ${p.natureza}${p.mensuravel?' · mensurável':''}</div></div>`).join('')
     :'<div class="it na">Sem promessas verificáveis neste tema.</div>')+'</div>';}).join('');
  };
  document.querySelectorAll('#tTemas tr[data-i]').forEach(r=>r.onclick=()=>show(+r.dataset.i));

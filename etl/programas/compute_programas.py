@@ -52,6 +52,7 @@ def ler_promessas(path):
             "tema": (r.get("tema") or "").strip(),
             "texto": (r.get("texto") or "").strip(),
             "fonte_pagina": (r.get("fonte_pagina") or "").strip(),
+            "fonte_documento": (r.get("fonte_documento") or "").strip(),
             "tipo": (r.get("tipo") or "").strip(),
             "mensuravel": (r.get("mensuravel") or "").strip().lower() == "sim",
             "indicador": (r.get("indicador") or "").strip(),

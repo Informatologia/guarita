@@ -18,6 +18,7 @@ Substitui as promessas desse programa no CSV; recusa-se se alguma já tiver revi
 (usar --forcar para substituir mesmo assim).
 
 Uso: python3 etl/programas/importar_extracao.py AD extracao/AD_*.jsonl [--verificar] [--forcar]
+     python3 etl/programas/importar_extracao.py BE extracao/BE-2024_*.jsonl --documento=BE-2024
 """
 import csv
 import json
@@ -110,16 +111,22 @@ def validar(r, pags, temas):
 
 
 def main():
+    # --documento CHAVE: documento adicional do mesmo programa (ex.: BE-2024), com texto em
+    # data/raw/programas/CHAVE.txt; as promessas ficam com ids CHAVE-NNN e fonte_documento=CHAVE
+    documento = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--documento=")), "")
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     forcar = "--forcar" in sys.argv
     prog, ficheiros = args[0], args[1:]
     temas = {t["id"]: t["nome"] for t in json.loads((BASE / "data/manual/temas_programas.json").read_text(encoding="utf-8"))["temas"]}
-    pags = paginas_texto(prog)
+    pags = paginas_texto(documento or prog)
 
     with open(CSV_PATH, encoding="utf-8", newline="") as fh:
         rd = csv.DictReader(fh, delimiter=";")
-        campos, linhas = rd.fieldnames, list(rd)
-    if any(l["programa"] == prog and l.get("revisto_por") for l in linhas) and not forcar:
+        campos, linhas = list(rd.fieldnames), list(rd)
+    if "fonte_documento" not in campos:
+        campos.insert(campos.index("fonte_pagina") + 1, "fonte_documento")
+    do_alvo = lambda l: l["programa"] == prog and (l.get("fonte_documento") or "") == documento
+    if any(do_alvo(l) and l.get("revisto_por") for l in linhas) and not forcar:
         raise SystemExit(f"{prog} já tem promessas revistas por humanos; usar --forcar para substituir")
 
     aceites, rejeitadas, vistos, completadas = [], [], set(), []
@@ -148,7 +155,7 @@ def main():
             aceites.append(r)
 
     if "--verificar" in sys.argv:  # só valida, não escreve
-        print(f"{prog}: {len(aceites)} válidas · {len(rejeitadas)} rejeitadas · {len(completadas)} citações completadas na página seguinte")
+        print(f"{documento or prog}: {len(aceites)} válidas · {len(rejeitadas)} rejeitadas · {len(completadas)} citações completadas na página seguinte")
         for onde, erros, txt in rejeitadas:
             print(f"  ✗ {onde}: {'; '.join(erros)} «{txt}»")
         return
@@ -157,20 +164,21 @@ def main():
     for i, r in enumerate(aceites, 1):
         custo = r.get("custo_meur")
         novas.append({c: "" for c in campos} | {
-            "id": f"{prog}-{i:03d}", "programa": prog, "tema": temas[r["tema"]],
+            "id": f"{documento or prog}-{i:03d}", "programa": prog, "fonte_documento": documento,
+            "tema": temas[r["tema"]],
             "texto": unicodedata.normalize("NFC", " ".join(r["texto"].split())), "fonte_pagina": str(r["pagina"]),
             "tipo": r["tipo"], "mensuravel": "sim" if r.get("mensuravel") else "nao",
             "indicador": r.get("indicador") or "", "meta": r.get("meta") or "", "prazo": str(r.get("prazo") or ""),
             "custo_meur": "" if custo in (None, "") else str(custo), "natureza": r["natureza"],
             "palavras_chave": "|".join(r.get("palavras_chave") or []),
         })
-    linhas = [l for l in linhas if l["programa"] != prog] + novas
+    linhas = [{c: l.get(c, "") for c in campos} for l in linhas if not do_alvo(l)] + novas
     with open(CSV_PATH, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=campos, delimiter=";")
         w.writeheader()
         w.writerows(linhas)
 
-    print(f"{prog}: {len(novas)} promessas importadas · {len(rejeitadas)} rejeitadas · {len(completadas)} citações completadas")
+    print(f"{documento or prog}: {len(novas)} promessas importadas · {len(rejeitadas)} rejeitadas · {len(completadas)} citações completadas")
     for onde, erros, txt in rejeitadas:
         print(f"  ✗ {onde}: {'; '.join(erros)} «{txt}»")
 

@@ -105,7 +105,19 @@
       "documento": "Manifesto Eleitoral do Bloco — Legislativas 2025",
       "sha256": "4d07fd7d1bb8a3674d21ab8fd96dc700395886f40e93712beba9ea5698c0afa6",
       "paginas": 16,
-      "obtido_em": "2026-10-05"
+      "obtido_em": "2026-10-05",
+      "documentos_adicionais": [
+        {
+          "chave": "BE-2024",
+          "documento": "Programa Eleitoral do Bloco de Esquerda — Legislativas 2024",
+          "url": "https://programa2024.bloco.org/wp-content/uploads/2024/02/programa-bloco-esquerda-legislativas-2024.pdf",
+          "pagina_origem": "https://programa2024.bloco.org/documento-integral/",
+          "nota": "O manifesto eleitoral de 2025 (p. 16) declara: 'O programa que apresentámos ao povo é o nosso mandato para a próxima legislatura' e remete para programa2024.bloco.org.",
+          "sha256": "f823add7ff92e172f90a400f03ff300bf784bce244b4854ecb66b802da607897",
+          "paginas": 275,
+          "obtido_em": "2026-10-05"
+        }
+      ]
     },
     "PAN": {
       "nome": "Pessoas-Animais-Natureza",

@@ -153,6 +153,23 @@ def main():
                      "obtido_em": datetime.date.today().isoformat()})
         alterado = True
         print(f"    OK {len(data)/1e6:.1f} MB · {n} páginas · {txt.relative_to(BASE)}")
+        for doc in prog.get("documentos_adicionais", []):
+            # documento adicional declarado pelo próprio partido como parte do compromisso
+            try:
+                data, _ = get(doc["url"], timeout=180)
+            except Exception as e:  # noqa: BLE001
+                print(f"    ! {doc['chave']}: {e}")
+                continue
+            if not data.startswith(b"%PDF"):
+                print(f"    ! {doc['chave']}: não é PDF")
+                continue
+            dpdf = OUT / f"{doc['chave']}.pdf"
+            dpdf.write_bytes(data)
+            n = extrair_texto(dpdf, OUT / f"{doc['chave']}.txt", doc.get("texto_layout", True))
+            doc.update({"sha256": hashlib.sha256(data).hexdigest(), "paginas": n,
+                        "obtido_em": datetime.date.today().isoformat()})
+            alterado = True
+            print(f"    + {doc['chave']}: {len(data)/1e6:.1f} MB · {n} páginas")
     if alterado:
         CFG_PATH.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
