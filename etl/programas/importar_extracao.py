@@ -41,7 +41,10 @@ def norm(s):
 def paginas_texto(prog):
     raw = (BASE / f"data/raw/programas/{prog}.txt").read_text(encoding="utf-8")
     partes = re.split(r"\n=== página (\d+) ===\n", raw)
-    return {int(partes[i]): norm(partes[i + 1]) for i in range(1, len(partes) - 1, 2)}
+    # retira o número de página impresso (linha só com dígitos no fim), para que uma
+    # citação que atravessa a mudança de página continue contígua
+    sem_rodape = lambda t: re.sub(r"\n\s*\d{1,3}\s*$", "\n", t.rstrip())
+    return {int(partes[i]): norm(sem_rodape(partes[i + 1])) for i in range(1, len(partes) - 1, 2)}
 
 
 def validar(r, pags, temas):
