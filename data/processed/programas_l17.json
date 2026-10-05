@@ -12,7 +12,7 @@
    ],
    "governo": true,
    "lugares": 91,
-   "url": null,
+   "url": "https://www.psd.pt/sites/default/files/2025-10/Programa%20Eleitoral%20AD%20Legislativas%202025.pdf",
    "n_promessas": 0,
    "pct_mensuraveis": null,
    "pct_com_custo": null,
@@ -88,7 +88,7 @@
    ],
    "governo": false,
    "lugares": 58,
-   "url": null,
+   "url": "https://ps.pt/wp-content/uploads/2025/04/programa-eleitoral.pdf",
    "n_promessas": 0,
    "pct_mensuraveis": null,
    "pct_com_custo": null,
@@ -126,7 +126,7 @@
    ],
    "governo": false,
    "lugares": 9,
-   "url": null,
+   "url": "https://iniciativaliberal.pt/wp-content/uploads/IL_Programa_ACelerarPortugal.pdf",
    "n_promessas": 0,
    "pct_mensuraveis": null,
    "pct_com_custo": null,
@@ -164,7 +164,7 @@
    ],
    "governo": false,
    "lugares": 6,
-   "url": null,
+   "url": "https://partidolivre.pt/wp-content/uploads/2019/04/ProgramaV1.pdf",
    "n_promessas": 0,
    "pct_mensuraveis": null,
    "pct_com_custo": null,
@@ -202,7 +202,7 @@
    ],
    "governo": false,
    "lugares": 3,
-   "url": null,
+   "url": "https://www.cdu.pt/assets/docs/2025_compromisso_eleitoral_pcp_legislativas.pdf",
    "n_promessas": 0,
    "pct_mensuraveis": null,
    "pct_com_custo": null,
@@ -240,7 +240,7 @@
    ],
    "governo": false,
    "lugares": 1,
-   "url": null,
+   "url": "https://www.bloco.org/sites/default/files/2025-04/manifesto_bloco_legislativas2025-1.pdf",
    "n_promessas": 0,
    "pct_mensuraveis": null,
    "pct_com_custo": null,
@@ -316,7 +316,7 @@
    ],
    "governo": false,
    "lugares": 1,
-   "url": null,
+   "url": "https://www.pan.com.pt/files/uploads/2025/05/Programa-Eleitoral-PAN_Legislativas25_Campanhas_2025_PAN-Nacional.pdf",
    "n_promessas": 0,
    "pct_mensuraveis": null,
    "pct_com_custo": null,
@@ -348,5 +348,307 @@
   }
  ],
  "promessas": [],
+ "por_tema": [
+  {
+   "tema": "Impostos e Finanças Públicas",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Economia, Empresas e Inovação",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Trabalho e Rendimentos",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Segurança Social, Pensões e Natalidade",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Saúde",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Educação",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Ciência e Ensino Superior",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Habitação",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Transportes e Infraestruturas",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Ambiente, Clima e Energia",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Agricultura, Florestas e Mar",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Justiça, Transparência e Corrupção",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Segurança, Proteção Civil e Defesa",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Migrações",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Estado, Administração Pública e Democracia",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Território, Regiões e Coesão",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Igualdade, Direitos e Inclusão",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Cultura, Comunicação e Desporto",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Europa e Política Externa",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Proteção Animal",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  }
+ ],
  "iniciativas_ref": {}
 }

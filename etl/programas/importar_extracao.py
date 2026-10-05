@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Valida e importa promessas extraídas (JSONL) para data/manual/promessas_l17.csv.
+
+Cada linha JSONL é uma promessa:
+  {"pagina": 74, "tema": "educacao", "texto": "...citação literal...", "tipo": "acao",
+   "mensuravel": false, "indicador": "", "meta": "", "prazo": "", "custo_meur": null,
+   "natureza": "regulatoria", "palavras_chave": ["autonomia", "escolas"]}
+
+Validação (uma promessa que falhe é rejeitada e listada, não importada):
+  - tema existe em data/manual/temas_programas.json
+  - tipo, natureza dentro dos valores permitidos
+  - o texto existe LITERALMENTE no programa, na página indicada (ou a atravessar para a seguinte),
+    ignorando espaços, quebras de linha e hifenização
+Duplicados (mesmo texto normalizado) são fundidos. Os ids (PROG-001, ...) seguem a ordem das páginas.
+
+Substitui as promessas desse programa no CSV; recusa-se se alguma já tiver revisão humana
+(usar --forcar para substituir mesmo assim).
+
+Uso: python3 etl/programas/importar_extracao.py AD extracao/AD_*.jsonl [--verificar] [--forcar]
+"""
+import csv
+import json
+import re
+import sys
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent.parent.parent
+CSV_PATH = BASE / "data/manual/promessas_l17.csv"
+TIPOS = {"acao", "resultado"}
+NATUREZAS = {"capital", "corrente", "receita", "regulatoria", "indefinida"}
+
+
+def norm(s):
+    """Para comparação: sem espaços, hífenes, marcadores de lista, aspas tipográficas; minúsculas."""
+    s = (s or "").replace("­", "")
+    s = re.sub(r"[“”«»\"']", "", s)
+    return re.sub(r"[\s\-‐‑–—•·▪●]+", "", s).lower()
+
+
+def paginas_texto(prog):
+    raw = (BASE / f"data/raw/programas/{prog}.txt").read_text(encoding="utf-8")
+    partes = re.split(r"\n=== página (\d+) ===\n", raw)
+    return {int(partes[i]): norm(partes[i + 1]) for i in range(1, len(partes) - 1, 2)}
+
+
+def validar(r, pags, temas):
+    erros = []
+    if r.get("tema") not in temas:
+        erros.append(f"tema inválido: {r.get('tema')}")
+    if r.get("tipo") not in TIPOS:
+        erros.append(f"tipo inválido: {r.get('tipo')}")
+    if r.get("natureza") not in NATUREZAS:
+        erros.append(f"natureza inválida: {r.get('natureza')}")
+    t = norm(r.get("texto"))
+    p = r.get("pagina")
+    if len(t) < 15:
+        erros.append("texto demasiado curto")
+    elif not isinstance(p, int) or p not in pags:
+        erros.append(f"página inválida: {p}")
+    elif t not in pags[p] and t not in pags[p] + pags.get(p + 1, ""):
+        alt = [q for q, txt in pags.items() if t in txt]
+        erros.append("citação não encontrada na página" + (f" (encontrada na p. {alt[0]})" if alt else ""))
+    return erros
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    forcar = "--forcar" in sys.argv
+    prog, ficheiros = args[0], args[1:]
+    temas = {t["id"]: t["nome"] for t in json.loads((BASE / "data/manual/temas_programas.json").read_text(encoding="utf-8"))["temas"]}
+    pags = paginas_texto(prog)
+
+    with open(CSV_PATH, encoding="utf-8", newline="") as fh:
+        rd = csv.DictReader(fh, delimiter=";")
+        campos, linhas = rd.fieldnames, list(rd)
+    if any(l["programa"] == prog and l.get("revisto_por") for l in linhas) and not forcar:
+        raise SystemExit(f"{prog} já tem promessas revistas por humanos; usar --forcar para substituir")
+
+    aceites, rejeitadas, vistos = [], [], set()
+    for f in ficheiros:
+        for n, linha in enumerate(Path(f).read_text(encoding="utf-8").splitlines(), 1):
+            if not linha.strip():
+                continue
+            try:
+                r = json.loads(linha)
+            except json.JSONDecodeError as e:
+                rejeitadas.append((f"{f}:{n}", [f"JSON inválido: {e}"], linha[:80]))
+                continue
+            erros = validar(r, pags, temas)
+            if erros:
+                rejeitadas.append((f"{f}:{n}", erros, (r.get("texto") or "")[:80]))
+                continue
+            k = norm(r["texto"])
+            if k in vistos:
+                continue
+            vistos.add(k)
+            aceites.append(r)
+
+    if "--verificar" in sys.argv:  # só valida, não escreve
+        print(f"{prog}: {len(aceites)} válidas · {len(rejeitadas)} rejeitadas")
+        for onde, erros, txt in rejeitadas:
+            print(f"  ✗ {onde}: {'; '.join(erros)} «{txt}»")
+        return
+    aceites.sort(key=lambda r: r["pagina"])
+    novas = []
+    for i, r in enumerate(aceites, 1):
+        custo = r.get("custo_meur")
+        novas.append({c: "" for c in campos} | {
+            "id": f"{prog}-{i:03d}", "programa": prog, "tema": temas[r["tema"]],
+            "texto": " ".join(r["texto"].split()), "fonte_pagina": str(r["pagina"]),
+            "tipo": r["tipo"], "mensuravel": "sim" if r.get("mensuravel") else "nao",
+            "indicador": r.get("indicador") or "", "meta": r.get("meta") or "", "prazo": str(r.get("prazo") or ""),
+            "custo_meur": "" if custo in (None, "") else str(custo), "natureza": r["natureza"],
+            "palavras_chave": "|".join(r.get("palavras_chave") or []),
+        })
+    linhas = [l for l in linhas if l["programa"] != prog] + novas
+    with open(CSV_PATH, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=campos, delimiter=";")
+        w.writeheader()
+        w.writerows(linhas)
+
+    print(f"{prog}: {len(novas)} promessas importadas · {len(rejeitadas)} rejeitadas")
+    for onde, erros, txt in rejeitadas:
+        print(f"  ✗ {onde}: {'; '.join(erros)} «{txt}»")
+
+
+if __name__ == "__main__":
+    main()

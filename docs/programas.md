@@ -38,6 +38,12 @@ Uma promessa por linha, separador `;`, UTF-8. Listas separadas por `|`.
 | `evidencia` | diploma publicado, votação, dado oficial que sustenta o estado |
 | `revisto_por`, `data_revisao` | revisão humana |
 
+## Temas comuns
+
+Todas as promessas, de todos os partidos, são classificadas numa única taxonomia de 20 temas (`data/manual/temas_programas.json`): Impostos e Finanças Públicas · Economia, Empresas e Inovação · Trabalho e Rendimentos · Segurança Social, Pensões e Natalidade · Saúde · Educação · Ciência e Ensino Superior · Habitação · Transportes e Infraestruturas · Ambiente, Clima e Energia · Agricultura, Florestas e Mar · Justiça, Transparência e Corrupção · Segurança, Proteção Civil e Defesa · Migrações · Estado, Administração Pública e Democracia · Território, Regiões e Coesão · Igualdade, Direitos e Inclusão · Cultura, Comunicação e Desporto · Europa e Política Externa · Proteção Animal.
+
+O tema descreve o *objeto* da promessa, não a secção do programa onde aparece — assim, uma medida de habitação escrita no capítulo "Jovens" de um partido fica junto das medidas de habitação dos outros. A página tem um separador **Por tema**: matriz tema × partido e, para cada tema, as promessas de todos os partidos lado a lado.
+
 ## Métricas por programa
 
 | Métrica | Definição | Para quem é relevante |
@@ -64,6 +70,18 @@ python3 etl/programas/fetch_programas.py      # programas dos sites oficiais (re
 python3 etl/programas/compute_programas.py   # métricas -> data/processed/programas_l17.json
 python3 etl/build_programas.py               # gera app/programas.html
 python3 etl/programas/test_programas.py      # testes do motor
+```
+
+### Importação e validação
+
+A extração (IA) produz JSONL; `etl/programas/importar_extracao.py` valida cada promessa antes de a aceitar:
+a citação tem de existir **literalmente** no texto do programa, na página indicada (ignorando espaços, quebras de linha e hifenização);
+tema, tipo e natureza têm de ser valores válidos. Duplicados são fundidos e os ids (`AD-001`, …) seguem a ordem das páginas.
+O script recusa substituir promessas que já tenham revisão humana.
+
+```bash
+python3 etl/programas/importar_extracao.py AD extracao/AD_*.jsonl --verificar   # só valida
+python3 etl/programas/importar_extracao.py AD extracao/AD_*.jsonl               # importa
 ```
 
 ### Prompt de extração (rascunho)

@@ -111,7 +111,7 @@ def pct(a, b):
     return round(100 * a / b, 1) if b else None
 
 
-def calcular(cfg, promessas, iniciativas, partidos):
+def calcular(cfg, promessas, iniciativas, partidos, temas=None):
     by_id = {i["id"]: i for i in iniciativas}
     autor_gov = cfg.get("autor_governo", "Governo")
     nomes_gp = {p["sigla"]: p for p in partidos}
@@ -182,10 +182,18 @@ def calcular(cfg, promessas, iniciativas, partidos):
         })
 
     resumo.sort(key=lambda r: (-r["lugares"], r["programa"]))
+
+    # agregação por tema comum: quantas promessas cada programa tem em cada tema
+    nomes_temas = temas or sorted({p["tema"] for p in enriched if p["tema"]})
+    progs = [r["programa"] for r in resumo]
+    por_tema = []
+    for t in nomes_temas:
+        cont = {k: sum(1 for p in enriched if p["tema"] == t and p["programa"] == k) for k in progs}
+        por_tema.append({"tema": t, "contagens": cont, "total": sum(cont.values())})
     return {
         "build": datetime.date.today().isoformat(),
         "legislatura": cfg["legislatura"], "eleicao": cfg["eleicao"],
-        "resumo": resumo, "promessas": enriched,
+        "resumo": resumo, "promessas": enriched, "por_tema": por_tema,
         "iniciativas_ref": {i: {"titulo": by_id[i]["titulo"], "tipo": by_id[i]["tipo"], "nr": by_id[i]["nr"], "link": by_id[i].get("link")}
                             for p in enriched for i in p["sugestoes"]},
     }
@@ -199,7 +207,11 @@ def main():
     invalidos = [p["id"] for p in promessas if p["programa"] not in cfg["programas"]]
     if invalidos:
         raise SystemExit(f"Promessas com programa desconhecido: {invalidos}")
-    out = calcular(cfg, promessas, iniciativas, partidos)
+    temas = [t["nome"] for t in json.loads((BASE / "data/manual/temas_programas.json").read_text(encoding="utf-8"))["temas"]]
+    fora = sorted({p["tema"] for p in promessas} - set(temas))
+    if fora:
+        raise SystemExit(f"Temas fora da taxonomia: {fora}")
+    out = calcular(cfg, promessas, iniciativas, partidos, temas)
     dest = BASE / "data/processed/programas_l17.json"
     dest.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"OK: {dest} · {len(promessas)} promessas")

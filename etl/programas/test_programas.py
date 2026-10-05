@@ -82,6 +82,13 @@ class T(unittest.TestCase):
         self.assertEqual(votacao_decisiva(INIS[0])["fase"], "Votação final global")
         self.assertEqual(votacao_decisiva(ini("9", "t", [], [], [], fase="Requerimento"))["fase"], "Votação na generalidade")
 
+    def test_por_tema(self):
+        out = calcular(CFG, [prom("a1", "AD", "", kws=[]) | {"tema": "Saúde"},
+                             prom("x1", "XX", "") | {"tema": "Saúde"}], INIS, PARTIDOS, ["Saúde", "Habitação"])
+        t = {r["tema"]: r for r in out["por_tema"]}
+        self.assertEqual(t["Saúde"]["contagens"], {"AD": 1, "XX": 1})
+        self.assertEqual(t["Habitação"]["total"], 0)
+
     def test_so_partidos_com_assento(self):
         self.assertNotIn("ZZ", self.R)
 

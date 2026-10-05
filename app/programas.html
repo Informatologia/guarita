@@ -36,6 +36,13 @@ td.na{color:#b0b6bd}
 .c-coerente{color:var(--ok)}.c-incoerente{color:var(--bad)}.c-abstencao{color:var(--warn)}
 .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0}
 .leg span{display:inline-flex;align-items:center;gap:5px}.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+.heat td.c{text-align:center;cursor:pointer;font-variant-numeric:tabular-nums}.heat tr{cursor:pointer}.heat tr:hover td{outline:1px solid #cfe0d8}
+.heat tr.sel td{box-shadow:inset 0 2px 0 var(--acc),inset 0 -2px 0 var(--acc)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}
+.cmp .col{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.cmp h4{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between}
+.cmp .it{font-size:12.5px;border-top:1px solid var(--line);padding:7px 0}
+.cmp .it .meta{color:var(--mut);font-size:11px;margin-top:2px}
 .empty{text-align:center;color:var(--mut);padding:28px 10px}
 .foot{color:var(--mut);font-size:11.5px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
 code{background:#eef0f2;padding:0 4px;border-radius:3px;font-size:12px}
@@ -70,6 +77,14 @@ code{background:#eef0f2;padding:0 4px;border-radius:3px;font-size:12px}
   <div class="card"><table id="tNat"></table></div>
 </section>
 
+<section id="s-temas">
+  <div class="sub">Todas as promessas classificadas na mesma taxonomia de temas, para comparar o que cada partido propõe sobre o mesmo assunto.
+  Número = promessas verificáveis do programa nesse tema. Clica num tema para ver as promessas lado a lado.</div>
+  <div class="card"><table id="tTemas" class="heat"></table></div>
+  <h2 id="cmpTit"></h2>
+  <div class="cmp" id="cmp"></div>
+</section>
+
 <section id="s-promessas">
   <div class="filters"><select id="fProg"></select><select id="fEst"></select><select id="fTema"></select></div>
   <div id="lista"></div>
@@ -98,7 +113,7 @@ const D={
    ],
    "governo": true,
    "lugares": 91,
-   "url": null,
+   "url": "https://www.psd.pt/sites/default/files/2025-10/Programa%20Eleitoral%20AD%20Legislativas%202025.pdf",
    "n_promessas": 0,
    "pct_mensuraveis": null,
    "pct_com_custo": null,
@@ -174,7 +189,7 @@ const D={
    ],
    "governo": false,
    "lugares": 58,
-   "url": null,
+   "url": "https://ps.pt/wp-content/uploads/2025/04/programa-eleitoral.pdf",
    "n_promessas": 0,
    "pct_mensuraveis": null,
    "pct_com_custo": null,
@@ -212,7 +227,7 @@ const D={
    ],
    "governo": false,
    "lugares": 9,
-   "url": null,
+   "url": "https://iniciativaliberal.pt/wp-content/uploads/IL_Programa_ACelerarPortugal.pdf",
    "n_promessas": 0,
    "pct_mensuraveis": null,
    "pct_com_custo": null,
@@ -250,7 +265,7 @@ const D={
    ],
    "governo": false,
    "lugares": 6,
-   "url": null,
+   "url": "https://partidolivre.pt/wp-content/uploads/2019/04/ProgramaV1.pdf",
    "n_promessas": 0,
    "pct_mensuraveis": null,
    "pct_com_custo": null,
@@ -288,7 +303,7 @@ const D={
    ],
    "governo": false,
    "lugares": 3,
-   "url": null,
+   "url": "https://www.cdu.pt/assets/docs/2025_compromisso_eleitoral_pcp_legislativas.pdf",
    "n_promessas": 0,
    "pct_mensuraveis": null,
    "pct_com_custo": null,
@@ -326,7 +341,7 @@ const D={
    ],
    "governo": false,
    "lugares": 1,
-   "url": null,
+   "url": "https://www.bloco.org/sites/default/files/2025-04/manifesto_bloco_legislativas2025-1.pdf",
    "n_promessas": 0,
    "pct_mensuraveis": null,
    "pct_com_custo": null,
@@ -402,7 +417,7 @@ const D={
    ],
    "governo": false,
    "lugares": 1,
-   "url": null,
+   "url": "https://www.pan.com.pt/files/uploads/2025/05/Programa-Eleitoral-PAN_Legislativas25_Campanhas_2025_PAN-Nacional.pdf",
    "n_promessas": 0,
    "pct_mensuraveis": null,
    "pct_com_custo": null,
@@ -434,12 +449,315 @@ const D={
   }
  ],
  "promessas": [],
+ "por_tema": [
+  {
+   "tema": "Impostos e Finanças Públicas",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Economia, Empresas e Inovação",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Trabalho e Rendimentos",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Segurança Social, Pensões e Natalidade",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Saúde",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Educação",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Ciência e Ensino Superior",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Habitação",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Transportes e Infraestruturas",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Ambiente, Clima e Energia",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Agricultura, Florestas e Mar",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Justiça, Transparência e Corrupção",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Segurança, Proteção Civil e Defesa",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Migrações",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Estado, Administração Pública e Democracia",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Território, Regiões e Coesão",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Igualdade, Direitos e Inclusão",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Cultura, Comunicação e Desporto",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Europa e Política Externa",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  },
+  {
+   "tema": "Proteção Animal",
+   "contagens": {
+    "AD": 0,
+    "CH": 0,
+    "PS": 0,
+    "IL": 0,
+    "L": 0,
+    "CDU": 0,
+    "BE": 0,
+    "JPP": 0,
+    "PAN": 0
+   },
+   "total": 0
+  }
+ ],
  "iniciativas_ref": {}
 };
 const ESTN={cumprida:'Cumprida',parcial:'Parcial',em_curso:'Em curso',nao_iniciada:'Não iniciada',quebrada:'Quebrada',nao_avaliavel:'Não avaliável','':'Por avaliar'};
 const VOTO={favor:'a favor',contra:'contra',abstencao:'abstenção'},COER={coerente:'coerente',incoerente:'incoerente',abstencao:'abstenção'};
 const pc=v=>v==null?'<td class="na">—</td>':`<td>${Math.round(v)}%</td>`;
-const TABS=[['s-resumo','Por partido'],['s-promessas','Promessas'],['s-metodo','Método']];
+const TABS=[['s-resumo','Por partido'],['s-temas','Por tema'],['s-promessas','Promessas'],['s-metodo','Método']];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<button data-s="${t[0]}" class="${i?'':'on'}">${t[1]}</button>`).join('');
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
@@ -480,7 +798,7 @@ function render(){
  document.getElementById('lista').innerHTML=!N?'<div class="card empty">Ainda não há promessas registadas.</div>':
   !L.length?'<div class="card empty">Nenhuma promessa com estes filtros.</div>':
   L.map(p=>`<div class="pl ${p.estado}"><span class="chip">${p.programa}</span><span class="chip">${ESTN[p.estado]||'Por avaliar'}</span>${p.tema?`<span class="chip">${p.tema}</span>`:''}${p.natureza?`<span class="chip">${p.natureza}</span>`:''}
-   <div style="margin-top:6px">${p.texto}</div>
+   <div style="margin-top:6px">${esc(p.texto)}</div>
    <div class="meta">${[p.indicador&&('Indicador: '+p.indicador),p.meta&&('Meta: '+p.meta),p.prazo&&('Prazo: '+p.prazo),p.custo_meur!=null&&('Custo declarado: '+p.custo_meur.toLocaleString('pt-PT')+' M€'),p.fonte_pagina&&('Programa, p. '+p.fonte_pagina)].filter(Boolean).join(' · ')}</div>
    ${p.evidencia?`<div class="meta">Evidência: ${p.evidencia}</div>`:''}
    ${p.ligacoes.length?'<ul>'+p.ligacoes.map(l=>l.erro?`<li>${l.id}: ${l.erro}</li>`:
@@ -490,6 +808,26 @@ function render(){
    <div class="meta">${p.revisto_por?'Revisto por '+p.revisto_por+(p.data_revisao?' em '+p.data_revisao:''):'Sem revisão humana'}</div></div>`).join('');
 }
 ['fProg','fEst','fTema'].forEach(id=>document.getElementById(id).onchange=render);render();
+
+// por tema
+(function(){
+ const progs=D.resumo.map(r=>r.programa), T=D.por_tema||[];
+ const max=Math.max(1,...T.flatMap(t=>progs.map(k=>t.contagens[k]||0)));
+ document.getElementById('tTemas').innerHTML='<tr><th>Tema</th>'+progs.map(k=>`<th style="text-align:center">${k}</th>`).join('')+'<th>Total</th></tr>'+
+  T.map((t,i)=>`<tr data-i="${i}"><td>${esc(t.tema)}</td>`+progs.map(k=>{const n=t.contagens[k]||0;
+   return `<td class="c" style="background:rgba(31,111,84,${n?0.08+0.6*n/max:0})${n/max>0.55?';color:#fff':''}">${n||'<span class="na">·</span>'}</td>`}).join('')+`<td><b>${t.total}</b></td></tr>`).join('');
+ const show=i=>{
+  const t=T[i]; document.querySelectorAll('#tTemas tr').forEach(r=>r.classList.toggle('sel',r.dataset.i==i));
+  document.getElementById('cmpTit').textContent=t.tema+' — promessas por partido';
+  document.getElementById('cmp').innerHTML=progs.map(k=>{
+   const L=D.promessas.filter(p=>p.programa===k&&p.tema===t.tema);
+   return `<div class="col"><h4><span>${k}</span><span class="na">${L.length}</span></h4>`+(L.length?L.map(p=>
+    `<div class="it" title="${esc(p.texto)}">${esc(p.texto.length>240?p.texto.slice(0,240)+'…':p.texto)}<div class="meta">${p.id} · p. ${p.fonte_pagina} · ${p.natureza}${p.mensuravel?' · mensurável':''}</div></div>`).join('')
+    :'<div class="it na">Sem promessas verificáveis neste tema.</div>')+'</div>';}).join('');
+ };
+ document.querySelectorAll('#tTemas tr[data-i]').forEach(r=>r.onclick=()=>show(+r.dataset.i));
+ const first=T.findIndex(t=>t.total>0); if(first>=0) show(first);
+})();
 
 document.getElementById('metodo').innerHTML=`
 <p><b>O que é uma promessa.</b> Um compromisso de fazer algo ou de atingir um resultado, escrito de forma a que seja possível verificar objetivamente
