@@ -158,7 +158,9 @@ function render(){
 
 // por tema
 (function(){
- const progs=D.resumo.map(r=>r.programa), T=D.por_tema||[];
+ const progs=D.resumo.filter(r=>r.n_promessas).map(r=>r.programa), T=D.por_tema||[];
+ const falta=D.resumo.filter(r=>!r.n_promessas).map(r=>r.programa);
+ if(falta.length) document.querySelector('#s-temas .sub').insertAdjacentHTML('beforeend',` <b>Programas por recolher: ${falta.join(', ')}</b> (os sites bloqueiam acesso automático; ver docs/programas.md).`);
  const max=Math.max(1,...T.flatMap(t=>progs.map(k=>t.contagens[k]||0)));
  document.getElementById('tTemas').innerHTML='<tr><th>Tema</th>'+progs.map(k=>`<th style="text-align:center">${k}</th>`).join('')+'<th>Total</th></tr>'+
   T.map((t,i)=>`<tr data-i="${i}"><td>${esc(t.tema)}</td>`+progs.map(k=>{const n=t.contagens[k]||0;
