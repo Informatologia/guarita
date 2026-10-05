@@ -28,8 +28,14 @@
       "governo": false,
       "site": "https://partidochega.pt/",
       "paginas_procura": [],
-      "url": null,
-      "bloqueio": "site bloqueia acesso automático (desafio Cloudflare, 403) — descarregar manualmente"
+      "url": "https://partidochega.pt/wp-content/uploads/2025/10/Programa-Eleitoral-CHEGA-2025.pdf",
+      "documento": "Programa Eleitoral CHEGA — Legislativas 2025",
+      "obtido_manualmente": true,
+      "nota_obtencao": "O site bloqueia acesso automático; cópia descarregada manualmente do URL oficial e transferida via Google Drive. O hash identifica a versão avaliada.",
+      "texto_layout": false,
+      "sha256": "b1d3cebcaeb74d72fd952a3baf8bd2ed626ca18912478052c02d0b23e6629190",
+      "paginas": 310,
+      "obtido_em": "2026-10-05"
     },
     "PS": {
       "nome": "Partido Socialista",
@@ -143,7 +149,7 @@
       "site": "https://juntospelopovo.pt/",
       "paginas_procura": [],
       "url": null,
-      "bloqueio": "site bloqueia acesso automático (Robot Challenge Screen do alojamento) — descarregar manualmente"
+      "bloqueio": "Não foi encontrado programa para as Legislativas de 18/05/2025. Os documentos no site oficial são para a Assembleia Legislativa da Madeira: Programa_JPP_2024.pdf (Regionais 2024-2028, verificado) e Programa_JPP_2025_2029.pdf (por verificar; o site bloqueia acesso automático)."
     }
   }
 }
