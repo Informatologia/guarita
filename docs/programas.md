@@ -1,0 +1,95 @@
+# Programas eleitorais — métricas de execução
+
+*Versão 0.1 · Outubro 2026*
+
+## Objetivo
+
+Medir, para cada partido, a distância entre o que prometeu no programa eleitoral e o que fez — com o mesmo método para todos, evidência ligada a cada avaliação e as votações da AR (camada 1) como prova automática sempre que possível. A página é `app/programas.html`.
+
+## O que conta como promessa
+
+Seguimos a definição do *Comparative Party Pledges Group* (Thomson et al., 2017): **um compromisso de fazer algo ou de atingir um resultado, escrito de forma a que seja possível verificar objetivamente se foi cumprido.**
+
+- ✅ "Reduzir o IRC em 1 p.p. por ano até 2028" · "Contratar 1.000 médicos de família até 2027"
+- ❌ "Defender o SNS" · "Uma economia mais competitiva" (declarações de valores, não verificáveis)
+
+A unidade de avaliação é o **programa**: uma coligação (AD = PSD + CDS-PP) tem um único programa, e os votos e iniciativas de todos os seus grupos parlamentares contam para ele.
+
+## Registo: `data/manual/promessas_l17.csv`
+
+Uma promessa por linha, separador `;`, UTF-8. Listas separadas por `|`.
+
+| Coluna | Conteúdo |
+|---|---|
+| `id` | identificador único (ex.: `AD-023`) |
+| `programa` | chave em `data/manual/programas_l17.json` (AD, PS, CH, IL, L, CDU, BE, PAN, JPP) |
+| `tema` | tema da camada 1 (Habitação, Saúde, …) |
+| `texto` | citação literal do programa |
+| `fonte_pagina` | página no documento do programa |
+| `tipo` | `acao` (fazer X) ou `resultado` (atingir Y) |
+| `mensuravel` | `sim` se tem indicador e meta verificáveis |
+| `indicador`, `meta`, `prazo` | ex.: "taxa de IRC", "17%", "2028" |
+| `custo_meur` | custo anual declarado pelo partido, em M€ (vazio se não declarado) |
+| `natureza` | `capital` (fica) · `corrente` (desaparece) · `receita` · `regulatoria` · `indefinida` — liga à página Orçamento |
+| `palavras_chave` | termos para sugerir iniciativas relacionadas |
+| `iniciativas_avanca` | ids AR de iniciativas que concretizam a promessa (confirmadas) |
+| `iniciativas_contraria` | ids AR de iniciativas que vão contra a promessa (confirmadas) |
+| `estado` | `cumprida` · `parcial` · `em_curso` · `nao_iniciada` · `quebrada` · `nao_avaliavel` (vazio = por avaliar) |
+| `evidencia` | diploma publicado, votação, dado oficial que sustenta o estado |
+| `revisto_por`, `data_revisao` | revisão humana |
+
+## Métricas por programa
+
+| Métrica | Definição | Para quem é relevante |
+|---|---|---|
+| **Mensuráveis** | % de promessas com indicador e meta | todos — qualidade do programa |
+| **Com custo** | % de promessas com custo declarado | todos — honestidade orçamental |
+| **Natureza** | n.º de promessas de capital / corrente / receita / regulatórias | todos — "a despesa que fica vs. a que desaparece" |
+| **Execução** | (cumpridas + ½ parciais) ÷ avaliadas (exclui `nao_avaliavel` e por avaliar) | sobretudo o programa de governo |
+| **Iniciativa própria** | % de promessas com ≥ 1 iniciativa que as avança, da autoria do partido (ou do Governo, no programa de governo) | oposição — esforço |
+| **Coerência de voto** | nas iniciativas ligadas: % de votos coerentes (a favor do que avança, contra o que contraria) na votação mais decisiva (final global > global > generalidade > deliberação); abstenções à parte | todos |
+
+As correspondências por palavras-chave são **apenas sugestões** para o revisor; só as ligações confirmadas nas colunas `iniciativas_*` entram nas métricas.
+
+## Fluxo de trabalho
+
+1. **Obter os programas** das Legislativas de 18/05/2025 (PDF nos sites dos partidos; Arquivo.pt para versões preservadas) e registar o URL em `programas_l17.json`.
+2. **Extração assistida por IA** — por secção do programa, com o prompt abaixo. Saída diretamente em linhas do CSV.
+3. **Revisão humana** de cada promessa extraída (é mesmo verificável? a citação é literal?). Idealmente dois revisores de sensibilidades políticas diferentes.
+4. **Ligação a iniciativas**: correr o cálculo, rever as sugestões de cada promessa e confirmar as relevantes.
+5. **Avaliação de estado** com evidência; reavaliar trimestralmente e no fecho de cada Orçamento.
+
+```bash
+python3 etl/programas/compute_programas.py   # métricas -> data/processed/programas_l17.json
+python3 etl/build_programas.py               # gera app/programas.html
+python3 etl/programas/test_programas.py      # testes do motor
+```
+
+### Prompt de extração (rascunho)
+
+```
+És um analista neutro. Do excerto do programa eleitoral abaixo, extrai apenas PROMESSAS:
+compromissos de fazer algo ou atingir um resultado cuja concretização possa ser verificada
+objetivamente. Ignora declarações de valores, diagnósticos e intenções vagas.
+Para cada promessa devolve uma linha CSV (separador ;) com:
+id;programa;tema;texto;fonte_pagina;tipo;mensuravel;indicador;meta;prazo;custo_meur;natureza;palavras_chave
+- texto: citação literal, sem paráfrase
+- tipo: acao | resultado
+- mensuravel: sim se houver indicador e meta explícitos
+- custo_meur: só se o programa o declarar; nunca estimes
+- natureza: capital (cria capacidade futura), corrente (repete-se todos os anos), receita (impostos/taxas),
+  regulatoria (sem custo direto), indefinida
+- palavras_chave: 2–4 termos que apareceriam no título de uma iniciativa legislativa sobre o tema
+Não avalies se a promessa é boa ou má.
+```
+
+## Salvaguardas
+
+- O mesmo método e o mesmo nível de detalhe para todos os programas; publicar o n.º de promessas extraídas por programa.
+- Citação literal e página para cada promessa; evidência para cada estado.
+- A Guarita mede o cumprimento, não o mérito das promessas.
+- Execução e coerência são métricas diferentes: a oposição raramente consegue *cumprir*, mas pode *propor* e *votar* de acordo com o que prometeu.
+
+## Estado
+
+Motor de cálculo, página e testes prontos. O registo de promessas está vazio: os programas eleitorais ainda não foram recolhidos (o ambiente onde isto foi construído não tinha acesso de rede aos sites dos partidos). A página mostra o método e as colunas vazias até ao primeiro carregamento.

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guarita — Três perguntas ao Orçamento</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1a1d21;--mut:#68707a;--line:#e3e6ea;
+--acc:#1f6f54;--ok:#2e8b57;--bad:#c0392b;--warn:#b8860b;--unk:#5b6470}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;font-size:14px}
+header{background:#10241c;color:#fff;padding:26px 22px}
+header h1{margin:0 0 4px;font-size:22px}header p{margin:0;color:#bcd3c9;font-size:13px}
+header a{color:#9fd6bd}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 22px 60px}
+.banner{background:#fbf7ef;border:1px solid #e9dcc2;border-radius:8px;padding:9px 12px;margin:16px 0;font-size:12.5px;color:#7a5b00}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:13px;color:var(--ink)}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section{display:none}section.on{display:block}
+h2{font-size:15px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.sub{color:var(--mut);font-size:12.5px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:8px}
+.q{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}
+.q .ans{border-radius:10px;padding:14px 10px;text-align:center;color:#fff;font-weight:700;font-size:19px;line-height:1.2}
+.q .ans small{display:block;font-weight:400;font-size:11px;opacity:.9;margin-top:4px}
+.st-cumpre{background:var(--ok)}.st-a_justa{background:var(--warn)}.st-nao_cumpre{background:var(--bad)}
+.st-nao_sabemos{background:var(--unk)}.st-por_apurar{background:#8a939d}
+.q h3{margin:0 0 6px;font-size:16px}
+.q .num{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.q .numl{color:var(--mut);font-size:12px;margin-bottom:8px}
+.q p{margin:6px 0}
+.q .obs{background:#f3f6f5;border-radius:8px;padding:8px 10px;font-size:12.5px;margin-top:8px}
+.q ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.src{color:var(--mut);font-size:11.5px;margin-top:8px}
+.tag{display:inline-block;font-size:10.5px;border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:middle;font-weight:600}
+.tag.v{background:#e3f1ea;color:var(--ok)}.tag.nv{background:#fbf0d9;color:#7a5b00}
+.rowbar{display:grid;grid-template-columns:230px 1fr 110px;gap:10px;align-items:center;margin:8px 0;font-size:12.5px}
+.rowbar .bar{height:22px;background:#eef0f2;border-radius:4px;overflow:hidden}
+.rowbar .bar i{display:block;height:100%}
+.rowbar .vv{text-align:right;font-variant-numeric:tabular-nums}
+.rowbar.miss .t{font-weight:700;color:var(--bad)}
+.rowbar.miss .bar{background:repeating-linear-gradient(45deg,#fbe9e7,#fbe9e7 6px,#fff 6px,#fff 12px);border:1.5px dashed var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+table.lastl td:last-child,table.lastl th:last-child{text-align:left}
+th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;background:#f0f2f4}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0}
+.leg span{display:inline-flex;align-items:center;gap:5px}.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+.three{background:#10241c;color:#e8f2ed;border-radius:12px;padding:16px 18px;margin-top:8px;font-size:13.5px}
+.three ol{margin:6px 0 0;padding-left:20px}
+.foot{color:var(--mut);font-size:11.5px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.q{grid-template-columns:1fr}.rowbar{grid-template-columns:1fr 90px}.rowbar .bar{grid-column:1/3;grid-row:2}}
+.brandbar{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-weight:700;font-size:15px;letter-spacing:.06em;color:#fff;text-transform:uppercase}
+.brandbar svg{width:26px;height:26px}
+
+
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.nav a{color:#bcd3c9;text-decoration:none;font-size:13px;padding:4px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.15)}.nav a:hover{background:rgba(255,255,255,.10)}.nav a.on{background:#9fd6bd;color:#10241c;font-weight:600;border-color:#9fd6bd}
+</style><link rel="icon" type="image/svg+xml" href="favicon.svg"></head><body>
+<header>
+<div class="brandbar"><svg width="26" height="26" viewBox="0 0 64 64" style="flex:none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guarita"> <defs> <clipPath id="towerClip"> <path d="M20 22 H44 V54 H20 Z"/> </clipPath> </defs> <g stroke="#9fd6bd" stroke-width="2.4" stroke-linecap="round" opacity="0.9"> <line x1="32" y1="18" x2="32" y2="6"/> <line x1="24.5" y1="19.5" x2="16" y2="9"/> <line x1="39.5" y1="19.5" x2="48" y2="9"/> </g> <path d="M18 22 V16 H23 V19 H28.5 V16 H35.5 V19 H41 V16 H46 V22 Z" fill="#9fd6bd"/> <path d="M20 22 H44 V54 H20 Z" fill="#1f6f54"/> <path d="M32 28 a7 7 0 0 1 7 7 v9 h-14 v-9 a7 7 0 0 1 7 -7 Z" fill="#f6f7f9"/> <circle cx="32" cy="36" r="3.4" fill="#b8860b"/> <rect x="16" y="54" width="32" height="4" rx="1.2" fill="#9fd6bd"/> </svg><span>Guarita</span></div>
+<h1>Três perguntas ao Orçamento</h1>
+<p>Guarita · Finanças públicas · O que fica e o que desaparece · Fontes: Eurostat, INE, Ministério das Finanças, CFP, Tribunal de Contas</p>
+
+<nav class="nav"><a href="index.html">Parlamento</a><a href="programas.html">Programas</a><a href="evolucao.html">Evolução</a><a href="orcamento.html" class="on">Orçamento</a><a href="contratos.html">Contratação</a><a href="emprego.html">Trabalho</a><a href="iefp.html">Desemprego</a></nav>
+</header>
+<div class="wrap">
+<div class="banner" id="banner"></div>
+<div class="tabs" id="tabs"></div>
+
+<section id="s-perguntas" class="on">
+  <div class="sub">Três perguntas que qualquer pessoa pode fazer ao ministro das Finanças com uma calculadora. Se as respostas forem
+  "à justa", "mais" e "não sabemos", o Orçamento está a empobrecer o país, por muito certas que as contas pareçam.</div>
+  <div id="qs"></div>
+</section>
+
+<section id="s-oe">
+  <h2>OE 2027: o que já está decidido antes de qualquer medida nova</h2>
+  <div class="sub">Quadro de Políticas Invariantes: efeito no saldo de 2027 das medidas já aprovadas. A última linha não consta do quadro oficial:
+  é a despesa que cresce sozinha e que ninguém defende, porque não vota.</div>
+  <div class="card" id="qpi"></div>
+  <h2>Escala</h2>
+  <div class="card" id="escala"></div>
+</section>
+
+<section id="s-capital">
+  <h2>Investimento público vs. depreciação do capital</h2>
+  <div class="sub" id="capSub"></div>
+  <div class="leg"><span><i class="sw" style="background:var(--acc)"></i>Investimento (FBCF das AP)</span><span><i class="sw" style="background:var(--bad)"></i>Depreciação (consumo de capital fixo)</span></div>
+  <div class="card"><svg id="svgCap" viewBox="0 0 720 280"></svg></div>
+  <h2>Onde se cortou (2010 → 2024, % do PIB)</h2>
+  <div class="card"><table id="tComp" class="lastl"></table></div>
+</section>
+
+<section id="s-exec">
+  <h2>Orçamentado não é executado</h2>
+  <div class="sub">Orçamenta-se em outubro, cativa-se em fevereiro, não se executa até dezembro, e as contas fecham certas.</div>
+  <div class="card"><table id="tExec" class="lastl"></table></div>
+  <h2>Dependência externa e despesa invisível</h2>
+  <div class="card"><table id="tOutros"></table></div>
+</section>
+
+<section id="s-metodo">
+  <h2>Método, fontes e estado de verificação</h2>
+  <div class="card" id="metodo"></div>
+</section>
+
+<div class="foot" id="foot"></div>
+</div>
+
+<script>
+const D=__DATA__, R=D.ref;
+const f1=(v,d=1)=>v==null?'—':Number(v).toLocaleString('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const meur=v=>Number(v).toLocaleString('pt-PT')+' M€';
+const tag=v=>v?'<span class="tag v">fonte oficial</span>':'<span class="tag nv">citado · por verificar</span>';
+const TABS=[['s-perguntas','Três perguntas'],['s-oe','OE 2027'],['s-capital','Capital público'],['s-exec','Execução'],['s-metodo','Método e fontes']];
+document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<button data-s="${t[0]}" class="${i?'':'on'}">${t[1]}</button>`).join('');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+ document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');document.getElementById(b.dataset.s).classList.add('on');});
+
+document.getElementById('banner').innerHTML=D.eurostat
+ ?'Séries oficiais do Eurostat carregadas. Valores marcados <b>citado · por verificar</b> vêm de fontes secundárias e aguardam confirmação na fonte primária.'
+ :'<b>Pré-visualização com valores citados.</b> As séries oficiais do Eurostat ainda não foram carregadas (correr <code>etl/orcamento/fetch_eurostat_gov.py</code>). '+
+  'Todos os números vêm do artigo "<a href="'+R.artigo.url+'" target="_blank">'+R.artigo.titulo+'</a>" ('+R.artigo.autor+', '+R.artigo.meio+') e estão marcados como por verificar.';
+
+// --- três perguntas
+document.getElementById('qs').innerHTML=D.perguntas.map((p,i)=>`
+<div class="q">
+ <div class="ans st-${p.estado}">${p.resposta}<small>Pergunta ${i+1}</small></div>
+ <div>
+  <h3>${p.pergunta}</h3>
+  <div class="num">${p.numero}</div><div class="numl">${p.numero_legenda}</div>
+  <p>${p.frase}</p>
+  ${p.observado?`<div class="obs">${p.observado.frase} ${tag(true)}</div>`:''}
+  ${p.conhecido?'<div class="obs">O que se sabe:<ul>'+p.conhecido.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':''}
+  <div class="src">Fonte: ${p.fonte} ${tag(p.verificado)}</div>
+ </div>
+</div>`).join('')+
+`<div class="three"><b>Regras propostas no artigo, verificáveis com uma calculadora:</b><ol>
+<li>Investimento público líquido nunca negativo (investimento ≥ depreciação medida pelo INE).</li>
+<li>Despesa corrente primária cresce menos do que o PIB nominal.</li>
+<li>Nenhum projeto acima de um limiar sem análise custo-benefício independente, publicada antes da decisão, com custo de manutenção.</li>
+<li>Balanço do Estado publicado e certificado pelo Tribunal de Contas todos os anos.</li>
+<li>Prazo de caducidade em tudo o que comprometa despesa futura (benefícios fiscais, programas, regimes especiais).</li></ol></div>`;
+
+// --- QPI
+(function(){
+ const Q=R.qpi_2027, pp=R.equivalencias.meur_por_ponto_pib, dep=Q.linha_em_falta, depM=dep.pct_pib*pp;
+ const rows=Q.linhas.map(l=>({t:l.rubrica,v:l.meur,n:l.nota,c:l.natureza==='juros'?'var(--warn)':'#7aa894'}));
+ const max=Math.max(depM,...rows.map(r=>r.v));
+ let h=rows.map(r=>`<div class="rowbar"><div class="t">${r.t}${r.n?`<div class="src" style="margin:0">${r.n}</div>`:''}</div>
+  <div class="bar"><i style="width:${100*r.v/max}%;background:${r.c}"></i></div><div class="vv">${meur(r.v)}</div></div>`).join('');
+ h+=`<div class="rowbar"><div class="t"><b>Total no QPI</b> (inclui outras rubricas)</div><div></div><div class="vv"><b>${meur(Q.total_meur)}</b></div></div>`;
+ h+=`<div class="rowbar miss"><div class="t">${dep.rubrica} — falta no quadro<div class="src" style="margin:0;font-weight:400">${dep.nota}</div></div>
+  <div class="bar"><i style="width:${100*depM/max}%;background:rgba(192,57,43,.35)"></i></div><div class="vv">≈ ${meur(depM)}<br><small>${f1(dep.pct_pib)}% do PIB</small></div></div>`;
+ h+=`<div class="src">QPI: ${Q.fonte} ${tag(Q.verificado)} · Depreciação: ${dep.fonte} ${tag(dep.verificado)} · Conversão: ${R.equivalencias.fonte}</div>`;
+ document.getElementById('qpi').innerHTML=h;
+ const pens=Q.linhas[0];
+ document.getElementById('escala').innerHTML=`<p><b>1 ponto do PIB ≈ ${meur(pp)}.</b> É a diferença entre investir 2,8% e 3,8% do PIB; ou cerca de três anos e meio de atualizações regulares de pensões (${pens.nota.replace('dos quais ','')}).</p>
+ <p>Os juros sobem ${meur(Q.linhas[2].meur)} em 2027 — quase tanto como a atualização regular das pensões. Dívida: ${f1(R.divida.pct_pib)}% do PIB (${R.divida.data}).</p>
+ <div class="src">${tag(false)}</div>`;
+})();
+
+// --- gráfico capital
+(function(){
+ const S=D.serie_capital,W=720,H=280,pl=40,pr=20,pt=16,pb=28;
+ let inv,dep;
+ if(S.origem==='eurostat'){inv=S.anos.map((a,i)=>[a,S.investimento[i]]);dep=S.anos.map((a,i)=>[a,S.depreciacao[i]]);
+  document.getElementById('capSub').innerHTML='Formação bruta de capital fixo vs. consumo de capital fixo das administrações públicas, % do PIB. Quando a linha verde fica abaixo da vermelha, o país está a consumir capital. '+tag(true);}
+ else{inv=S.pontos_inv.map(p=>[p.ano,p.valor,p.previsao]);dep=S.pontos_dep.map(p=>[p.ano,p.valor]);
+  document.getElementById('capSub').innerHTML='Apenas os pontos citados no artigo, sem unir (a série anual completa chega com o Eurostat). Círculos vazios: previsão. '+tag(false);}
+ const all=inv.concat(dep),xmin=Math.min(...all.map(p=>p[0])),xmax=Math.max(...all.map(p=>p[0]));
+ const ymax=Math.ceil(Math.max(...all.map(p=>p[1]))+0.5);
+ const X=a=>pl+(a-xmin)/(xmax-xmin||1)*(W-pl-pr),Y=v=>H-pb-v/ymax*(H-pt-pb);
+ let g='';
+ for(let v=0;v<=ymax;v++){g+=`<line x1="${pl}" y1="${Y(v)}" x2="${W-pr}" y2="${Y(v)}" stroke="#e3e6ea"/><text x="${pl-6}" y="${Y(v)+3}" text-anchor="end" font-size="10" fill="#9aa3ad">${v}%</text>`;}
+ const step=Math.max(1,Math.round((xmax-xmin)/10));
+ for(let a=xmin;a<=xmax;a+=step)g+=`<text x="${X(a)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="#9aa3ad">${a}</text>`;
+ const line=(P,c)=>(S.origem==='eurostat'?`<polyline points="${P.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="2.3"/>`:'')+
+  P.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${S.origem==='eurostat'?2:4}" fill="${p[2]?'#fff':c}" stroke="${c}" stroke-width="1.6"/>`+
+   (S.origem==='eurostat'?'':`<text x="${X(p[0])}" y="${Y(p[1])-9}" text-anchor="middle" font-size="10" fill="${c}">${f1(p[1],(String(p[1]).split('.')[1]||'').length>1?2:1)}</text>`)).join('');
+ g+=line(dep,'#c0392b')+line(inv,'#1f6f54');
+ document.getElementById('svgCap').innerHTML=g;
+ const C=R.composicao_2010_2024, K=R.capital_publico;
+ document.getElementById('tComp').innerHTML='<tr><th>Rubrica</th><th>2010</th><th>2024</th><th>Nota</th></tr>'+
+  C.linhas.map(l=>`<tr><td>${l.rubrica}</td><td>${f1(l.pct_pib_2010)}%</td><td>${l.pct_pib_2024==null?'—':f1(l.pct_pib_2024)+'%'}</td><td>${l.nota||''}</td></tr>`).join('')+
+  `<tr><td>Stock de capital público</td><td>${K.pct_pib_inicio}%</td><td>${K.pct_pib_fim}%</td><td>${f1(K.variacao_real_2013_2024_pct)}% em termos reais (2013–2024); PIB 2026 ${f1(K.perda_pib_2026_pct)}% abaixo do que seria</td></tr>`+
+  `<tr><td colspan="4" class="src" style="text-align:left">${C.fonte}; capital: ${K.fonte} ${tag(false)}</td></tr>`;
+})();
+
+// --- execução e outros
+document.getElementById('tExec').innerHTML='<tr><th>Período</th><th>Executado vs orçamentado</th><th>Nota</th><th>Fonte</th></tr>'+
+ R.execucao_investimento.linhas.map(l=>`<tr><td>${l.periodo}</td><td>${l.desvio_meur!=null?meur(l.desvio_meur):l.execucao_pct+'% do previsto'}</td><td>${l.nota}</td><td>${l.fonte} ${tag(false)}</td></tr>`).join('');
+(function(){
+ const F=R.fundos_ue,X=R.despesa_fiscal,P=R.pensoes_projecao.pontos;
+ document.getElementById('tOutros').innerHTML='<tr><th>Indicador</th><th>Valor</th><th>Fonte</th></tr>'+[
+  ['Investimento público financiado por fundos de coesão (2014–2020)',F.pct_investimento_financiado_coesao_2014_2020+'% (média UE: '+F.media_ue_pct+'%)',F.fonte_coesao],
+  ['PRR: total / a fundo perdido',meur(F.prr_total_meur)+' / '+meur(F.prr_fundo_perdido_meur),F.fonte_prr],
+  ['PRR: pago aos beneficiários (fim de agosto 2026)',meur(F.prr_pago_beneficiarios_meur_ago2026),F.fonte_prr],
+  ['Despesa fiscal anual (benefícios fiscais)','> '+meur(X.valor_anual_meur_min)+' ('+X.pct_iva_taxas_reduzidas+'% em taxas reduzidas de IVA)',X.fonte],
+  ['Benefícios fiscais sem qualquer quantificação',X.sem_quantificacao+' de '+X.beneficios_identificados,X.fonte],
+  ['Despesa com pensões, % do PIB',f1(P[0].pct_pib)+'% ('+P[0].ano+') → '+f1(P[1].pct_pib)+'% ('+P[1].ano+')',R.pensoes_projecao.fonte],
+ ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]} ${tag(false)}</td></tr>`).join('');
+})();
+
+// --- método
+document.getElementById('metodo').innerHTML=`
+<p><b>Despesa que fica vs. despesa que desaparece.</b> A distinção não é a rubrica contabilística, é se a despesa cria capacidade produtiva futura.
+A página usa a medida oficial mais próxima e menos manipulável: investimento das administrações públicas (FBCF, P51G) comparado com a depreciação do
+capital público (consumo de capital fixo, P51C), ambos calculados pelo INE e publicados pelo Eurostat.</p>
+<p><b>Pergunta 1</b> — investimento líquido = P51G − P51C (% do PIB). "À justa" quando a diferença está dentro de ±0,25 p.p.<br>
+<b>Pergunta 2</b> — despesa corrente primária = despesa total − formação de capital − aquisições de ativos não produzidos − transferências de capital − juros
+(Eurostat gov_10a_main), comparada com o crescimento do PIB nominal.<br>
+<b>Pergunta 3</b> — não há balanço do Estado com ativos físicos valorizados e depreciados. Mostra-se o que se conhece (dívida, ativos financeiros)
+e regista-se a ausência como resposta.</p>
+<p><b>Estado de verificação.</b> ${tag(true)} série descarregada da fonte oficial pelo pipeline. ${tag(false)} valor citado numa fonte secundária
+(o artigo de ${R.artigo.autor}), com a fonte primária indicada, à espera de confirmação. Ficheiro: <code>data/manual/orcamento_referencias.json</code>.</p>
+<p>A Guarita descreve, não julga: as regras são as propostas no artigo e mostram-se como critérios verificáveis, não como posição da plataforma.</p>
+${D.falhas.length?'<p class="src">Séries Eurostat em falta: '+D.falhas.join('; ')+'</p>':''}`;
+document.getElementById('foot').innerHTML='Gerado em __BUILD_DATE__ · Fontes: Eurostat (nasa_10_nf_tr, gov_10a_main, gov_10dd_edpt1, nasa_10_f_bs, nama_10_gdp), '+
+ 'Ministério das Finanças, Conselho das Finanças Públicas, Tribunal de Contas, Banco de Portugal; enquadramento: '+R.artigo.autor+', "'+R.artigo.titulo+'", '+R.artigo.meio+'. Ver docs/orcamento.md.';
+</script></body></html>

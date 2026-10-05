@@ -8,11 +8,15 @@ Plataforma cívica em três camadas: transparência parlamentar, transparência 
 
 `app/evolucao.html` — evolução do alinhamento partidário ao longo das últimas 10 legislaturas (VIII–XVII, 1999–presente): gráfico por par de partidos e matriz de alinhamento por legislatura.
 
+`app/programas.html` — programas eleitorais: o que cada partido prometeu nas Legislativas de 2025 e o que fez. Métricas por programa: promessas mensuráveis e com custo, natureza da despesa prometida, taxa de execução, iniciativa própria e coerência de voto (ligando promessas às votações da AR). Ver [docs/programas.md](docs/programas.md).
+
 Fonte: [Dados Abertos da Assembleia da República](https://www.parlamento.pt/Cidadania/paginas/dadosabertos.aspx) (reutilização livre com menção da fonte).
 
 ## Transparência municipal e socioeconómica (camada 2)
 
-Todas as vistas partilham uma barra de navegação no cabeçalho (Parlamento · Evolução · Contratação · Trabalho · Desemprego) e seguem o mesmo padrão auto-contido (template → build → `app/*.html`).
+Todas as vistas partilham uma barra de navegação no cabeçalho (Parlamento · Programas · Evolução · Orçamento · Contratação · Trabalho · Desemprego) e seguem o mesmo padrão auto-contido (template → build → `app/*.html`).
+
+`app/orcamento.html` — três perguntas ao Orçamento: o investimento repõe o capital que se deprecia? A despesa corrente cresce menos do que a economia? Quanto vale o Estado e quanto deve? Inclui o Quadro de Políticas Invariantes do OE2027 com a linha que lhe falta (depreciação do capital público). Fontes: Eurostat, Ministério das Finanças, CFP, Tribunal de Contas; cada número indica se é oficial ou citado e por verificar. Ver [docs/orcamento.md](docs/orcamento.md).
 
 `app/contratos.html` — contratação pública: indicadores de risco (ajuste direto, proximidade de limiares legais, fracionamento) e cruzamento por NIF com os beneficiários do Portugal 2030. Fonte: Portal BASE/IMPIC + AD&C via dados.gov.pt. Ver [docs/contratos.md](docs/contratos.md).
 
@@ -20,7 +24,7 @@ Todas as vistas partilham uma barra de navegação no cabeçalho (Parlamento · 
 
 `app/iefp.html` — desemprego registado: série anual 2004–2025, dimensões (escolaridade, idade, longa duração, território) e retrato atual. Fontes: IEFP, PORDATA. Ver [docs/iefp.md](docs/iefp.md).
 
-Pipelines em `etl/contratos/` e `etl/emprego/`; geradores `etl/build_contratos.py`, `etl/build_emprego.py`, `etl/build_iefp.py`; navegação partilhada via `etl/build_nav.py`. Base analítica em `democracy_contratos_2026.sqlite`.
+Pipelines em `etl/contratos/`, `etl/emprego/`, `etl/orcamento/` e `etl/programas/`; dados curados à mão (com fonte) em `data/manual/`; geradores `etl/build_contratos.py`, `etl/build_emprego.py`, `etl/build_iefp.py`, `etl/build_orcamento.py`, `etl/build_programas.py`; navegação partilhada via `etl/build_nav.py`. Base analítica em `democracy_contratos_2026.sqlite`.
 
 ## Actualizar os dados
 
@@ -52,7 +56,8 @@ app/          dashboards (index.html e evolucao.html gerados; template*.html sã
 etl/          config.py (URLs oficiais) · fetch.py · process.py · aggregate.py · build_app.py
 data/         raw/ (JSON oficiais, ~700 MB p/ 10 legislaturas, não versionar) · processed/
 participacao/ camada 3: FastAPI + SQLite + democracia líquida + ledger + UI
-docs/         concepcao.md · concelhos.md (piloto Cascais/Lisboa) · participacao.md
+data/manual/  dados curados à mão: referências orçamentais citadas, registo de promessas eleitorais
+docs/         concepcao.md · concelhos.md (piloto Cascais/Lisboa) · participacao.md · orcamento.md · programas.md
 ```
 
 ## Notas

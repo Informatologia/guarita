@@ -1,0 +1,352 @@
+{
+ "build": "2026-10-05",
+ "legislatura": "XVII",
+ "eleicao": "2025-05-18",
+ "resumo": [
+  {
+   "programa": "AD",
+   "nome": "AD — Aliança Democrática (PSD/CDS-PP)",
+   "siglas": [
+    "PSD",
+    "CDS-PP"
+   ],
+   "governo": true,
+   "lugares": 91,
+   "url": null,
+   "n_promessas": 0,
+   "pct_mensuraveis": null,
+   "pct_com_custo": null,
+   "natureza": {
+    "capital": 0,
+    "corrente": 0,
+    "receita": 0,
+    "regulatoria": 0,
+    "indefinida": 0
+   },
+   "estados": {
+    "cumprida": 0,
+    "parcial": 0,
+    "em_curso": 0,
+    "nao_iniciada": 0,
+    "quebrada": 0,
+    "nao_avaliavel": 0,
+    "por_avaliar": 0
+   },
+   "n_avaliadas": 0,
+   "taxa_execucao": null,
+   "pct_com_iniciativa_propria": null,
+   "coerencia": {
+    "coerente": 0,
+    "incoerente": 0,
+    "abstencao": 0
+   },
+   "pct_coerencia": null
+  },
+  {
+   "programa": "CH",
+   "nome": "Chega",
+   "siglas": [
+    "CH"
+   ],
+   "governo": false,
+   "lugares": 60,
+   "url": null,
+   "n_promessas": 0,
+   "pct_mensuraveis": null,
+   "pct_com_custo": null,
+   "natureza": {
+    "capital": 0,
+    "corrente": 0,
+    "receita": 0,
+    "regulatoria": 0,
+    "indefinida": 0
+   },
+   "estados": {
+    "cumprida": 0,
+    "parcial": 0,
+    "em_curso": 0,
+    "nao_iniciada": 0,
+    "quebrada": 0,
+    "nao_avaliavel": 0,
+    "por_avaliar": 0
+   },
+   "n_avaliadas": 0,
+   "taxa_execucao": null,
+   "pct_com_iniciativa_propria": null,
+   "coerencia": {
+    "coerente": 0,
+    "incoerente": 0,
+    "abstencao": 0
+   },
+   "pct_coerencia": null
+  },
+  {
+   "programa": "PS",
+   "nome": "Partido Socialista",
+   "siglas": [
+    "PS"
+   ],
+   "governo": false,
+   "lugares": 58,
+   "url": null,
+   "n_promessas": 0,
+   "pct_mensuraveis": null,
+   "pct_com_custo": null,
+   "natureza": {
+    "capital": 0,
+    "corrente": 0,
+    "receita": 0,
+    "regulatoria": 0,
+    "indefinida": 0
+   },
+   "estados": {
+    "cumprida": 0,
+    "parcial": 0,
+    "em_curso": 0,
+    "nao_iniciada": 0,
+    "quebrada": 0,
+    "nao_avaliavel": 0,
+    "por_avaliar": 0
+   },
+   "n_avaliadas": 0,
+   "taxa_execucao": null,
+   "pct_com_iniciativa_propria": null,
+   "coerencia": {
+    "coerente": 0,
+    "incoerente": 0,
+    "abstencao": 0
+   },
+   "pct_coerencia": null
+  },
+  {
+   "programa": "IL",
+   "nome": "Iniciativa Liberal",
+   "siglas": [
+    "IL"
+   ],
+   "governo": false,
+   "lugares": 9,
+   "url": null,
+   "n_promessas": 0,
+   "pct_mensuraveis": null,
+   "pct_com_custo": null,
+   "natureza": {
+    "capital": 0,
+    "corrente": 0,
+    "receita": 0,
+    "regulatoria": 0,
+    "indefinida": 0
+   },
+   "estados": {
+    "cumprida": 0,
+    "parcial": 0,
+    "em_curso": 0,
+    "nao_iniciada": 0,
+    "quebrada": 0,
+    "nao_avaliavel": 0,
+    "por_avaliar": 0
+   },
+   "n_avaliadas": 0,
+   "taxa_execucao": null,
+   "pct_com_iniciativa_propria": null,
+   "coerencia": {
+    "coerente": 0,
+    "incoerente": 0,
+    "abstencao": 0
+   },
+   "pct_coerencia": null
+  },
+  {
+   "programa": "L",
+   "nome": "Livre",
+   "siglas": [
+    "L"
+   ],
+   "governo": false,
+   "lugares": 6,
+   "url": null,
+   "n_promessas": 0,
+   "pct_mensuraveis": null,
+   "pct_com_custo": null,
+   "natureza": {
+    "capital": 0,
+    "corrente": 0,
+    "receita": 0,
+    "regulatoria": 0,
+    "indefinida": 0
+   },
+   "estados": {
+    "cumprida": 0,
+    "parcial": 0,
+    "em_curso": 0,
+    "nao_iniciada": 0,
+    "quebrada": 0,
+    "nao_avaliavel": 0,
+    "por_avaliar": 0
+   },
+   "n_avaliadas": 0,
+   "taxa_execucao": null,
+   "pct_com_iniciativa_propria": null,
+   "coerencia": {
+    "coerente": 0,
+    "incoerente": 0,
+    "abstencao": 0
+   },
+   "pct_coerencia": null
+  },
+  {
+   "programa": "CDU",
+   "nome": "CDU (PCP/PEV)",
+   "siglas": [
+    "PCP"
+   ],
+   "governo": false,
+   "lugares": 3,
+   "url": null,
+   "n_promessas": 0,
+   "pct_mensuraveis": null,
+   "pct_com_custo": null,
+   "natureza": {
+    "capital": 0,
+    "corrente": 0,
+    "receita": 0,
+    "regulatoria": 0,
+    "indefinida": 0
+   },
+   "estados": {
+    "cumprida": 0,
+    "parcial": 0,
+    "em_curso": 0,
+    "nao_iniciada": 0,
+    "quebrada": 0,
+    "nao_avaliavel": 0,
+    "por_avaliar": 0
+   },
+   "n_avaliadas": 0,
+   "taxa_execucao": null,
+   "pct_com_iniciativa_propria": null,
+   "coerencia": {
+    "coerente": 0,
+    "incoerente": 0,
+    "abstencao": 0
+   },
+   "pct_coerencia": null
+  },
+  {
+   "programa": "BE",
+   "nome": "Bloco de Esquerda",
+   "siglas": [
+    "BE"
+   ],
+   "governo": false,
+   "lugares": 1,
+   "url": null,
+   "n_promessas": 0,
+   "pct_mensuraveis": null,
+   "pct_com_custo": null,
+   "natureza": {
+    "capital": 0,
+    "corrente": 0,
+    "receita": 0,
+    "regulatoria": 0,
+    "indefinida": 0
+   },
+   "estados": {
+    "cumprida": 0,
+    "parcial": 0,
+    "em_curso": 0,
+    "nao_iniciada": 0,
+    "quebrada": 0,
+    "nao_avaliavel": 0,
+    "por_avaliar": 0
+   },
+   "n_avaliadas": 0,
+   "taxa_execucao": null,
+   "pct_com_iniciativa_propria": null,
+   "coerencia": {
+    "coerente": 0,
+    "incoerente": 0,
+    "abstencao": 0
+   },
+   "pct_coerencia": null
+  },
+  {
+   "programa": "JPP",
+   "nome": "Juntos Pelo Povo",
+   "siglas": [
+    "JPP"
+   ],
+   "governo": false,
+   "lugares": 1,
+   "url": null,
+   "n_promessas": 0,
+   "pct_mensuraveis": null,
+   "pct_com_custo": null,
+   "natureza": {
+    "capital": 0,
+    "corrente": 0,
+    "receita": 0,
+    "regulatoria": 0,
+    "indefinida": 0
+   },
+   "estados": {
+    "cumprida": 0,
+    "parcial": 0,
+    "em_curso": 0,
+    "nao_iniciada": 0,
+    "quebrada": 0,
+    "nao_avaliavel": 0,
+    "por_avaliar": 0
+   },
+   "n_avaliadas": 0,
+   "taxa_execucao": null,
+   "pct_com_iniciativa_propria": null,
+   "coerencia": {
+    "coerente": 0,
+    "incoerente": 0,
+    "abstencao": 0
+   },
+   "pct_coerencia": null
+  },
+  {
+   "programa": "PAN",
+   "nome": "Pessoas-Animais-Natureza",
+   "siglas": [
+    "PAN"
+   ],
+   "governo": false,
+   "lugares": 1,
+   "url": null,
+   "n_promessas": 0,
+   "pct_mensuraveis": null,
+   "pct_com_custo": null,
+   "natureza": {
+    "capital": 0,
+    "corrente": 0,
+    "receita": 0,
+    "regulatoria": 0,
+    "indefinida": 0
+   },
+   "estados": {
+    "cumprida": 0,
+    "parcial": 0,
+    "em_curso": 0,
+    "nao_iniciada": 0,
+    "quebrada": 0,
+    "nao_avaliavel": 0,
+    "por_avaliar": 0
+   },
+   "n_avaliadas": 0,
+   "taxa_execucao": null,
+   "pct_com_iniciativa_propria": null,
+   "coerencia": {
+    "coerente": 0,
+    "incoerente": 0,
+    "abstencao": 0
+   },
+   "pct_coerencia": null
+  }
+ ],
+ "promessas": [],
+ "iniciativas_ref": {}
+}

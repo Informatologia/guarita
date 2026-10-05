@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guarita — Programas eleitorais</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1a1d21;--mut:#68707a;--line:#e3e6ea;
+--acc:#1f6f54;--ok:#2e8b57;--bad:#c0392b;--warn:#b8860b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;font-size:14px}
+header{background:#10241c;color:#fff;padding:26px 22px}
+header h1{margin:0 0 4px;font-size:22px}header p{margin:0;color:#bcd3c9;font-size:13px}
+header a{color:#9fd6bd}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 22px 60px}
+.banner{background:#fbf7ef;border:1px solid #e9dcc2;border-radius:8px;padding:9px 12px;margin:16px 0;font-size:12.5px;color:#7a5b00}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:13px;color:var(--ink)}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section{display:none}section.on{display:block}
+h2{font-size:15px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.sub{color:var(--mut);font-size:12.5px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:8px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;background:#f0f2f4}
+td.na{color:#b0b6bd}
+.gov{display:inline-block;font-size:10px;background:#e3f1ea;color:var(--acc);border-radius:9px;padding:0 7px;margin-left:5px;font-weight:600}
+.stack{display:flex;height:10px;border-radius:3px;overflow:hidden;background:#eef0f2;min-width:90px;margin-top:4px}
+.stack i{display:block;height:100%}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.filters select{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:13px}
+.pl{background:var(--card);border:1px solid var(--line);border-left:4px solid #c9cfd5;border-radius:8px;padding:12px 14px;margin:8px 0}
+.pl.cumprida{border-left-color:var(--ok)}.pl.parcial,.pl.em_curso{border-left-color:var(--warn)}.pl.quebrada{border-left-color:var(--bad)}
+.pl .meta{color:var(--mut);font-size:12px;margin-top:4px}
+.pl ul{margin:6px 0 0;padding-left:18px;font-size:12.5px}
+.chip{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:4px}
+.c-coerente{color:var(--ok)}.c-incoerente{color:var(--bad)}.c-abstencao{color:var(--warn)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0}
+.leg span{display:inline-flex;align-items:center;gap:5px}.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+.empty{text-align:center;color:var(--mut);padding:28px 10px}
+.foot{color:var(--mut);font-size:11.5px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+code{background:#eef0f2;padding:0 4px;border-radius:3px;font-size:12px}
+.brandbar{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-weight:700;font-size:15px;letter-spacing:.06em;color:#fff;text-transform:uppercase}
+.brandbar svg{width:26px;height:26px}
+
+
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.nav a{color:#bcd3c9;text-decoration:none;font-size:13px;padding:4px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.15)}.nav a:hover{background:rgba(255,255,255,.10)}.nav a.on{background:#9fd6bd;color:#10241c;font-weight:600;border-color:#9fd6bd}
+</style><link rel="icon" type="image/svg+xml" href="favicon.svg"></head><body>
+<header>
+<div class="brandbar"><svg width="26" height="26" viewBox="0 0 64 64" style="flex:none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guarita"> <defs> <clipPath id="towerClip"> <path d="M20 22 H44 V54 H20 Z"/> </clipPath> </defs> <g stroke="#9fd6bd" stroke-width="2.4" stroke-linecap="round" opacity="0.9"> <line x1="32" y1="18" x2="32" y2="6"/> <line x1="24.5" y1="19.5" x2="16" y2="9"/> <line x1="39.5" y1="19.5" x2="48" y2="9"/> </g> <path d="M18 22 V16 H23 V19 H28.5 V16 H35.5 V19 H41 V16 H46 V22 Z" fill="#9fd6bd"/> <path d="M20 22 H44 V54 H20 Z" fill="#1f6f54"/> <path d="M32 28 a7 7 0 0 1 7 7 v9 h-14 v-9 a7 7 0 0 1 7 -7 Z" fill="#f6f7f9"/> <circle cx="32" cy="36" r="3.4" fill="#b8860b"/> <rect x="16" y="54" width="32" height="4" rx="1.2" fill="#9fd6bd"/> </svg><span>Guarita</span></div>
+<h1>Programas eleitorais — o que se prometeu e o que se fez</h1>
+<p>Guarita · Camada 1 · Promessas das Legislativas 2025 ligadas às iniciativas e votações da XVII Legislatura · Fonte das votações:
+<a href="https://www.parlamento.pt/Cidadania/paginas/dadosabertos.aspx" target="_blank">Dados Abertos da AR</a></p>
+
+<nav class="nav"><a href="index.html">Parlamento</a><a href="programas.html" class="on">Programas</a><a href="evolucao.html">Evolução</a><a href="orcamento.html">Orçamento</a><a href="contratos.html">Contratação</a><a href="emprego.html">Trabalho</a><a href="iefp.html">Desemprego</a></nav>
+</header>
+<div class="wrap">
+<div class="banner" id="banner"></div>
+<div class="tabs" id="tabs"></div>
+
+<section id="s-resumo" class="on">
+  <div class="sub">Quatro medidas por programa. <b>Qualidade</b>: quantas promessas são verificáveis e têm custo declarado.
+  <b>Execução</b>: estado das promessas (pesa sobretudo no programa de governo). <b>Iniciativa</b>: promessas para as quais o partido
+  apresentou pelo menos uma iniciativa. <b>Coerência</b>: votou de acordo com o que prometeu.</div>
+  <div class="card"><table id="tRes"></table></div>
+  <div class="leg"><span><i class="sw" style="background:var(--ok)"></i>Cumprida</span><span><i class="sw" style="background:#e0b84d"></i>Parcial / em curso</span>
+  <span><i class="sw" style="background:#c9cfd5"></i>Não iniciada</span><span><i class="sw" style="background:var(--bad)"></i>Quebrada</span></div>
+  <h2>Que despesa se promete: a que fica ou a que desaparece?</h2>
+  <div class="sub">Natureza de cada promessa: <b>capital</b> (cria capacidade futura), <b>corrente</b> (repete-se todos os anos),
+  <b>receita</b> (impostos e taxas), <b>regulatória</b> (sem custo direto). Ver a página Orçamento.</div>
+  <div class="card"><table id="tNat"></table></div>
+</section>
+
+<section id="s-promessas">
+  <div class="filters"><select id="fProg"></select><select id="fEst"></select><select id="fTema"></select></div>
+  <div id="lista"></div>
+</section>
+
+<section id="s-metodo">
+  <h2>Método</h2>
+  <div class="card" id="metodo"></div>
+</section>
+
+<div class="foot" id="foot"></div>
+</div>
+
+<script>
+const D=__DATA__;
+const ESTN={cumprida:'Cumprida',parcial:'Parcial',em_curso:'Em curso',nao_iniciada:'Não iniciada',quebrada:'Quebrada',nao_avaliavel:'Não avaliável','':'Por avaliar'};
+const VOTO={favor:'a favor',contra:'contra',abstencao:'abstenção'},COER={coerente:'coerente',incoerente:'incoerente',abstencao:'abstenção'};
+const pc=v=>v==null?'<td class="na">—</td>':`<td>${Math.round(v)}%</td>`;
+const TABS=[['s-resumo','Por partido'],['s-promessas','Promessas'],['s-metodo','Método']];
+document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<button data-s="${t[0]}" class="${i?'':'on'}">${t[1]}</button>`).join('');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+ document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');document.getElementById(b.dataset.s).classList.add('on');});
+
+const N=D.promessas.length;
+const revistas=D.promessas.filter(p=>p.revisto_por).length;
+document.getElementById('banner').innerHTML=N
+ ?`${N} promessas registadas, ${revistas} com revisão humana. Legislatura ${D.legislatura} (eleições de ${D.eleicao}). As métricas só contam ligações confirmadas.`
+ :`<b>Registo de promessas por preencher.</b> O método e o motor de cálculo estão prontos; falta extrair as promessas dos programas eleitorais de 2025 para
+   <code>data/manual/promessas_l17.csv</code> (ver separador Método e docs/programas.md).`;
+
+// resumo
+document.getElementById('tRes').innerHTML='<tr><th>Programa</th><th>Deputados</th><th>Promessas</th><th>Mensuráveis</th><th>Com custo</th><th>Execução</th><th>Estado</th><th>Iniciativa própria</th><th>Coerência de voto</th></tr>'+
+ D.resumo.map(r=>{
+  const e=r.estados,t=r.n_promessas||1;
+  const st=r.n_promessas?`<div class="stack"><i style="width:${100*e.cumprida/t}%;background:var(--ok)"></i><i style="width:${100*(e.parcial+e.em_curso)/t}%;background:#e0b84d"></i><i style="width:${100*e.nao_iniciada/t}%;background:#c9cfd5"></i><i style="width:${100*e.quebrada/t}%;background:var(--bad)"></i></div>`:'';
+  const c=r.coerencia,nc=c.coerente+c.incoerente;
+  return `<tr><td><b>${r.programa}</b>${r.governo?'<span class="gov">governo</span>':''}<div class="sub" style="margin:0">${r.nome}</div></td>
+  <td>${r.lugares}</td><td>${r.n_promessas||'<span class="na">0</span>'}</td>${pc(r.pct_mensuraveis)}${pc(r.pct_com_custo)}
+  ${r.taxa_execucao==null?'<td class="na">—</td>':`<td><b>${Math.round(r.taxa_execucao)}%</b><div class="sub" style="margin:0">${r.n_avaliadas} avaliadas</div></td>`}
+  <td style="text-align:left">${st}</td>${pc(r.pct_com_iniciativa_propria)}
+  ${r.pct_coerencia==null?'<td class="na">—</td>':`<td>${Math.round(r.pct_coerencia)}%<div class="sub" style="margin:0">${nc} votos${c.abstencao?' · '+c.abstencao+' abst.':''}</div></td>`}</tr>`;}).join('');
+
+document.getElementById('tNat').innerHTML='<tr><th>Programa</th><th>Capital</th><th>Corrente</th><th>Receita</th><th>Regulatória</th><th>Indefinida</th></tr>'+
+ D.resumo.map(r=>`<tr><td>${r.programa}</td>${['capital','corrente','receita','regulatoria','indefinida'].map(k=>r.n_promessas?`<td>${r.natureza[k]}</td>`:'<td class="na">—</td>').join('')}</tr>`).join('');
+
+// lista de promessas
+const opt=(id,label,vals)=>document.getElementById(id).innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option value="${v[0]}">${v[1]}</option>`).join('');
+opt('fProg','Todos os programas',D.resumo.map(r=>[r.programa,r.programa]));
+opt('fEst','Todos os estados',Object.entries(ESTN).filter(e=>e[0]).concat([['por_avaliar','Por avaliar']]));
+opt('fTema','Todos os temas',[...new Set(D.promessas.map(p=>p.tema).filter(Boolean))].sort().map(t=>[t,t]));
+function render(){
+ const v=id=>document.getElementById(id).value, fp=v('fProg'),fe=v('fEst'),ft=v('fTema');
+ const avaliar=p=>!p.estado||!(p.estado in ESTN);
+ const L=D.promessas.filter(p=>(!fp||p.programa===fp)&&(!fe||(fe==='por_avaliar'?avaliar(p):p.estado===fe))&&(!ft||p.tema===ft));
+ document.getElementById('lista').innerHTML=!N?'<div class="card empty">Ainda não há promessas registadas.</div>':
+  !L.length?'<div class="card empty">Nenhuma promessa com estes filtros.</div>':
+  L.map(p=>`<div class="pl ${p.estado}"><span class="chip">${p.programa}</span><span class="chip">${ESTN[p.estado]||'Por avaliar'}</span>${p.tema?`<span class="chip">${p.tema}</span>`:''}${p.natureza?`<span class="chip">${p.natureza}</span>`:''}
+   <div style="margin-top:6px">${p.texto}</div>
+   <div class="meta">${[p.indicador&&('Indicador: '+p.indicador),p.meta&&('Meta: '+p.meta),p.prazo&&('Prazo: '+p.prazo),p.custo_meur!=null&&('Custo declarado: '+p.custo_meur.toLocaleString('pt-PT')+' M€'),p.fonte_pagina&&('Programa, p. '+p.fonte_pagina)].filter(Boolean).join(' · ')}</div>
+   ${p.evidencia?`<div class="meta">Evidência: ${p.evidencia}</div>`:''}
+   ${p.ligacoes.length?'<ul>'+p.ligacoes.map(l=>l.erro?`<li>${l.id}: ${l.erro}</li>`:
+     `<li>${l.direcao==='avanca'?'Avança':'Contraria'}: <a href="${l.link}" target="_blank">${l.tipo} ${l.nr}</a> — ${l.titulo}${l.autoria_propria?' <b>(iniciativa própria)</b>':''}
+      ${l.votacao?`<br><span class="meta">${l.votacao.fase}, ${l.votacao.data}: ${l.votacao.resultado} · `+Object.entries(l.votos).map(([s,v])=>`${s} ${VOTO[v]||'—'} <span class="c-${l.coerencia[s]}">(${COER[l.coerencia[s]]||'sem registo'})</span>`).join(' · ')+'</span>':''}</li>`).join('')+'</ul>':''}
+   ${p.sugestoes.length?'<div class="meta">Sugestões para revisão: '+p.sugestoes.map(i=>{const r=D.iniciativas_ref[i];return `<a href="${r.link}" target="_blank">${r.tipo} ${r.nr}</a>`}).join(', ')+'</div>':''}
+   <div class="meta">${p.revisto_por?'Revisto por '+p.revisto_por+(p.data_revisao?' em '+p.data_revisao:''):'Sem revisão humana'}</div></div>`).join('');
+}
+['fProg','fEst','fTema'].forEach(id=>document.getElementById(id).onchange=render);render();
+
+document.getElementById('metodo').innerHTML=`
+<p><b>O que é uma promessa.</b> Um compromisso de fazer algo ou de atingir um resultado, escrito de forma a que seja possível verificar objetivamente
+se foi cumprido (definição do <i>Comparative Party Pledges Group</i>). Declarações de valores ("defender o SNS") não são promessas; "contratar 1.000 médicos
+de família até 2027" é.</p>
+<p><b>Estados.</b> Cumprida · Parcial · Em curso · Não iniciada · Quebrada (o partido fez o contrário) · Não avaliável. Cada estado exige evidência ligada
+(diploma publicado, votação, dado oficial) e revisão humana.</p>
+<p><b>Medidas por programa.</b></p>
+<ul>
+<li><b>Mensuráveis</b> e <b>com custo</b>: % das promessas com indicador e meta, e com custo estimado. Mede a qualidade do próprio programa.</li>
+<li><b>Execução</b> = (cumpridas + ½ parciais) ÷ promessas avaliadas. É a métrica central para o programa de governo; na oposição, a maioria das promessas depende de outros.</li>
+<li><b>Iniciativa própria</b>: % das promessas para as quais o partido (ou o Governo, no caso do programa de governo) apresentou pelo menos uma iniciativa que a avança.</li>
+<li><b>Coerência de voto</b>: nas iniciativas ligadas a uma promessa, % de votos coerentes (a favor do que a avança, contra o que a contraria), na votação mais decisiva
+(final global &gt; global &gt; generalidade). Abstenções contam à parte.</li>
+</ul>
+<p><b>Ligações.</b> As correspondências por palavras-chave são apenas <i>sugestões</i>; só as ligações confirmadas no registo (<code>iniciativas_avanca</code> /
+<code>iniciativas_contraria</code>) entram nas métricas.</p>
+<p><b>Neutralidade.</b> O mesmo método para todos os programas; extração com IA sempre revista por humanos; o registo é público e cada estado cita a sua evidência.
+A Guarita mede a distância entre o que se prometeu e o que se fez, não avalia se a promessa era boa.</p>`;
+document.getElementById('foot').innerHTML='Gerado em __BUILD_DATE__ · Votações: Assembleia da República, Dados Abertos (reutilização livre com menção da fonte). '+
+ 'Promessas: programas eleitorais das Legislativas de '+D.eleicao.slice(0,4)+'. Ver docs/programas.md.';
+</script></body></html>
