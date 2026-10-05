@@ -120,10 +120,10 @@ Recolha feita a 2026-10-05 nos sites oficiais. Os PDFs e o texto extraído ficam
 | IL | "Acelerar Portugal" — iniciativaliberal.pt | 139 | ✅ |
 | L | Programa integral Legislativas 2025 — partidolivre.pt | 200 | ✅ |
 | CDU | Compromisso Eleitoral do PCP — cdu.pt | 106 | ✅ |
-| BE | Manifesto Eleitoral "Mudar de vida" — bloco.org | 16 | ✅ (documento curto: é o que o Bloco publicou) |
+| BE | Manifesto Eleitoral "Mudar de vida" — bloco.org | 16 | ✅ + Programa 2024 (programa2024.bloco.org, 275 pp.), declarado mandato para a legislatura |
 | PAN | "Alternativa útil para o futuro" — pan.com.pt | 258 | ✅ |
-| CH | — | — | ⛔ partidochega.pt bloqueia acesso automático (desafio Cloudflare) |
-| JPP | — | — | ⛔ juntospelopovo.pt bloqueia acesso automático (Robot Challenge do alojamento) |
+| CH | Programa Eleitoral 2025 — partidochega.pt (cópia obtida manualmente) | 310 | ✅ |
+| JPP | — | — | ➖ sem programa para as Legislativas 2025; documentos do site são para as Regionais da Madeira |
 
 Para o CH e o JPP: descarregar o PDF à mão do site oficial para `data/raw/programas/CH.pdf` / `JPP.pdf` e correr `python3 etl/programas/fetch_programas.py CH JPP` (extrai o texto e regista o hash); depois preencher `url` com o endereço de origem.
 
@@ -136,9 +136,10 @@ Para o CH e o JPP: descarregar o PDF à mão do site oficial para `data/raw/prog
 | IL | 487 | 5% | Texto extraído pela ordem de leitura (paginação a duas colunas); 4 citações incompletas (pp. 16, 25, 27, 31) |
 | L | 1185 | 5% | |
 | CDU | 485 | 13% | O Compromisso de 2025 integra e reafirma o programa de 2024 |
-| BE | 28 | 21% | O manifesto de 2025 remete para o programa de 2024 (programa2024.bloco.org) como "mandato para a próxima legislatura" — ainda não recolhido |
+| BE | 703 | — | Manifesto 2025 (28) + programa 2024 (675, ids `BE-2024-NNN`), que o manifesto declara "mandato para a próxima legislatura" |
 | PAN | 1030 | 7% | |
-| CH, JPP | — | — | Por recolher (bloqueio de acesso automático) |
+| CH | 747 | — | Site bloqueia acesso automático: cópia do PDF oficial obtida manualmente (via Google Drive), identificada por SHA-256; texto pela ordem de leitura; ~12 citações parciais por colunas intercaladas |
+| JPP | — | — | Sem programa para as Legislativas 2025 encontrado; os documentos no site são para a Assembleia Legislativa da Madeira |
 
 Extração assistida por IA, uma promessa por citação literal validada contra o texto do PDF, na página indicada. **Ainda sem revisão humana**: o estado de execução, as ligações às iniciativas da AR e a coerência de voto estão por avaliar. As contagens dependem do estilo de cada programa (listas de medidas vs. texto corrido) e não devem ser lidas como "mais promessas = melhor programa".
 
