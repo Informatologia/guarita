@@ -33,6 +33,7 @@ th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;background:#f0f2f4}
 tr:hover td{background:#f7f9f8}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0}
 .leg span{display:inline-flex;align-items:center;gap:5px}.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
 .foot{color:var(--mut);font-size:11.5px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
@@ -178,6 +179,8 @@ document.getElementById('catSexo').innerHTML=
  D.sexo.map(x=>`<tr><td>Sexo ${x.cat==='F'?'feminino':'masculino'}</td><td>${num(x.n)}</td><td>${x.pct}%</td></tr>`).join('')+'</table>';
 
 // território
+function tbl(id,cols,rows,fn){document.getElementById(id).innerHTML=
+ '<tr>'+cols.map(c=>`<th class="${c[1]||''}">${c[0]}</th>`).join('')+'</tr>'+rows.map(fn).join('');}
 document.getElementById('tReg').innerHTML='<tr><th>Região</th><th>Inscritos</th><th>% do total</th><th>% longa duração</th></tr>'+
  D.regiao.map(x=>`<tr><td>${x.cat}</td><td>${num(x.n)}</td><td>${x.pct}%</td><td>${x.pct_longa}%</td></tr>`).join('');
 tbl('tDist',[['Distrito'],['Inscritos','n'],['% total','n'],['% longa','n'],['% superior','n'],['% ≤3.º ciclo','n'],['% 55+','n']],D.distrito,
@@ -185,7 +188,7 @@ tbl('tDist',[['Distrito'],['Inscritos','n'],['% total','n'],['% longa','n'],['% 
  <td class="n">${r.pct_longa}%</td><td class="n">${r.pct_superior}%</td><td class="n">${r.pct_baixa}%</td><td class="n">${r.pct_55}%</td></tr>`);
 
 document.getElementById('foot').innerHTML=
- 'Gerado em 2026-06-23 · Fonte: IEFP, "Desempregados registados por concelho" via dados.gov.pt (domínio público). '+
+ 'Gerado em 2026-10-05 · Fonte: IEFP, "Desempregados registados por concelho" via dados.gov.pt (domínio público). '+
  'Desemprego registado = pedidos de emprego no fim do mês, categorias 1.º emprego + novo emprego (continente). '+
  'Reconciliação por escolaridade = '+num(D.total)+'. Não confundir com desemprego do Inquérito ao Emprego (OIT) — ver docs/iefp.md.';
 </script></body></html>
