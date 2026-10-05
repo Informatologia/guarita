@@ -1,0 +1,13 @@
+{
+  "_nota": "A página do Orçamento só mostra números de fontes oficiais descarregados pelo pipeline (etl/orcamento/fetch_eurostat_gov.py). Textos de opinião servem de leitura de enquadramento e nunca de fonte de dados. Documentos oficiais ainda não carregados ficam listados em 'pendentes' e a página assinala-os como tal.",
+  "leituras": [
+    {"titulo": "A despesa que não vota", "autor": "Pedro Santa Clara", "meio": "ECO", "data": "2026-10",
+     "url": "https://eco.sapo.pt/especiais/a-despesa-que-nao-vota/",
+     "uso": "Enquadramento das perguntas (investimento vs. depreciação, despesa corrente vs. economia, balanço do Estado). Os números e as regras propostas no artigo não são usados."}
+  ],
+  "pendentes": [
+    {"documento": "Quadro de Políticas Invariantes e Relatório do OE2027", "entidade": "Ministério das Finanças", "uso": "despesa já comprometida em 2027 antes de medidas novas"},
+    {"documento": "Relatórios de execução orçamental e de acompanhamento do investimento público", "entidade": "Conselho das Finanças Públicas / DGO", "uso": "investimento orçamentado vs. executado"},
+    {"documento": "Parecer sobre a Conta Geral do Estado 2024", "entidade": "Tribunal de Contas", "uso": "reservas ao reporte de ativos e responsabilidades; despesa fiscal"}
+  ]
+}

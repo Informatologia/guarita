@@ -3,7 +3,7 @@
 """Recolhe do Eurostat as séries das administrações públicas (S13) de Portugal
 necessárias às "três perguntas" da página de orçamento.
 
-  1. O investimento repõe o capital?   P51G (FBCF) vs P51C (consumo de capital fixo)
+  1. O investimento repõe o capital?   P51G (FBCF) vs P51C (consumo de capital fixo), gov_10a_main
   2. O Estado cresce menos que o país? despesa corrente primária vs PIB nominal
   3. Quanto vale e quanto deve?        dívida bruta (Maastricht) e ativos/passivos financeiros
 
@@ -58,8 +58,9 @@ PT = dict(geo="PT")
 tenta("pib_meur", [("nama_10_gdp", dict(**PT, unit="CP_MEUR", na_item="B1GQ"))])
 # FBCF e consumo de capital fixo das administrações públicas
 for item, nome in [("P51G", "fbcf_meur"), ("P51C", "ccf_meur")]:
-    tenta(nome, [("nasa_10_nf_tr", dict(**PT, unit="CP_MEUR", sector="S13", direct=d, na_item=item))
-                 for d in ("PAID", "RECV")])
+    tenta(nome, [("gov_10a_main", dict(**PT, unit="MIO_EUR", sector="S13", na_item=item))]
+          + [("nasa_10_nf_tr", dict(**PT, unit="CP_MEUR", sector="S13", direct=d, na_item=item))
+             for d in ("PAID", "RECV")])
 # Componentes da despesa (gov_10a_main, M€)
 for item, nome in [("TE", "despesa_total_meur"), ("P5", "formacao_capital_meur"),
                    ("NP", "ativos_nao_produzidos_meur"), ("D9PAY", "transf_capital_meur"),
@@ -70,6 +71,9 @@ tenta("divida_pct_pib", [("gov_10dd_edpt1", dict(**PT, unit="PC_GDP", sector="S1
 # Balanço financeiro consolidado das AP, % PIB
 for fp, nome in [("ASS", "ativos_financeiros_pct_pib"), ("LIAB", "passivos_financeiros_pct_pib")]:
     tenta(nome, [("nasa_10_f_bs", dict(**PT, unit="PC_GDP", sector="S13", co_nco="CO", finpos=fp, na_item="F"))])
+
+# Stock líquido de ativos fixos das AP (preços correntes, M€); terrenos não publicados para PT
+tenta("ativos_fixos_meur", [("nama_10_nfa_bs", dict(**PT, unit="CP_MEUR", sector="S13", asset10="N11N"))])
 
 # Derivados
 anos = sorted(R.get("pib_meur", {}))
@@ -82,6 +86,7 @@ def pct(nome):
 
 
 R["fbcf_pct_pib"] = pct("fbcf_meur")
+R["ativos_fixos_pct_pib"] = pct("ativos_fixos_meur")
 R["ccf_pct_pib"] = pct("ccf_meur")
 R["inv_liquido_pct_pib"] = {a: round(R["fbcf_pct_pib"][a] - R["ccf_pct_pib"][a], 2)
                             for a in R["fbcf_pct_pib"] if a in R["ccf_pct_pib"]}

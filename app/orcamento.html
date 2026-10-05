@@ -21,8 +21,8 @@ h2{font-size:15px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-
 .q{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}
 .q .ans{border-radius:10px;padding:14px 10px;text-align:center;color:#fff;font-weight:700;font-size:19px;line-height:1.2}
 .q .ans small{display:block;font-weight:400;font-size:11px;opacity:.9;margin-top:4px}
-.st-cumpre{background:var(--ok)}.st-a_justa{background:var(--warn)}.st-nao_cumpre{background:var(--bad)}
-.st-nao_sabemos{background:var(--unk)}.st-por_apurar{background:#8a939d}
+.st-cumpre,.st-nao_cumpre{background:#2f4f45}
+.st-parcial{background:var(--unk)}
 .q h3{margin:0 0 6px;font-size:16px}
 .q .num{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
 .q .numl{color:var(--mut);font-size:12px;margin-bottom:8px}
@@ -59,7 +59,7 @@ svg{width:100%;height:auto;display:block}
 <header>
 <div class="brandbar"><svg width="26" height="26" viewBox="0 0 64 64" style="flex:none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guarita"> <defs> <clipPath id="towerClip"> <path d="M20 22 H44 V54 H20 Z"/> </clipPath> </defs> <g stroke="#9fd6bd" stroke-width="2.4" stroke-linecap="round" opacity="0.9"> <line x1="32" y1="18" x2="32" y2="6"/> <line x1="24.5" y1="19.5" x2="16" y2="9"/> <line x1="39.5" y1="19.5" x2="48" y2="9"/> </g> <path d="M18 22 V16 H23 V19 H28.5 V16 H35.5 V19 H41 V16 H46 V22 Z" fill="#9fd6bd"/> <path d="M20 22 H44 V54 H20 Z" fill="#1f6f54"/> <path d="M32 28 a7 7 0 0 1 7 7 v9 h-14 v-9 a7 7 0 0 1 7 -7 Z" fill="#f6f7f9"/> <circle cx="32" cy="36" r="3.4" fill="#b8860b"/> <rect x="16" y="54" width="32" height="4" rx="1.2" fill="#9fd6bd"/> </svg><span>Guarita</span></div>
 <h1>Três perguntas ao Orçamento</h1>
-<p>Guarita · Finanças públicas · O que fica e o que desaparece · Fontes: Eurostat, INE, Ministério das Finanças, CFP, Tribunal de Contas</p>
+<p>Guarita · Finanças públicas · O que fica e o que desaparece · Dados oficiais: Eurostat (contas das administrações públicas, compiladas pelo INE e Banco de Portugal)</p>
 
 <nav class="nav"><a href="index.html">Parlamento</a><a href="programas.html">Programas</a><a href="evolucao.html">Evolução</a><a href="orcamento.html" class="on">Orçamento</a><a href="contratos.html">Contratação</a><a href="emprego.html">Trabalho</a><a href="iefp.html">Desemprego</a></nav>
 </header>
@@ -68,39 +68,33 @@ svg{width:100%;height:auto;display:block}
 <div class="tabs" id="tabs"></div>
 
 <section id="s-perguntas" class="on">
-  <div class="sub">Três perguntas que qualquer pessoa pode fazer ao ministro das Finanças com uma calculadora. Se as respostas forem
-  "à justa", "mais" e "não sabemos", o Orçamento está a empobrecer o país, por muito certas que as contas pareçam.</div>
+  <div class="sub">Três perguntas simples sobre as contas públicas, respondidas só com estatísticas oficiais e com as definições das contas nacionais (SEC 2010).</div>
   <div id="qs"></div>
 </section>
 
-<section id="s-oe">
-  <h2>OE 2027: o que já está decidido antes de qualquer medida nova</h2>
-  <div class="sub">Quadro de Políticas Invariantes: efeito no saldo de 2027 das medidas já aprovadas. A última linha não consta do quadro oficial:
-  é a despesa que cresce sozinha e que ninguém defende, porque não vota.</div>
-  <div class="card" id="qpi"></div>
-  <h2>Escala</h2>
-  <div class="card" id="escala"></div>
-</section>
-
 <section id="s-capital">
-  <h2>Investimento público vs. depreciação do capital</h2>
-  <div class="sub" id="capSub"></div>
-  <div class="leg"><span><i class="sw" style="background:var(--acc)"></i>Investimento (FBCF das AP)</span><span><i class="sw" style="background:var(--bad)"></i>Depreciação (consumo de capital fixo)</span></div>
+  <h2>Investimento público vs. depreciação do capital público</h2>
+  <div class="sub">Formação bruta de capital fixo (P51G) e consumo de capital fixo (P51C) das administrações públicas, % do PIB. Quando a linha verde está abaixo da vermelha, o investimento não chega para repor o desgaste do capital existente.</div>
+  <div class="leg"><span><i class="sw" style="background:var(--acc)"></i>Investimento (FBCF)</span><span><i class="sw" style="background:var(--bad)"></i>Depreciação (consumo de capital fixo)</span></div>
   <div class="card"><svg id="svgCap" viewBox="0 0 720 280"></svg></div>
-  <h2>Onde se cortou (2010 → 2024, % do PIB)</h2>
-  <div class="card"><table id="tComp" class="lastl"></table></div>
+  <div class="card"><table id="tCap" class="lastl"></table></div>
 </section>
 
-<section id="s-exec">
-  <h2>Orçamentado não é executado</h2>
-  <div class="sub">Orçamenta-se em outubro, cativa-se em fevereiro, não se executa até dezembro, e as contas fecham certas.</div>
-  <div class="card"><table id="tExec" class="lastl"></table></div>
-  <h2>Dependência externa e despesa invisível</h2>
-  <div class="card"><table id="tOutros"></table></div>
+<section id="s-corrente">
+  <h2>Despesa corrente primária vs. PIB nominal</h2>
+  <div class="sub">Crescimento anual (%), preços correntes. Despesa corrente primária = despesa total − formação de capital − aquisições líquidas de ativos não produzidos − transferências de capital − juros.</div>
+  <div class="leg"><span><i class="sw" style="background:var(--bad)"></i>Despesa corrente primária</span><span><i class="sw" style="background:var(--acc)"></i>PIB nominal</span></div>
+  <div class="card"><svg id="svgCor" viewBox="0 0 720 280"></svg></div>
+</section>
+
+<section id="s-balanco">
+  <h2>O que o Estado tem e o que deve (% do PIB)</h2>
+  <div class="sub">Administrações públicas, valores consolidados. Os terrenos e outros ativos não produzidos não são publicados, por isso não há um balanço completo.</div>
+  <div class="card"><table id="tBal"></table></div>
 </section>
 
 <section id="s-metodo">
-  <h2>Método, fontes e estado de verificação</h2>
+  <h2>Método e fontes</h2>
   <div class="card" id="metodo"></div>
 </section>
 
@@ -108,116 +102,64 @@ svg{width:100%;height:auto;display:block}
 </div>
 
 <script>
-const D={"build": "2026-10-05", "eurostat": false, "falhas": [], "perguntas": [{"id": "capital", "pergunta": "O investimento de 2027 chega para repor o que se deprecia?", "estado": "a_justa", "resposta": "À justa", "numero": "2,8% vs 2,8%", "numero_legenda": "do PIB: investimento previsto vs. necessário para manter o capital", "frase": "Em 2027 o investimento público cai de 4,3% para 2,8% do PIB com o fim do PRR — exatamente o mínimo para não voltar a perder capital. Entre 2013 e 2024 o capital público real caiu 13,3%.", "fonte": "Previsão do Governo para 2027; depreciação: Faria e Castro (2026)", "verificado": false}, {"id": "corrente", "pergunta": "A despesa corrente cresce mais ou menos do que a economia?", "estado": "por_apurar", "resposta": "Por apurar", "numero": "+6,6%", "numero_legenda": "crescimento da despesa corrente primária em 2025", "frase": "Em 2025 a despesa corrente primária cresceu 6,6%; mais de 80% do crescimento: prestações sociais e salários. Falta a série oficial do PIB nominal para a comparação (correr etl/orcamento/fetch_eurostat_gov.py).", "fonte": "Conselho das Finanças Públicas", "verificado": false}, {"id": "balanco", "pergunta": "Quanto vale o Estado e quanto deve?", "estado": "nao_sabemos", "resposta": "Não sabemos", "numero": "—", "numero_legenda": "não existe balanço do Estado com ativos valorizados e depreciados", "frase": "A lei exige-o desde 2015; a aplicação plena foi adiada para o OE2027. A última estimativa (FMI, 2014) deu um património líquido de -140% do PIB.", "conhecido": ["Dívida bruta 92,9% do PIB (2026-06, Banco de Portugal)", "Ativos físicos (estradas, escolas, hospitais): não publicados"], "fonte": "Lei de Enquadramento Orçamental (Lei n.º 151/2015) — Entidade Contabilística Estado e demonstrações financeiras consolidadas · Parecer sobre a Conta Geral do Estado de 2024: reservas por omissões no reporte da dívida, ativos financeiros, património imobiliário e responsabilidades contingentes", "verificado": false}], "serie_capital": {"origem": "referencias", "anos": [], "pontos_inv": [{"ano": 2010, "valor": 5.3}, {"ano": 2016, "valor": 1.55}, {"ano": 2026, "valor": 4.3, "previsao": true}, {"ano": 2027, "valor": 2.8, "previsao": true}], "pontos_dep": [{"ano": 2016, "valor": 3.5, "nota": "\"perto de 3,5%\""}, {"ano": 2027, "valor": 2.8}]}, "ref": {"_nota": "Valores de referência curados à mão. Cada valor indica a fonte primária citada e o meio por onde chegou (via). 'verificado': false significa que o número ainda não foi confirmado na fonte primária pela equipa — a página mostra-o com essa marca. Quando etl/orcamento/fetch_eurostat_gov.py corre com sucesso, as séries do Eurostat substituem as referências equivalentes.", "artigo": {"titulo": "A despesa que não vota", "autor": "Pedro Santa Clara", "meio": "ECO", "url": "https://eco.sapo.pt/especiais/a-despesa-que-nao-vota/", "data": "2026-10"}, "qpi_2027": {"descricao": "Quadro de Políticas Invariantes do OE2027: efeito no saldo de 2027 das medidas já aprovadas, antes de qualquer medida nova.", "fonte": "Ministério das Finanças — Quadro de Políticas Invariantes entregue à Assembleia da República (out/2026)", "via": "artigo", "verificado": false, "total_meur": 4783, "linhas": [{"rubrica": "Pensões (total)", "meur": 1993, "natureza": "corrente", "nota": "dos quais 824 M€ de atualização regular"}, {"rubrica": "Salários da função pública", "meur": 1000, "natureza": "corrente", "nota": "\"mais de mil milhões\" — valor mínimo"}, {"rubrica": "Juros da dívida", "meur": 776, "natureza": "juros", "nota": ""}], "linha_em_falta": {"rubrica": "Depreciação do capital público", "pct_pib": 2.8, "nota": "Investimento anual necessário para manter o stock de capital público de 2013. Não consta do QPI.", "fonte": "Faria e Castro (2026), Federal Reserve Bank of St. Louis", "via": "artigo", "verificado": false}}, "equivalencias": {"meur_por_ponto_pib": 3000, "fonte": "aproximação citada no artigo (1 ponto do PIB ≈ 3 mil M€)", "via": "artigo", "verificado": false}, "investimento_pct_pib": {"descricao": "Investimento público (formação bruta de capital fixo das administrações públicas), % do PIB", "fonte": "INE / Eurostat; 2026–2027: previsão do Governo", "via": "artigo", "verificado": false, "pontos": [{"ano": 2010, "valor": 5.3}, {"ano": 2016, "valor": 1.55}, {"ano": 2026, "valor": 4.3, "previsao": true}, {"ano": 2027, "valor": 2.8, "previsao": true}]}, "manutencao_pct_pib": {"descricao": "Investimento necessário para repor a depreciação do capital público, % do PIB", "fonte": "Faria e Castro (2026)", "via": "artigo", "verificado": false, "pontos": [{"ano": 2016, "valor": 3.5, "nota": "\"perto de 3,5%\""}, {"ano": 2027, "valor": 2.8}]}, "capital_publico": {"fonte": "Faria e Castro (2026)", "via": "artigo", "verificado": false, "variacao_real_2013_2024_pct": -13.3, "pct_pib_inicio": 77, "pct_pib_fim": 54, "perda_pib_2026_pct": -1.4, "nota": "Stock real máximo em 2013; caiu todos os anos até 2024. Perda de PIB com elasticidade central de 0,10."}, "despesa_corrente_primaria": {"fonte": "Conselho das Finanças Públicas", "via": "artigo", "verificado": false, "pontos": [{"ano": 2025, "crescimento_pct": 6.6, "nota": "mais de 80% do crescimento: prestações sociais e salários"}]}, "composicao_2010_2024": {"fonte": "INE / Eurostat", "via": "artigo", "verificado": false, "linhas": [{"rubrica": "Investimento público", "pct_pib_2010": 5.3, "pct_pib_2024": null, "nota": "caiu para metade"}, {"rubrica": "Consumo público", "pct_pib_2010": 20.6, "pct_pib_2024": 16.8}, {"rubrica": "Prestações sociais em dinheiro", "pct_pib_2010": 16.6, "pct_pib_2024": 16.0}]}, "execucao_investimento": {"descricao": "Investimento orçamentado vs. executado", "via": "artigo", "verificado": false, "linhas": [{"periodo": "2019–2023", "desvio_meur": -719, "nota": "média anual, investimentos estruturantes da administração central", "fonte": "Conselho das Finanças Públicas"}, {"periodo": "2024", "desvio_meur": -2000, "nota": "", "fonte": "Conselho das Finanças Públicas"}, {"periodo": "2025", "execucao_pct": 50, "nota": "despesa nas medidas de investimento avaliadas ficou em metade do previsto", "fonte": "Conselho das Finanças Públicas"}]}, "balanco_estado": {"estado": "nao_publicado", "lei": "Lei de Enquadramento Orçamental (Lei n.º 151/2015) — Entidade Contabilística Estado e demonstrações financeiras consolidadas", "ano_lei": 2015, "aplicacao_plena_prevista": "OE2027", "reservas_tc": "Parecer sobre a Conta Geral do Estado de 2024: reservas por omissões no reporte da dívida, ativos financeiros, património imobiliário e responsabilidades contingentes", "ultima_estimativa": {"entidade": "FMI", "ano": 2014, "patrimonio_liquido_pct_pib": -140, "nota": "incluindo responsabilidades com pensões da função pública"}, "via": "artigo", "verificado": false}, "divida": {"fonte": "Banco de Portugal", "via": "artigo", "verificado": false, "pct_pib": 92.9, "data": "2026-06", "juros_meur": [{"ano": 2025, "valor": 6000}, {"ano": 2027, "valor": 7000, "previsao": true, "nota": "\"mais de 7 mil milhões\""}]}, "pensoes_projecao": {"fonte": "projeções de envelhecimento (citadas no artigo)", "via": "artigo", "verificado": false, "pontos": [{"ano": 2025, "pct_pib": 12.8}, {"ano": 2045, "pct_pib": 15.1}]}, "despesa_fiscal": {"fonte": "Tribunal de Contas — parecer sobre a Conta Geral do Estado de 2024", "via": "artigo", "verificado": false, "beneficios_identificados": 313, "sem_quantificacao": 104, "valor_anual_meur_min": 21000, "pct_iva_taxas_reduzidas": 60}, "fundos_ue": {"via": "artigo", "verificado": false, "pct_investimento_financiado_coesao_2014_2020": 90, "media_ue_pct": 14, "fonte_coesao": "Tribunal de Contas Europeu", "prr_total_meur": 21900, "prr_fundo_perdido_meur": 16300, "prr_pago_beneficiarios_meur_ago2026": 14400, "fonte_prr": "Governo / PS (declarações públicas, ago-set 2026)"}}}, R=D.ref;
+const D={"build": "2026-10-05", "perguntas": [{"id": "capital", "pergunta": "O investimento público cobre a depreciação do capital público?", "estado": "cumpre", "resposta": "Sim", "ano": 2025, "numero": "2,97% vs 2,36%", "numero_legenda": "do PIB em 2025: investimento (FBCF) vs. depreciação (consumo de capital fixo)", "frase": "Investimento líquido de 0,61 p.p. do PIB em 2025. Entre 2010 e 2025, o investimento ficou abaixo da depreciação em 11 anos (2012–2022): nesses anos o capital público líquido diminuiu.", "fonte": "Eurostat gov_10a_main, nama_10_gdp (S13: P51G, P51C; B1GQ)"}, {"id": "corrente", "pergunta": "A despesa corrente primária cresce mais ou menos do que a economia?", "estado": "cumpre", "resposta": "Menos", "ano": 2025, "numero": "+5,9% vs +6,0%", "numero_legenda": "crescimento nominal em 2025: despesa corrente primária vs. PIB", "frase": "Nos 10 anos de 2016 a 2025, a despesa corrente primária cresceu mais do que o PIB nominal em 2. No ano anterior (2024): 9,8% vs 7,7%.", "fonte": "Eurostat gov_10a_main, nama_10_gdp (S13: TE, P5, NP, D9, D41; B1GQ)"}, {"id": "balanco", "pergunta": "Quanto vale o Estado e quanto deve?", "estado": "parcial", "resposta": "Em parte", "ano": 2025, "numero": "-28,0% do PIB", "numero_legenda": "património líquido parcial em 2023: ativos fixos + ativos financeiros − passivos financeiros", "frase": "Não há um balanço completo publicado: os terrenos e outros ativos não produzidos das administrações públicas não constam das estatísticas. Com o que é publicado, o património líquido parcial era -28,0% do PIB em 2023. Exclui terrenos e não inclui responsabilidades futuras com pensões.", "conhecido": ["Dívida bruta (Maastricht): 89,7% do PIB (2025)", "Ativos financeiros: 40,1% do PIB; passivos financeiros: 93,4% do PIB (2025)", "Ativos fixos líquidos (edifícios, estradas, equipamento, software…): 43,4% do PIB (2023)"], "fonte": "Eurostat gov_10dd_edpt1, nama_10_nfa_bs, nasa_10_f_bs (S13; consolidado)"}], "serie_capital": {"anos": [1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "investimento": [4.41, 4.87, 5.57, 5.1, 4.94, 4.61, 5.03, 4.61, 4.38, 4.44, 4.08, 3.36, 3.22, 3.71, 4.11, 5.27, 3.48, 2.47, 2.18, 1.99, 2.25, 1.55, 1.79, 1.85, 1.85, 2.31, 2.58, 2.38, 2.57, 2.71, 2.97], "depreciacao": [2.21, 2.22, 2.22, 2.2, 2.2, 2.25, 2.27, 2.3, 2.36, 2.42, 2.47, 2.5, 2.48, 2.62, 2.7, 2.76, 2.91, 3.05, 2.92, 2.88, 2.86, 2.75, 2.68, 2.67, 2.59, 2.8, 2.74, 2.7, 2.55, 2.4, 2.36]}, "serie_corrente": {"anos": [1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "despesa": [8.7, 5.81, 9.54, 10.14, 10.12, 7.43, 7.48, 7.13, 5.67, 7.11, 2.93, 3.9, 3.53, 8.3, 0.99, -2.93, -6.66, 5.1, -1.32, 0.34, 1.99, 1.19, 3.53, 4.05, 6.74, 5.95, 4.79, 4.2, 9.76, 5.88], "pib": [6.16, 6.91, 7.14, 8.06, 7.37, 5.73, 4.99, 2.46, 4.23, 4.14, 4.86, 5.55, 2.06, -2.06, 2.53, -1.97, -4.41, 1.27, 1.47, 3.58, 3.9, 4.9, 4.85, 4.63, -6.27, 7.69, 12.69, 10.82, 7.69, 5.97]}, "balanco": {"anos": [1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "divida": {"1995": 62.2, "1996": 63.3, "1997": 58.7, "1998": 55.6, "1999": 55.4, "2000": 54.2, "2001": 57.4, "2002": 60.0, "2003": 63.9, "2004": 67.1, "2005": 72.2, "2006": 73.7, "2007": 72.7, "2008": 75.5, "2009": 87.6, "2010": 99.9, "2011": 114.0, "2012": 128.6, "2013": 130.8, "2014": 132.5, "2015": 131.0, "2016": 131.2, "2017": 126.0, "2018": 121.1, "2019": 116.1, "2020": 134.1, "2021": 123.9, "2022": 111.2, "2023": 96.9, "2024": 93.5, "2025": 89.7}, "ativos_fixos": {"2000": 44.48, "2001": 45.66, "2002": 46.98, "2003": 48.89, "2004": 50.18, "2005": 51.1, "2006": 51.21, "2007": 50.19, "2008": 52.21, "2009": 53.8, "2010": 56.37, "2011": 58.24, "2012": 60.56, "2013": 58.36, "2014": 56.85, "2015": 54.53, "2016": 52.07, "2017": 49.74, "2018": 48.34, "2019": 46.7, "2020": 49.41, "2021": 48.01, "2022": 46.61, "2023": 43.44}, "ativos_financeiros": {"1995": 28.4, "1996": 29.3, "1997": 30.7, "1998": 27.7, "1999": 26.1, "2000": 23.7, "2001": 24.0, "2002": 23.1, "2003": 23.4, "2004": 22.9, "2005": 24.3, "2006": 26.6, "2007": 26.1, "2008": 24.9, "2009": 28.2, "2010": 33.0, "2011": 41.4, "2012": 48.2, "2013": 44.1, "2014": 44.6, "2015": 41.8, "2016": 43.3, "2017": 38.2, "2018": 35.5, "2019": 36.6, "2020": 44.7, "2021": 39.3, "2022": 35.6, "2023": 32.5, "2024": 36.1, "2025": 40.1}, "passivos_financeiros": {"1995": 76.3, "1996": 77.5, "1997": 74.1, "1998": 72.6, "1999": 69.5, "2000": 67.6, "2001": 70.1, "2002": 72.4, "2003": 76.2, "2004": 81.1, "2005": 84.4, "2006": 83.4, "2007": 80.9, "2008": 85.0, "2009": 98.0, "2010": 105.8, "2011": 110.5, "2012": 138.3, "2013": 141.7, "2014": 151.8, "2015": 149.7, "2016": 145.4, "2017": 144.8, "2018": 137.3, "2019": 135.5, "2020": 156.6, "2021": 142.3, "2022": 114.3, "2023": 103.9, "2024": 99.1, "2025": 93.4}}, "fontes_eurostat": {"pib_meur": {"dataset": "nama_10_gdp", "geo": "PT", "unit": "CP_MEUR", "na_item": "B1GQ"}, "fbcf_meur": {"dataset": "gov_10a_main", "geo": "PT", "unit": "MIO_EUR", "sector": "S13", "na_item": "P51G"}, "ccf_meur": {"dataset": "gov_10a_main", "geo": "PT", "unit": "MIO_EUR", "sector": "S13", "na_item": "P51C"}, "despesa_total_meur": {"dataset": "gov_10a_main", "geo": "PT", "unit": "MIO_EUR", "sector": "S13", "na_item": "TE"}, "formacao_capital_meur": {"dataset": "gov_10a_main", "geo": "PT", "unit": "MIO_EUR", "sector": "S13", "na_item": "P5"}, "ativos_nao_produzidos_meur": {"dataset": "gov_10a_main", "geo": "PT", "unit": "MIO_EUR", "sector": "S13", "na_item": "NP"}, "transf_capital_meur": {"dataset": "gov_10a_main", "geo": "PT", "unit": "MIO_EUR", "sector": "S13", "na_item": "D9PAY"}, "juros_meur": {"dataset": "gov_10a_main", "geo": "PT", "unit": "MIO_EUR", "sector": "S13", "na_item": "D41PAY"}, "divida_pct_pib": {"dataset": "gov_10dd_edpt1", "geo": "PT", "unit": "PC_GDP", "sector": "S13", "na_item": "GD"}, "ativos_financeiros_pct_pib": {"dataset": "nasa_10_f_bs", "geo": "PT", "unit": "PC_GDP", "sector": "S13", "co_nco": "CO", "finpos": "ASS", "na_item": "F"}, "passivos_financeiros_pct_pib": {"dataset": "nasa_10_f_bs", "geo": "PT", "unit": "PC_GDP", "sector": "S13", "co_nco": "CO", "finpos": "LIAB", "na_item": "F"}, "ativos_fixos_meur": {"dataset": "nama_10_nfa_bs", "geo": "PT", "unit": "CP_MEUR", "sector": "S13", "asset10": "N11N"}}, "fontes": {"_nota": "A página do Orçamento só mostra números de fontes oficiais descarregados pelo pipeline (etl/orcamento/fetch_eurostat_gov.py). Textos de opinião servem de leitura de enquadramento e nunca de fonte de dados. Documentos oficiais ainda não carregados ficam listados em 'pendentes' e a página assinala-os como tal.", "leituras": [{"titulo": "A despesa que não vota", "autor": "Pedro Santa Clara", "meio": "ECO", "data": "2026-10", "url": "https://eco.sapo.pt/especiais/a-despesa-que-nao-vota/", "uso": "Enquadramento das perguntas (investimento vs. depreciação, despesa corrente vs. economia, balanço do Estado). Os números e as regras propostas no artigo não são usados."}], "pendentes": [{"documento": "Quadro de Políticas Invariantes e Relatório do OE2027", "entidade": "Ministério das Finanças", "uso": "despesa já comprometida em 2027 antes de medidas novas"}, {"documento": "Relatórios de execução orçamental e de acompanhamento do investimento público", "entidade": "Conselho das Finanças Públicas / DGO", "uso": "investimento orçamentado vs. executado"}, {"documento": "Parecer sobre a Conta Geral do Estado 2024", "entidade": "Tribunal de Contas", "uso": "reservas ao reporte de ativos e responsabilidades; despesa fiscal"}]}};
 const f1=(v,d=1)=>v==null?'—':Number(v).toLocaleString('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d});
-const meur=v=>Number(v).toLocaleString('pt-PT')+' M€';
-const tag=v=>v?'<span class="tag v">fonte oficial</span>':'<span class="tag nv">citado · por verificar</span>';
-const TABS=[['s-perguntas','Três perguntas'],['s-oe','OE 2027'],['s-capital','Capital público'],['s-exec','Execução'],['s-metodo','Método e fontes']];
+const TABS=[['s-perguntas','Três perguntas'],['s-capital','Investimento e depreciação'],['s-corrente','Despesa corrente'],['s-balanco','Ativos e dívida'],['s-metodo','Método e fontes']];
 document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<button data-s="${t[0]}" class="${i?'':'on'}">${t[1]}</button>`).join('');
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
  document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
  b.classList.add('on');document.getElementById(b.dataset.s).classList.add('on');});
 
-document.getElementById('banner').innerHTML=D.eurostat
- ?'Séries oficiais do Eurostat carregadas. Valores marcados <b>citado · por verificar</b> vêm de fontes secundárias e aguardam confirmação na fonte primária.'
- :'<b>Pré-visualização com valores citados.</b> As séries oficiais do Eurostat ainda não foram carregadas (correr <code>etl/orcamento/fetch_eurostat_gov.py</code>). '+
-  'Todos os números vêm do artigo "<a href="'+R.artigo.url+'" target="_blank">'+R.artigo.titulo+'</a>" ('+R.artigo.autor+', '+R.artigo.meio+') e estão marcados como por verificar.';
+document.getElementById('banner').innerHTML='Todos os números desta página vêm de estatísticas oficiais (Eurostat, a partir das contas compiladas pelo INE e pelo Banco de Portugal), descarregadas automaticamente. '+
+ (D.fontes.pendentes.length?'Documentos oficiais ainda por carregar: '+D.fontes.pendentes.map(p=>p.documento).join('; ')+'.':'');
 
-// --- três perguntas
 document.getElementById('qs').innerHTML=D.perguntas.map((p,i)=>`
 <div class="q">
- <div class="ans st-${p.estado}">${p.resposta}<small>Pergunta ${i+1}</small></div>
+ <div class="ans st-${p.estado}">${p.resposta}<small>${p.ano}</small></div>
  <div>
   <h3>${p.pergunta}</h3>
   <div class="num">${p.numero}</div><div class="numl">${p.numero_legenda}</div>
   <p>${p.frase}</p>
-  ${p.observado?`<div class="obs">${p.observado.frase} ${tag(true)}</div>`:''}
-  ${p.conhecido?'<div class="obs">O que se sabe:<ul>'+p.conhecido.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':''}
-  <div class="src">Fonte: ${p.fonte} ${tag(p.verificado)}</div>
+  ${p.conhecido?'<div class="obs">O que é publicado:<ul>'+p.conhecido.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':''}
+  <div class="src">Fonte: ${p.fonte}</div>
  </div>
-</div>`).join('')+
-`<div class="three"><b>Regras propostas no artigo, verificáveis com uma calculadora:</b><ol>
-<li>Investimento público líquido nunca negativo (investimento ≥ depreciação medida pelo INE).</li>
-<li>Despesa corrente primária cresce menos do que o PIB nominal.</li>
-<li>Nenhum projeto acima de um limiar sem análise custo-benefício independente, publicada antes da decisão, com custo de manutenção.</li>
-<li>Balanço do Estado publicado e certificado pelo Tribunal de Contas todos os anos.</li>
-<li>Prazo de caducidade em tudo o que comprometa despesa futura (benefícios fiscais, programas, regimes especiais).</li></ol></div>`;
+</div>`).join('');
 
-// --- QPI
+function chart(id,anos,series,opts){
+ const W=720,H=280,pl=40,pr=20,pt=16,pb=28;
+ const all=series.flatMap(s=>s.v),ymin=Math.min(0,Math.floor(Math.min(...all))),ymax=Math.ceil(Math.max(...all)+0.3);
+ const x0=anos[0],x1=anos[anos.length-1],X=a=>pl+(a-x0)/(x1-x0||1)*(W-pl-pr),Y=v=>H-pb-(v-ymin)/(ymax-ymin)*(H-pt-pb);
+ const step=(ymax-ymin)>12?4:(ymax-ymin)>6?2:1; let g='';
+ for(let v=ymin;v<=ymax;v+=step)g+=`<line x1="${pl}" y1="${Y(v)}" x2="${W-pr}" y2="${Y(v)}" stroke="${v===0?'#b8bfc6':'#e3e6ea'}"/><text x="${pl-6}" y="${Y(v)+3}" text-anchor="end" font-size="10" fill="#9aa3ad">${v}%</text>`;
+ const st=Math.max(1,Math.round((x1-x0)/10));
+ for(let a=x0;a<=x1;a+=st)g+=`<text x="${X(a)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="#9aa3ad">${a}</text>`;
+ series.forEach(s=>{g+=`<polyline points="${anos.map((a,i)=>X(a)+','+Y(s.v[i])).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.3"/>`+
+  anos.map((a,i)=>`<circle cx="${X(a)}" cy="${Y(s.v[i])}" r="2.2" fill="${s.c}"><title>${a}: ${f1(s.v[i],2)}%</title></circle>`).join('');});
+ document.getElementById(id).innerHTML=g;
+}
+const C=D.serie_capital, K=D.serie_corrente;
+if(C.anos.length) chart('svgCap',C.anos,[{v:C.depreciacao,c:'#c0392b'},{v:C.investimento,c:'#1f6f54'}]);
+if(K.anos.length) chart('svgCor',K.anos,[{v:K.pib,c:'#1f6f54'},{v:K.despesa,c:'#c0392b'}]);
+document.getElementById('tCap').innerHTML='<tr><th>Ano</th><th>Investimento</th><th>Depreciação</th><th>Investimento líquido</th><th></th></tr>'+
+ C.anos.slice().reverse().map((a,i,arr)=>{const j=C.anos.indexOf(a),l=C.investimento[j]-C.depreciacao[j];
+  return `<tr><td>${a}</td><td>${f1(C.investimento[j],2)}%</td><td>${f1(C.depreciacao[j],2)}%</td><td style="color:${l<0?'var(--bad)':'var(--ok)'}">${l>=0?'+':''}${f1(l,2)} p.p.</td><td>${l<0?'capital a diminuir':''}</td></tr>`}).join('');
 (function(){
- const Q=R.qpi_2027, pp=R.equivalencias.meur_por_ponto_pib, dep=Q.linha_em_falta, depM=dep.pct_pib*pp;
- const rows=Q.linhas.map(l=>({t:l.rubrica,v:l.meur,n:l.nota,c:l.natureza==='juros'?'var(--warn)':'#7aa894'}));
- const max=Math.max(depM,...rows.map(r=>r.v));
- let h=rows.map(r=>`<div class="rowbar"><div class="t">${r.t}${r.n?`<div class="src" style="margin:0">${r.n}</div>`:''}</div>
-  <div class="bar"><i style="width:${100*r.v/max}%;background:${r.c}"></i></div><div class="vv">${meur(r.v)}</div></div>`).join('');
- h+=`<div class="rowbar"><div class="t"><b>Total no QPI</b> (inclui outras rubricas)</div><div></div><div class="vv"><b>${meur(Q.total_meur)}</b></div></div>`;
- h+=`<div class="rowbar miss"><div class="t">${dep.rubrica} — falta no quadro<div class="src" style="margin:0;font-weight:400">${dep.nota}</div></div>
-  <div class="bar"><i style="width:${100*depM/max}%;background:rgba(192,57,43,.35)"></i></div><div class="vv">≈ ${meur(depM)}<br><small>${f1(dep.pct_pib)}% do PIB</small></div></div>`;
- h+=`<div class="src">QPI: ${Q.fonte} ${tag(Q.verificado)} · Depreciação: ${dep.fonte} ${tag(dep.verificado)} · Conversão: ${R.equivalencias.fonte}</div>`;
- document.getElementById('qpi').innerHTML=h;
- const pens=Q.linhas[0];
- document.getElementById('escala').innerHTML=`<p><b>1 ponto do PIB ≈ ${meur(pp)}.</b> É a diferença entre investir 2,8% e 3,8% do PIB; ou cerca de três anos e meio de atualizações regulares de pensões (${pens.nota.replace('dos quais ','')}).</p>
- <p>Os juros sobem ${meur(Q.linhas[2].meur)} em 2027 — quase tanto como a atualização regular das pensões. Dívida: ${f1(R.divida.pct_pib)}% do PIB (${R.divida.data}).</p>
- <div class="src">${tag(false)}</div>`;
+ const B=D.balanco, anos=B.anos.slice().reverse().filter(a=>B.divida[a]!=null||B.ativos_fixos[a]!=null).slice(0,12);
+ document.getElementById('tBal').innerHTML='<tr><th>Ano</th><th>Ativos fixos líquidos</th><th>Ativos financeiros</th><th>Passivos financeiros</th><th>Dívida bruta (Maastricht)</th></tr>'+
+  anos.map(a=>`<tr><td>${a}</td><td>${f1(B.ativos_fixos[a])}${B.ativos_fixos[a]!=null?'%':''}</td><td>${f1(B.ativos_financeiros[a])}${B.ativos_financeiros[a]!=null?'%':''}</td><td>${f1(B.passivos_financeiros[a])}${B.passivos_financeiros[a]!=null?'%':''}</td><td>${f1(B.divida[a])}${B.divida[a]!=null?'%':''}</td></tr>`).join('');
 })();
-
-// --- gráfico capital
 (function(){
- const S=D.serie_capital,W=720,H=280,pl=40,pr=20,pt=16,pb=28;
- let inv,dep;
- if(S.origem==='eurostat'){inv=S.anos.map((a,i)=>[a,S.investimento[i]]);dep=S.anos.map((a,i)=>[a,S.depreciacao[i]]);
-  document.getElementById('capSub').innerHTML='Formação bruta de capital fixo vs. consumo de capital fixo das administrações públicas, % do PIB. Quando a linha verde fica abaixo da vermelha, o país está a consumir capital. '+tag(true);}
- else{inv=S.pontos_inv.map(p=>[p.ano,p.valor,p.previsao]);dep=S.pontos_dep.map(p=>[p.ano,p.valor]);
-  document.getElementById('capSub').innerHTML='Apenas os pontos citados no artigo, sem unir (a série anual completa chega com o Eurostat). Círculos vazios: previsão. '+tag(false);}
- const all=inv.concat(dep),xmin=Math.min(...all.map(p=>p[0])),xmax=Math.max(...all.map(p=>p[0]));
- const ymax=Math.ceil(Math.max(...all.map(p=>p[1]))+0.5);
- const X=a=>pl+(a-xmin)/(xmax-xmin||1)*(W-pl-pr),Y=v=>H-pb-v/ymax*(H-pt-pb);
- let g='';
- for(let v=0;v<=ymax;v++){g+=`<line x1="${pl}" y1="${Y(v)}" x2="${W-pr}" y2="${Y(v)}" stroke="#e3e6ea"/><text x="${pl-6}" y="${Y(v)+3}" text-anchor="end" font-size="10" fill="#9aa3ad">${v}%</text>`;}
- const step=Math.max(1,Math.round((xmax-xmin)/10));
- for(let a=xmin;a<=xmax;a+=step)g+=`<text x="${X(a)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="#9aa3ad">${a}</text>`;
- const line=(P,c)=>(S.origem==='eurostat'?`<polyline points="${P.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="2.3"/>`:'')+
-  P.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${S.origem==='eurostat'?2:4}" fill="${p[2]?'#fff':c}" stroke="${c}" stroke-width="1.6"/>`+
-   (S.origem==='eurostat'?'':`<text x="${X(p[0])}" y="${Y(p[1])-9}" text-anchor="middle" font-size="10" fill="${c}">${f1(p[1],(String(p[1]).split('.')[1]||'').length>1?2:1)}</text>`)).join('');
- g+=line(dep,'#c0392b')+line(inv,'#1f6f54');
- document.getElementById('svgCap').innerHTML=g;
- const C=R.composicao_2010_2024, K=R.capital_publico;
- document.getElementById('tComp').innerHTML='<tr><th>Rubrica</th><th>2010</th><th>2024</th><th>Nota</th></tr>'+
-  C.linhas.map(l=>`<tr><td>${l.rubrica}</td><td>${f1(l.pct_pib_2010)}%</td><td>${l.pct_pib_2024==null?'—':f1(l.pct_pib_2024)+'%'}</td><td>${l.nota||''}</td></tr>`).join('')+
-  `<tr><td>Stock de capital público</td><td>${K.pct_pib_inicio}%</td><td>${K.pct_pib_fim}%</td><td>${f1(K.variacao_real_2013_2024_pct)}% em termos reais (2013–2024); PIB 2026 ${f1(K.perda_pib_2026_pct)}% abaixo do que seria</td></tr>`+
-  `<tr><td colspan="4" class="src" style="text-align:left">${C.fonte}; capital: ${K.fonte} ${tag(false)}</td></tr>`;
+ const E=D.fontes_eurostat, L=D.fontes.leituras, P=D.fontes.pendentes;
+ document.getElementById('metodo').innerHTML=`
+ <p><b>Regra da Guarita.</b> Só se publicam números de documentos e estatísticas oficiais, descarregados pelo pipeline e verificáveis por qualquer pessoa. Artigos de opinião podem inspirar perguntas, mas nunca são fonte de dados.</p>
+ <p><b>Definições (SEC 2010).</b> Investimento líquido = formação bruta de capital fixo (P51G) − consumo de capital fixo (P51C). Despesa corrente primária = despesa total (TE) − formação bruta de capital (P5) − aquisições líquidas de ativos não produzidos (NP) − transferências de capital (D9) − juros (D41). Património líquido parcial = ativos fixos líquidos (N11N) + ativos financeiros − passivos financeiros (sem terrenos, que não são publicados). As respostas comparam valores; não aplicam limiares próprios.</p>
+ <p><b>Séries usadas.</b></p><table><tr><th>Série</th><th>Dataset Eurostat</th><th>Filtros</th></tr>`+
+ Object.entries(E).map(([k,v])=>`<tr><td>${k}</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/${v.dataset}/default/table" target="_blank">${v.dataset}</a></td><td>${Object.entries(v).filter(([x])=>x!=='dataset').map(([x,y])=>x+'='+y).join(', ')}</td></tr>`).join('')+`</table>
+ <p style="margin-top:12px"><b>Documentos oficiais ainda por carregar</b> (não há números destes documentos na página):</p><ul>`+
+ P.map(p=>`<li>${p.documento} — ${p.entidade}: ${p.uso}</li>`).join('')+`</ul>
+ <p><b>Leitura de enquadramento</b> (não usada como fonte de dados):</p><ul>`+
+ L.map(l=>`<li><a href="${l.url}" target="_blank">${l.titulo}</a>, ${l.autor} (${l.meio}, ${l.data}) — ${l.uso}</li>`).join('')+`</ul>`;
 })();
-
-// --- execução e outros
-document.getElementById('tExec').innerHTML='<tr><th>Período</th><th>Executado vs orçamentado</th><th>Nota</th><th>Fonte</th></tr>'+
- R.execucao_investimento.linhas.map(l=>`<tr><td>${l.periodo}</td><td>${l.desvio_meur!=null?meur(l.desvio_meur):l.execucao_pct+'% do previsto'}</td><td>${l.nota}</td><td>${l.fonte} ${tag(false)}</td></tr>`).join('');
-(function(){
- const F=R.fundos_ue,X=R.despesa_fiscal,P=R.pensoes_projecao.pontos;
- document.getElementById('tOutros').innerHTML='<tr><th>Indicador</th><th>Valor</th><th>Fonte</th></tr>'+[
-  ['Investimento público financiado por fundos de coesão (2014–2020)',F.pct_investimento_financiado_coesao_2014_2020+'% (média UE: '+F.media_ue_pct+'%)',F.fonte_coesao],
-  ['PRR: total / a fundo perdido',meur(F.prr_total_meur)+' / '+meur(F.prr_fundo_perdido_meur),F.fonte_prr],
-  ['PRR: pago aos beneficiários (fim de agosto 2026)',meur(F.prr_pago_beneficiarios_meur_ago2026),F.fonte_prr],
-  ['Despesa fiscal anual (benefícios fiscais)','> '+meur(X.valor_anual_meur_min)+' ('+X.pct_iva_taxas_reduzidas+'% em taxas reduzidas de IVA)',X.fonte],
-  ['Benefícios fiscais sem qualquer quantificação',X.sem_quantificacao+' de '+X.beneficios_identificados,X.fonte],
-  ['Despesa com pensões, % do PIB',f1(P[0].pct_pib)+'% ('+P[0].ano+') → '+f1(P[1].pct_pib)+'% ('+P[1].ano+')',R.pensoes_projecao.fonte],
- ].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]} ${tag(false)}</td></tr>`).join('');
-})();
-
-// --- método
-document.getElementById('metodo').innerHTML=`
-<p><b>Despesa que fica vs. despesa que desaparece.</b> A distinção não é a rubrica contabilística, é se a despesa cria capacidade produtiva futura.
-A página usa a medida oficial mais próxima e menos manipulável: investimento das administrações públicas (FBCF, P51G) comparado com a depreciação do
-capital público (consumo de capital fixo, P51C), ambos calculados pelo INE e publicados pelo Eurostat.</p>
-<p><b>Pergunta 1</b> — investimento líquido = P51G − P51C (% do PIB). "À justa" quando a diferença está dentro de ±0,25 p.p.<br>
-<b>Pergunta 2</b> — despesa corrente primária = despesa total − formação de capital − aquisições de ativos não produzidos − transferências de capital − juros
-(Eurostat gov_10a_main), comparada com o crescimento do PIB nominal.<br>
-<b>Pergunta 3</b> — não há balanço do Estado com ativos físicos valorizados e depreciados. Mostra-se o que se conhece (dívida, ativos financeiros)
-e regista-se a ausência como resposta.</p>
-<p><b>Estado de verificação.</b> ${tag(true)} série descarregada da fonte oficial pelo pipeline. ${tag(false)} valor citado numa fonte secundária
-(o artigo de ${R.artigo.autor}), com a fonte primária indicada, à espera de confirmação. Ficheiro: <code>data/manual/orcamento_referencias.json</code>.</p>
-<p>A Guarita descreve, não julga: as regras são as propostas no artigo e mostram-se como critérios verificáveis, não como posição da plataforma.</p>
-${D.falhas.length?'<p class="src">Séries Eurostat em falta: '+D.falhas.join('; ')+'</p>':''}`;
-document.getElementById('foot').innerHTML='Gerado em 2026-10-05 · Fontes: Eurostat (nasa_10_nf_tr, gov_10a_main, gov_10dd_edpt1, nasa_10_f_bs, nama_10_gdp), '+
- 'Ministério das Finanças, Conselho das Finanças Públicas, Tribunal de Contas, Banco de Portugal; enquadramento: '+R.artigo.autor+', "'+R.artigo.titulo+'", '+R.artigo.meio+'. Ver docs/orcamento.md.';
+document.getElementById('foot').innerHTML='Gerado em 2026-10-05 · Dados: Eurostat (gov_10a_main, gov_10dd_edpt1, nasa_10_f_bs, nama_10_nfa_bs, nama_10_gdp), reutilização livre com menção da fonte. Ver docs/orcamento.md.';
 </script></body></html>

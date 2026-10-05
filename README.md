@@ -2,6 +2,10 @@
 
 Plataforma cívica em três camadas: transparência parlamentar, transparência municipal e participação cidadã com apoio de IA. Ver [docs/concepcao.md](docs/concepcao.md).
 
+**Regra de dados:** só se publicam números de documentos e estatísticas oficiais (AR, INE, Eurostat, Banco de Portugal, Portal BASE, programas eleitorais nos sites dos partidos, …), descarregados pelo pipeline e verificáveis. Artigos de opinião e imprensa podem inspirar perguntas, nunca fornecer dados.
+
+**Site:** publicado com GitHub Pages a partir da pasta `app/` (workflow `.github/workflows/pages.yml`).
+
 ## Protótipo (camada 1)
 
 `app/index.html` — dashboard auto-contido (abre directamente no browser, sem servidor) com os dados oficiais da XVII Legislatura: iniciativas, votações com direcção de voto por partido, matriz de alinhamento entre partidos, perfis dos partidos, temas e taxa de aprovação por origem (Governo / maioria / oposição).
@@ -16,7 +20,7 @@ Fonte: [Dados Abertos da Assembleia da República](https://www.parlamento.pt/Cid
 
 Todas as vistas partilham uma barra de navegação no cabeçalho (Parlamento · Programas · Evolução · Orçamento · Contratação · Trabalho · Desemprego) e seguem o mesmo padrão auto-contido (template → build → `app/*.html`).
 
-`app/orcamento.html` — três perguntas ao Orçamento: o investimento repõe o capital que se deprecia? A despesa corrente cresce menos do que a economia? Quanto vale o Estado e quanto deve? Inclui o Quadro de Políticas Invariantes do OE2027 com a linha que lhe falta (depreciação do capital público). Fontes: Eurostat, Ministério das Finanças, CFP, Tribunal de Contas; cada número indica se é oficial ou citado e por verificar. Ver [docs/orcamento.md](docs/orcamento.md).
+`app/orcamento.html` — três perguntas ao Orçamento, respondidas só com estatísticas oficiais (Eurostat): o investimento público cobre a depreciação do capital público? A despesa corrente primária cresce mais ou menos do que o PIB? Quanto vale o Estado e quanto deve? Ver [docs/orcamento.md](docs/orcamento.md).
 
 `app/contratos.html` — contratação pública: indicadores de risco (ajuste direto, proximidade de limiares legais, fracionamento) e cruzamento por NIF com os beneficiários do Portugal 2030. Fonte: Portal BASE/IMPIC + AD&C via dados.gov.pt. Ver [docs/contratos.md](docs/contratos.md).
 
