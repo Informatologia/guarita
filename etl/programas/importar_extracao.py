@@ -43,7 +43,8 @@ def paginas_texto(prog):
     partes = re.split(r"\n=== página (\d+) ===\n", raw)
     # retira o número de página impresso (linha só com dígitos no fim), para que uma
     # citação que atravessa a mudança de página continue contígua
-    sem_rodape = lambda t: re.sub(r"\n\s*\d{1,3}\s*$", "\n", t.rstrip())
+    # (também rodapés com texto curto, ex.: "Programa Eleitoral do PAN 212")
+    sem_rodape = lambda t: re.sub(r"\n[ \t]*[^\n]{0,60}?\b\d{1,3}\s*$", "\n", t.rstrip())
     return {int(partes[i]): norm(sem_rodape(partes[i + 1])) for i in range(1, len(partes) - 1, 2)}
 
 
