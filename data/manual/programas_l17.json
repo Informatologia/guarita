@@ -1,0 +1,155 @@
+{
+  "_nota": "Configuração da avaliação de programas eleitorais para a XVII Legislatura. Só partidos com assento parlamentar. A unidade é o programa (uma coligação tem um só programa); 'siglas' são os grupos parlamentares cujos votos e iniciativas contam. 'site' é o site oficial onde se procura o programa (domínios por confirmar no primeiro acesso); 'url' é o PDF oficial confirmado. sha256/paginas/obtido_em são preenchidos por etl/programas/fetch_programas.py. Promessas em promessas_l17.csv. Ver docs/programas.md.",
+  "legislatura": "XVII",
+  "eleicao": "2025-05-18",
+  "autor_governo": "Governo",
+  "programas": {
+    "AD": {
+      "nome": "AD — Aliança Democrática (PSD/CDS-PP)",
+      "siglas": [
+        "PSD",
+        "CDS-PP"
+      ],
+      "governo": true,
+      "site": "https://www.psd.pt/",
+      "paginas_procura": [],
+      "url": "https://www.psd.pt/sites/default/files/2025-10/Programa%20Eleitoral%20AD%20Legislativas%202025.pdf",
+      "pagina_origem": "https://www.psd.pt/pt/programas-do-partido-e-programas-eleitorais",
+      "documento": "Programa Eleitoral AD (PSD/CDS) — Legislativas 2025",
+      "sha256": "9c82ccf69044a24a37c23379d0b1b7a904ce0d9b19d9e70554d4a63c3505de9d",
+      "paginas": 277,
+      "obtido_em": "2026-10-05"
+    },
+    "CH": {
+      "nome": "Chega",
+      "siglas": [
+        "CH"
+      ],
+      "governo": false,
+      "site": "https://partidochega.pt/",
+      "paginas_procura": [],
+      "url": "https://partidochega.pt/wp-content/uploads/2025/10/Programa-Eleitoral-CHEGA-2025.pdf",
+      "documento": "Programa Eleitoral CHEGA — Legislativas 2025",
+      "obtido_manualmente": true,
+      "nota_obtencao": "O site bloqueia acesso automático; cópia descarregada manualmente do URL oficial e transferida via Google Drive. O hash identifica a versão avaliada.",
+      "texto_layout": false,
+      "sha256": "b1d3cebcaeb74d72fd952a3baf8bd2ed626ca18912478052c02d0b23e6629190",
+      "paginas": 310,
+      "obtido_em": "2026-10-05"
+    },
+    "PS": {
+      "nome": "Partido Socialista",
+      "siglas": [
+        "PS"
+      ],
+      "governo": false,
+      "site": "https://ps.pt/",
+      "paginas_procura": [],
+      "url": "https://ps.pt/wp-content/uploads/2025/04/programa-eleitoral.pdf",
+      "pagina_origem": "https://ps.pt/programa-eleitoral-do-ps/",
+      "documento": "Programa Eleitoral do PS — Legislativas 2025",
+      "sha256": "af1d15040e996c4293b770c729d7cbb947261511680e8a516a94c8293f3205cc",
+      "paginas": 236,
+      "obtido_em": "2026-10-05"
+    },
+    "IL": {
+      "nome": "Iniciativa Liberal",
+      "siglas": [
+        "IL"
+      ],
+      "governo": false,
+      "site": "https://iniciativaliberal.pt/",
+      "paginas_procura": [],
+      "url": "https://iniciativaliberal.pt/wp-content/uploads/IL_Programa_ACelerarPortugal.pdf",
+      "pagina_origem": "https://iniciativaliberal.pt/ideias/programa-eleitoral-legislativas-2025/",
+      "documento": "Programa Eleitoral IL — Legislativas 2025 (Acelerar Portugal)",
+      "sha256": "eca02e5d2201d6f8c246a551233f6e7a0cd4087aaf374b43235b81c5b8ff5926",
+      "paginas": 139,
+      "obtido_em": "2026-10-05",
+      "texto_layout": false
+    },
+    "L": {
+      "nome": "Livre",
+      "siglas": [
+        "L"
+      ],
+      "governo": false,
+      "site": "https://partidolivre.pt/",
+      "paginas_procura": [],
+      "url": "https://partidolivre.pt/wp-content/uploads/2019/04/ProgramaV1.pdf",
+      "pagina_origem": "https://partidolivre.pt/legislativas2025/",
+      "documento": "Programa integral do LIVRE — Legislativas 2025",
+      "sha256": "ea0be2eb24c1c0b18ecc4d0cdef3ca725c528c8f1a544929e5bb256ab59ff984",
+      "paginas": 200,
+      "obtido_em": "2026-10-05"
+    },
+    "CDU": {
+      "nome": "CDU (PCP/PEV)",
+      "siglas": [
+        "PCP"
+      ],
+      "governo": false,
+      "site": "https://www.cdu.pt/",
+      "paginas_procura": [],
+      "url": "https://www.cdu.pt/assets/docs/2025_compromisso_eleitoral_pcp_legislativas.pdf",
+      "pagina_origem": "https://www.cdu.pt/legislativas2025/compromisso-eleitoral-do-pcp",
+      "documento": "Compromisso Eleitoral do PCP — Legislativas 2025",
+      "sha256": "d0aa2afbf303422952639b7ccb4aca4e5c553bb9afb9e36387e7e9eb843a100c",
+      "paginas": 106,
+      "obtido_em": "2026-10-05"
+    },
+    "BE": {
+      "nome": "Bloco de Esquerda",
+      "siglas": [
+        "BE"
+      ],
+      "governo": false,
+      "site": "https://www.bloco.org/",
+      "paginas_procura": [],
+      "url": "https://www.bloco.org/sites/default/files/2025-04/manifesto_bloco_legislativas2025-1.pdf",
+      "pagina_origem": "https://bloco.org/not%C3%ADcias/elei%C3%A7%C3%B5es/item/3862-legislativas-2025-manifesto-eleitoral.html",
+      "documento": "Manifesto Eleitoral do Bloco — Legislativas 2025",
+      "sha256": "4d07fd7d1bb8a3674d21ab8fd96dc700395886f40e93712beba9ea5698c0afa6",
+      "paginas": 16,
+      "obtido_em": "2026-10-05",
+      "documentos_adicionais": [
+        {
+          "chave": "BE-2024",
+          "documento": "Programa Eleitoral do Bloco de Esquerda — Legislativas 2024",
+          "url": "https://programa2024.bloco.org/wp-content/uploads/2024/02/programa-bloco-esquerda-legislativas-2024.pdf",
+          "pagina_origem": "https://programa2024.bloco.org/documento-integral/",
+          "nota": "O manifesto eleitoral de 2025 (p. 16) declara: 'O programa que apresentámos ao povo é o nosso mandato para a próxima legislatura' e remete para programa2024.bloco.org.",
+          "sha256": "f823add7ff92e172f90a400f03ff300bf784bce244b4854ecb66b802da607897",
+          "paginas": 275,
+          "obtido_em": "2026-10-05"
+        }
+      ]
+    },
+    "PAN": {
+      "nome": "Pessoas-Animais-Natureza",
+      "siglas": [
+        "PAN"
+      ],
+      "governo": false,
+      "site": "https://www.pan.com.pt/",
+      "paginas_procura": [],
+      "url": "https://www.pan.com.pt/files/uploads/2025/05/Programa-Eleitoral-PAN_Legislativas25_Campanhas_2025_PAN-Nacional.pdf",
+      "pagina_origem": "https://www.pan.com.pt/eleicoes/eleicoes-legislativas-2025/programa-eleitoral-do-pan/",
+      "documento": "Programa Eleitoral do PAN — Legislativas 2025",
+      "sha256": "b9e53ce8b3bd42f604b8b2f1679da0060795e3b844ee164e16239c7f2ae9b912",
+      "paginas": 258,
+      "obtido_em": "2026-10-05"
+    },
+    "JPP": {
+      "nome": "Juntos Pelo Povo",
+      "siglas": [
+        "JPP"
+      ],
+      "governo": false,
+      "site": "https://juntospelopovo.pt/",
+      "paginas_procura": [],
+      "url": null,
+      "bloqueio": "Não foi encontrado programa para as Legislativas de 18/05/2025. Os documentos no site oficial são para a Assembleia Legislativa da Madeira: Programa_JPP_2024.pdf (Regionais 2024-2028, verificado) e Programa_JPP_2025_2029.pdf (por verificar; o site bloqueia acesso automático)."
+    }
+  }
+}

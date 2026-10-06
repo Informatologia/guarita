@@ -1,0 +1,25 @@
+{
+  "_nota": "Taxonomia comum de temas para as promessas de todos os programas eleitorais. Cada promessa tem exatamente um tema. 'ar' indica o tema correspondente na classificação das iniciativas da AR (etl/process.py), usado para sugerir ligações.",
+  "temas": [
+    {"id": "financas",    "nome": "Impostos e Finanças Públicas",              "ar": "Impostos e Finanças",          "inclui": "IRS, IRC, IVA, outros impostos e taxas, dívida, orçamento, despesa pública, regras orçamentais, fundos europeus (gestão)"},
+    {"id": "economia",    "nome": "Economia, Empresas e Inovação",             "ar": "Outros",                       "inclui": "empresas, investimento privado, indústria, turismo, comércio, digitalização da economia, empreendedorismo, concorrência, sistema financeiro, consumidores"},
+    {"id": "trabalho",    "nome": "Trabalho e Rendimentos",                    "ar": "Trabalho e Segurança Social",  "inclui": "salários, salário mínimo, legislação laboral, emprego, formação profissional de adultos, horários, precariedade, sindicatos"},
+    {"id": "social",      "nome": "Segurança Social, Pensões e Natalidade",    "ar": "Trabalho e Segurança Social",  "inclui": "pensões, prestações sociais, pobreza, natalidade, idosos, cuidadores, deficiência (apoios), longevidade"},
+    {"id": "saude",       "nome": "Saúde",                                     "ar": "Saúde",                        "inclui": "SNS, profissionais de saúde, hospitais, cuidados primários, saúde mental, medicamentos"},
+    {"id": "educacao",    "nome": "Educação",                                  "ar": "Educação",                     "inclui": "pré-escolar, ensino básico e secundário, professores, escolas, creches, ensino profissional"},
+    {"id": "ciencia",     "nome": "Ciência e Ensino Superior",                 "ar": "Educação",                     "inclui": "universidades, politécnicos, propinas, investigação, bolsas, FCT"},
+    {"id": "habitacao",   "nome": "Habitação",                                 "ar": "Habitação",                    "inclui": "habitação pública, arrendamento, compra de casa, IMT/IMI na ótica da habitação, alojamento local, solos urbanos"},
+    {"id": "transportes", "nome": "Transportes e Infraestruturas",             "ar": "Outros",                       "inclui": "ferrovia, alta velocidade, aeroporto, metro, autocarros, estradas, portos, passes, obras públicas"},
+    {"id": "ambiente",    "nome": "Ambiente, Clima e Energia",                 "ar": "Ambiente e Energia",           "inclui": "clima, energia, renováveis, água, resíduos, biodiversidade, florestas (conservação), incêndios (prevenção ambiental)"},
+    {"id": "agricultura", "nome": "Agricultura, Florestas e Mar",              "ar": "Agricultura e Mar",            "inclui": "agricultura, pecuária, gestão florestal, pescas, economia do mar, alimentação"},
+    {"id": "justica",     "nome": "Justiça, Transparência e Corrupção",        "ar": "Justiça e Direitos",           "inclui": "tribunais, processo penal e civil, prisões, combate à corrupção, transparência, lobbying"},
+    {"id": "seguranca",   "nome": "Segurança, Proteção Civil e Defesa",        "ar": "Defesa e Segurança",           "inclui": "polícias, criminalidade, proteção civil, bombeiros, forças armadas, defesa nacional"},
+    {"id": "migracoes",   "nome": "Migrações",                                 "ar": "Imigração",                    "inclui": "imigração, AIMA, integração, nacionalidade, asilo, emigração e regresso"},
+    {"id": "estado",      "nome": "Estado, Administração Pública e Democracia", "ar": "Habitação Política e Estado", "inclui": "administração pública, funcionários públicos, reforma do Estado, sistema eleitoral e político, comunicação social pública, participação"},
+    {"id": "territorio",  "nome": "Território, Regiões e Coesão",              "ar": "Habitação Política e Estado",  "inclui": "descentralização, regionalização, autarquias, interior, cidades, Açores e Madeira"},
+    {"id": "igualdade",   "nome": "Igualdade, Direitos e Inclusão",            "ar": "Justiça e Direitos",           "inclui": "igualdade de género, violência doméstica, LGBTI+, racismo, inclusão de pessoas com deficiência, juventude, direitos civis"},
+    {"id": "cultura",     "nome": "Cultura, Comunicação e Desporto",           "ar": "Cultura e Comunicação",        "inclui": "cultura, património, artes, comunicação social, desporto, atividade física"},
+    {"id": "externa",     "nome": "Europa e Política Externa",                 "ar": "Outros",                       "inclui": "União Europeia, política externa, cooperação, comunidades portuguesas no estrangeiro, lusofonia"},
+    {"id": "animais",     "nome": "Proteção Animal",                           "ar": "Animais",                      "inclui": "bem-estar animal, animais de companhia, touradas, centros de recolha"}
+  ]
+}

@@ -159,6 +159,8 @@ Princípios: open-source (AGPLv3, como adhocracy+), API pública desde o dia 1, 
 |---|---|---|
 | 0 | Protótipo camada 1 com dados oficiais da XVII Legislatura | **Feito — `app/index.html`** |
 | 0b | Histórico VIII–XVII + evolução do alinhamento partidário | **Feito — `app/evolucao.html`** |
+| 0c | Três perguntas ao Orçamento (capital vs. depreciação, despesa corrente vs. PIB, balanço do Estado) | **Feito — `app/orcamento.html`** (só dados oficiais Eurostat; documentos do OE2027, CFP e TC pendentes) |
+| 0d | Métricas de execução dos programas eleitorais por partido | **Motor e página — `app/programas.html`** (registo de promessas por preencher) |
 | 1 | ETL diário automatizado + resumos IA por iniciativa + perfis de deputado | |
 | 2 | Piloto camada 2: Cascais e Lisboa (ver [concelhos.md](concelhos.md)) | |
 | 3 | Camada 3 sem votação vinculativa: grupos, propostas, assistente IA, deliberação | |

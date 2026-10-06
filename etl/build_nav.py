@@ -3,13 +3,15 @@
 """Injeta uma barra de navegação partilhada no cabeçalho de todos os templates da plataforma."""
 from pathlib import Path
 
-APP = Path("/sessions/compassionate-epic-mccarthy/mnt/Democracy/app")
-LINKS = [("index.html","Parlamento"),("evolucao.html","Evolução"),
-         ("contratos.html","Contratação"),("emprego.html","Trabalho"),("iefp.html","Desemprego")]
+APP = Path(__file__).resolve().parent.parent / "app"
+LINKS = [("index.html","Parlamento"),("programas.html","Programas"),("evolucao.html","Evolução"),
+         ("orcamento.html","Orçamento"),("contratos.html","Contratação"),("emprego.html","Trabalho"),
+         ("iefp.html","Desemprego")]
 TEMPLATES = {  # template -> página ativa
  "template.html":"index.html","template_evolucao.html":"evolucao.html",
  "template_contratos.html":"contratos.html","template_emprego.html":"emprego.html",
- "template_iefp.html":"iefp.html"}
+ "template_iefp.html":"iefp.html","template_orcamento.html":"orcamento.html",
+ "template_programas.html":"programas.html"}
 
 NAV_CSS = ("\n.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}"
  ".nav a{color:#bcd3c9;text-decoration:none;font-size:13px;padding:4px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.15)}"

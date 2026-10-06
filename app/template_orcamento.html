@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guarita — Três perguntas ao Orçamento</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1a1d21;--mut:#68707a;--line:#e3e6ea;
+--acc:#1f6f54;--ok:#2e8b57;--bad:#c0392b;--warn:#b8860b;--unk:#5b6470}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;font-size:14px}
+header{background:#10241c;color:#fff;padding:26px 22px}
+header h1{margin:0 0 4px;font-size:22px}header p{margin:0;color:#bcd3c9;font-size:13px}
+header a{color:#9fd6bd}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 22px 60px}
+.banner{background:#fbf7ef;border:1px solid #e9dcc2;border-radius:8px;padding:9px 12px;margin:16px 0;font-size:12.5px;color:#7a5b00}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:13px;color:var(--ink)}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+section{display:none}section.on{display:block}
+h2{font-size:15px;margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.sub{color:var(--mut);font-size:12.5px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:8px}
+.q{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:12px 0}
+.q .ans{border-radius:10px;padding:14px 10px;text-align:center;color:#fff;font-weight:700;font-size:19px;line-height:1.2}
+.q .ans small{display:block;font-weight:400;font-size:11px;opacity:.9;margin-top:4px}
+.st-cumpre,.st-nao_cumpre{background:#2f4f45}
+.st-parcial{background:var(--unk)}
+.q h3{margin:0 0 6px;font-size:16px}
+.q .num{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.q .numl{color:var(--mut);font-size:12px;margin-bottom:8px}
+.q p{margin:6px 0}
+.q .obs{background:#f3f6f5;border-radius:8px;padding:8px 10px;font-size:12.5px;margin-top:8px}
+.q ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.src{color:var(--mut);font-size:11.5px;margin-top:8px}
+.tag{display:inline-block;font-size:10.5px;border-radius:10px;padding:1px 8px;margin-left:6px;vertical-align:middle;font-weight:600}
+.tag.v{background:#e3f1ea;color:var(--ok)}.tag.nv{background:#fbf0d9;color:#7a5b00}
+.rowbar{display:grid;grid-template-columns:230px 1fr 110px;gap:10px;align-items:center;margin:8px 0;font-size:12.5px}
+.rowbar .bar{height:22px;background:#eef0f2;border-radius:4px;overflow:hidden}
+.rowbar .bar i{display:block;height:100%}
+.rowbar .vv{text-align:right;font-variant-numeric:tabular-nums}
+.rowbar.miss .t{font-weight:700;color:var(--bad)}
+.rowbar.miss .bar{background:repeating-linear-gradient(45deg,#fbe9e7,#fbe9e7 6px,#fff 6px,#fff 12px);border:1.5px dashed var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+table.lastl td:last-child,table.lastl th:last-child{text-align:left}
+th{color:var(--mut);font-weight:600;font-size:11px;text-transform:uppercase;background:#f0f2f4}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0}
+.leg span{display:inline-flex;align-items:center;gap:5px}.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+.three{background:#10241c;color:#e8f2ed;border-radius:12px;padding:16px 18px;margin-top:8px;font-size:13.5px}
+.three ol{margin:6px 0 0;padding-left:20px}
+.foot{color:var(--mut);font-size:11.5px;margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+svg{width:100%;height:auto;display:block}
+@media(max-width:640px){.q{grid-template-columns:1fr}.rowbar{grid-template-columns:1fr 90px}.rowbar .bar{grid-column:1/3;grid-row:2}}
+.brandbar{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-weight:700;font-size:15px;letter-spacing:.06em;color:#fff;text-transform:uppercase}
+.brandbar svg{width:26px;height:26px}
+
+
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.nav a{color:#bcd3c9;text-decoration:none;font-size:13px;padding:4px 11px;border-radius:20px;border:1px solid rgba(255,255,255,.15)}.nav a:hover{background:rgba(255,255,255,.10)}.nav a.on{background:#9fd6bd;color:#10241c;font-weight:600;border-color:#9fd6bd}
+</style><link rel="icon" type="image/svg+xml" href="favicon.svg"></head><body>
+<header>
+<div class="brandbar"><svg width="26" height="26" viewBox="0 0 64 64" style="flex:none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guarita"> <defs> <clipPath id="towerClip"> <path d="M20 22 H44 V54 H20 Z"/> </clipPath> </defs> <g stroke="#9fd6bd" stroke-width="2.4" stroke-linecap="round" opacity="0.9"> <line x1="32" y1="18" x2="32" y2="6"/> <line x1="24.5" y1="19.5" x2="16" y2="9"/> <line x1="39.5" y1="19.5" x2="48" y2="9"/> </g> <path d="M18 22 V16 H23 V19 H28.5 V16 H35.5 V19 H41 V16 H46 V22 Z" fill="#9fd6bd"/> <path d="M20 22 H44 V54 H20 Z" fill="#1f6f54"/> <path d="M32 28 a7 7 0 0 1 7 7 v9 h-14 v-9 a7 7 0 0 1 7 -7 Z" fill="#f6f7f9"/> <circle cx="32" cy="36" r="3.4" fill="#b8860b"/> <rect x="16" y="54" width="32" height="4" rx="1.2" fill="#9fd6bd"/> </svg><span>Guarita</span></div>
+<h1>Três perguntas ao Orçamento</h1>
+<p>Guarita · Finanças públicas · O que fica e o que desaparece · Dados oficiais: Eurostat (contas das administrações públicas, compiladas pelo INE e Banco de Portugal)</p>
+
+<nav class="nav"><a href="index.html">Parlamento</a><a href="programas.html">Programas</a><a href="evolucao.html">Evolução</a><a href="orcamento.html" class="on">Orçamento</a><a href="contratos.html">Contratação</a><a href="emprego.html">Trabalho</a><a href="iefp.html">Desemprego</a></nav>
+</header>
+<div class="wrap">
+<div class="banner" id="banner"></div>
+<div class="tabs" id="tabs"></div>
+
+<section id="s-perguntas" class="on">
+  <div class="sub">Três perguntas simples sobre as contas públicas, respondidas só com estatísticas oficiais e com as definições das contas nacionais (SEC 2010).</div>
+  <div id="qs"></div>
+</section>
+
+<section id="s-capital">
+  <h2>Investimento público vs. depreciação do capital público</h2>
+  <div class="sub">Formação bruta de capital fixo (P51G) e consumo de capital fixo (P51C) das administrações públicas, % do PIB. Quando a linha verde está abaixo da vermelha, o investimento não chega para repor o desgaste do capital existente.</div>
+  <div class="leg"><span><i class="sw" style="background:var(--acc)"></i>Investimento (FBCF)</span><span><i class="sw" style="background:var(--bad)"></i>Depreciação (consumo de capital fixo)</span></div>
+  <div class="card"><svg id="svgCap" viewBox="0 0 720 280"></svg></div>
+  <div class="card"><table id="tCap" class="lastl"></table></div>
+</section>
+
+<section id="s-corrente">
+  <h2>Despesa corrente primária vs. PIB nominal</h2>
+  <div class="sub">Crescimento anual (%), preços correntes. Despesa corrente primária = despesa total − formação de capital − aquisições líquidas de ativos não produzidos − transferências de capital − juros.</div>
+  <div class="leg"><span><i class="sw" style="background:var(--bad)"></i>Despesa corrente primária</span><span><i class="sw" style="background:var(--acc)"></i>PIB nominal</span></div>
+  <div class="card"><svg id="svgCor" viewBox="0 0 720 280"></svg></div>
+</section>
+
+<section id="s-balanco">
+  <h2>O que o Estado tem e o que deve (% do PIB)</h2>
+  <div class="sub">Administrações públicas, valores consolidados. Os terrenos e outros ativos não produzidos não são publicados, por isso não há um balanço completo.</div>
+  <div class="card"><table id="tBal"></table></div>
+</section>
+
+<section id="s-metodo">
+  <h2>Método e fontes</h2>
+  <div class="card" id="metodo"></div>
+</section>
+
+<div class="foot" id="foot"></div>
+</div>
+
+<script>
+const D=__DATA__;
+const f1=(v,d=1)=>v==null?'—':Number(v).toLocaleString('pt-PT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const TABS=[['s-perguntas','Três perguntas'],['s-capital','Investimento e depreciação'],['s-corrente','Despesa corrente'],['s-balanco','Ativos e dívida'],['s-metodo','Método e fontes']];
+document.getElementById('tabs').innerHTML=TABS.map((t,i)=>`<button data-s="${t[0]}" class="${i?'':'on'}">${t[1]}</button>`).join('');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+ document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');document.getElementById(b.dataset.s).classList.add('on');});
+
+document.getElementById('banner').innerHTML='Todos os números desta página vêm de estatísticas oficiais (Eurostat, a partir das contas compiladas pelo INE e pelo Banco de Portugal), descarregadas automaticamente. '+
+ (D.fontes.pendentes.length?'Documentos oficiais ainda por carregar: '+D.fontes.pendentes.map(p=>p.documento).join('; ')+'.':'');
+
+document.getElementById('qs').innerHTML=D.perguntas.map((p,i)=>`
+<div class="q">
+ <div class="ans st-${p.estado}">${p.resposta}<small>${p.ano}</small></div>
+ <div>
+  <h3>${p.pergunta}</h3>
+  <div class="num">${p.numero}</div><div class="numl">${p.numero_legenda}</div>
+  <p>${p.frase}</p>
+  ${p.conhecido?'<div class="obs">O que é publicado:<ul>'+p.conhecido.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>':''}
+  <div class="src">Fonte: ${p.fonte}</div>
+ </div>
+</div>`).join('');
+
+function chart(id,anos,series,opts){
+ const W=720,H=280,pl=40,pr=20,pt=16,pb=28;
+ const all=series.flatMap(s=>s.v),ymin=Math.min(0,Math.floor(Math.min(...all))),ymax=Math.ceil(Math.max(...all)+0.3);
+ const x0=anos[0],x1=anos[anos.length-1],X=a=>pl+(a-x0)/(x1-x0||1)*(W-pl-pr),Y=v=>H-pb-(v-ymin)/(ymax-ymin)*(H-pt-pb);
+ const step=(ymax-ymin)>12?4:(ymax-ymin)>6?2:1; let g='';
+ for(let v=ymin;v<=ymax;v+=step)g+=`<line x1="${pl}" y1="${Y(v)}" x2="${W-pr}" y2="${Y(v)}" stroke="${v===0?'#b8bfc6':'#e3e6ea'}"/><text x="${pl-6}" y="${Y(v)+3}" text-anchor="end" font-size="10" fill="#9aa3ad">${v}%</text>`;
+ const st=Math.max(1,Math.round((x1-x0)/10));
+ for(let a=x0;a<=x1;a+=st)g+=`<text x="${X(a)}" y="${H-8}" text-anchor="middle" font-size="9.5" fill="#9aa3ad">${a}</text>`;
+ series.forEach(s=>{g+=`<polyline points="${anos.map((a,i)=>X(a)+','+Y(s.v[i])).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.3"/>`+
+  anos.map((a,i)=>`<circle cx="${X(a)}" cy="${Y(s.v[i])}" r="2.2" fill="${s.c}"><title>${a}: ${f1(s.v[i],2)}%</title></circle>`).join('');});
+ document.getElementById(id).innerHTML=g;
+}
+const C=D.serie_capital, K=D.serie_corrente;
+if(C.anos.length) chart('svgCap',C.anos,[{v:C.depreciacao,c:'#c0392b'},{v:C.investimento,c:'#1f6f54'}]);
+if(K.anos.length) chart('svgCor',K.anos,[{v:K.pib,c:'#1f6f54'},{v:K.despesa,c:'#c0392b'}]);
+document.getElementById('tCap').innerHTML='<tr><th>Ano</th><th>Investimento</th><th>Depreciação</th><th>Investimento líquido</th><th></th></tr>'+
+ C.anos.slice().reverse().map((a,i,arr)=>{const j=C.anos.indexOf(a),l=C.investimento[j]-C.depreciacao[j];
+  return `<tr><td>${a}</td><td>${f1(C.investimento[j],2)}%</td><td>${f1(C.depreciacao[j],2)}%</td><td style="color:${l<0?'var(--bad)':'var(--ok)'}">${l>=0?'+':''}${f1(l,2)} p.p.</td><td>${l<0?'capital a diminuir':''}</td></tr>`}).join('');
+(function(){
+ const B=D.balanco, anos=B.anos.slice().reverse().filter(a=>B.divida[a]!=null||B.ativos_fixos[a]!=null).slice(0,12);
+ document.getElementById('tBal').innerHTML='<tr><th>Ano</th><th>Ativos fixos líquidos</th><th>Ativos financeiros</th><th>Passivos financeiros</th><th>Dívida bruta (Maastricht)</th></tr>'+
+  anos.map(a=>`<tr><td>${a}</td><td>${f1(B.ativos_fixos[a])}${B.ativos_fixos[a]!=null?'%':''}</td><td>${f1(B.ativos_financeiros[a])}${B.ativos_financeiros[a]!=null?'%':''}</td><td>${f1(B.passivos_financeiros[a])}${B.passivos_financeiros[a]!=null?'%':''}</td><td>${f1(B.divida[a])}${B.divida[a]!=null?'%':''}</td></tr>`).join('');
+})();
+(function(){
+ const E=D.fontes_eurostat, L=D.fontes.leituras, P=D.fontes.pendentes;
+ document.getElementById('metodo').innerHTML=`
+ <p><b>Regra da Guarita.</b> Só se publicam números de documentos e estatísticas oficiais, descarregados pelo pipeline e verificáveis por qualquer pessoa. Artigos de opinião podem inspirar perguntas, mas nunca são fonte de dados.</p>
+ <p><b>Definições (SEC 2010).</b> Investimento líquido = formação bruta de capital fixo (P51G) − consumo de capital fixo (P51C). Despesa corrente primária = despesa total (TE) − formação bruta de capital (P5) − aquisições líquidas de ativos não produzidos (NP) − transferências de capital (D9) − juros (D41). Património líquido parcial = ativos fixos líquidos (N11N) + ativos financeiros − passivos financeiros (sem terrenos, que não são publicados). As respostas comparam valores; não aplicam limiares próprios.</p>
+ <p><b>Séries usadas.</b></p><table><tr><th>Série</th><th>Dataset Eurostat</th><th>Filtros</th></tr>`+
+ Object.entries(E).map(([k,v])=>`<tr><td>${k}</td><td><a href="https://ec.europa.eu/eurostat/databrowser/view/${v.dataset}/default/table" target="_blank">${v.dataset}</a></td><td>${Object.entries(v).filter(([x])=>x!=='dataset').map(([x,y])=>x+'='+y).join(', ')}</td></tr>`).join('')+`</table>
+ <p style="margin-top:12px"><b>Documentos oficiais ainda por carregar</b> (não há números destes documentos na página):</p><ul>`+
+ P.map(p=>`<li>${p.documento} — ${p.entidade}: ${p.uso}</li>`).join('')+`</ul>
+ <p><b>Leitura de enquadramento</b> (não usada como fonte de dados):</p><ul>`+
+ L.map(l=>`<li><a href="${l.url}" target="_blank">${l.titulo}</a>, ${l.autor} (${l.meio}, ${l.data}) — ${l.uso}</li>`).join('')+`</ul>`;
+})();
+document.getElementById('foot').innerHTML='Gerado em __BUILD_DATE__ · Dados: Eurostat (gov_10a_main, gov_10dd_edpt1, nasa_10_f_bs, nama_10_nfa_bs, nama_10_gdp), reutilização livre com menção da fonte. Ver docs/orcamento.md.';
+</script></body></html>
